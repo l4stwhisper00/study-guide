@@ -110,9 +110,10 @@ try {
   const { SUBJECTS, CATEGORIES, SCHOOLS, CATALOG_NATIONAL } = context.__studyGuideData;
   pass(Array.isArray(CATALOG_NATIONAL?.records), "catalog-national.js must expose a records array");
   pass(Number(CATALOG_NATIONAL?.importedRecords || 0) === CATALOG_NATIONAL.records.length, "national catalogue importedRecords must match its records array");
+  const nationalIds = new Set(CATALOG_NATIONAL.records.map(record => record.id));
   const baseByType = { vuz: 0, college: 0 };
-  for (const school of SCHOOLS.filter(item => !CATALOG_NATIONAL.records.some(record => record.id === item.id))) {
-    if (baseByType[school.t] !== undefined) baseByType[school.t]++;
+  for (const school of SCHOOLS) {
+    if (!nationalIds.has(school.id) && baseByType[school.t] !== undefined) baseByType[school.t]++;
   }
   const combinedByType = CATALOG_NATIONAL.totals?.combinedByType || {};
   pass(Number(combinedByType.vuz) === baseByType.vuz + Number(CATALOG_NATIONAL.byType?.vuz || 0), "National manifest university total is inconsistent");
