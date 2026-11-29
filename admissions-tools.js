@@ -436,7 +436,7 @@
     restoreCareerResult();
     $('#match-results').innerHTML='<p class="empty-note">Заполни условия и нажми «Подобрать заведения».</p>';
     clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;mockReviewMode=false;
-    mockExamSelect.disabled=false;$('#mock-subject').disabled=false;$('#mock-duration').disabled=false;
+    mockExamSelect.disabled=false;$('#mock-subject').disabled=false;$('#mock-duration').disabled=false;$('#mock-start').disabled=false;
     clock.textContent=clockText(Number($('#mock-duration').value)*60);
     mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';
     renderMockHistory();
