@@ -1046,7 +1046,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (status) status.textContent = 'Не удалось загрузить расширенный каталог. Сейчас показана базовая часть; попробуй обновить страницу.';
     }
     initVuzi();
-    updateCatalogFreshness();
   } else if (page === 'exams') initExams();
   initReveal();
 });
