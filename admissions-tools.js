@@ -81,15 +81,17 @@
     return bank;
   }
   function fillMockSubjects(){
-    const exam=mockExamSelect.value,examBank=getMockBank(exam);
-    const available=Object.keys(examBank).filter(k=>Array.isArray(examBank[k])&&examBank[k].length);
+    const exam=mockExamSelect.value;
+    const available=exam==='ОГЭ'
+      ? Object.keys(getMockBank(exam)).filter(k=>Array.isArray(getMockBank(exam)[k])&&getMockBank(exam)[k].length)
+      : egeKeys.filter(k=>topicSubjects[k]);
     const select=$('#mock-subject'),previous=select.value;
-    select.innerHTML=available.map(k=>{
+    select.disabled=!available.length;
+    select.innerHTML=available.length?available.map(k=>{
       const name=exam==='ОГЭ'?(OGE_CURRICULUM?.[k]?.name||subs[k]||k):(topicSubjects[k]?.name||subs[k]||k);
       return '<option value="'+esc(k)+'">'+esc(name)+'</option>';
-    }).join('');
+    }).join(''):'<option value="">Нет доступных заданий</option>';
     if(available.includes(previous))select.value=previous;
-    if(!available.length)mockArea.innerHTML='<p class="empty-note">Для этого экзамена пока нет подготовленных заданий.</p>';
   }
   fillMockSubjects();
   mockExamSelect.addEventListener('change',()=>{fillMockSubjects();clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;clock.textContent=clockText(Number($('#mock-duration').value)*60);mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';});
