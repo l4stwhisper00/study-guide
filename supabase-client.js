@@ -44,8 +44,10 @@
     }
   };
   const clearAdmissionsLocal = () => {
-    for (const key of admissionsKeys) localStorage.removeItem('nav_admissions_' + key);
-    localStorage.removeItem('nav_admissions_owner');
+    try {
+      for (const key of admissionsKeys) localStorage.removeItem('nav_admissions_' + key);
+      localStorage.removeItem('nav_admissions_owner');
+    } catch {}
   };
   const syncState = async (session) => {
     const user = session?.user;
