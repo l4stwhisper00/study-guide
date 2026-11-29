@@ -66,7 +66,7 @@ try {
   vm.runInNewContext(
     readFileSync(path.join(root, 'data.js'), 'utf8') + '\n' +
     readFileSync(path.join(root, 'data-extra.js'), 'utf8') +
-    '\\n;globalThis.__baseSchools = SCHOOLS.slice();',
+    '\n;globalThis.__baseSchools = SCHOOLS.slice();',
     baseContext,
     { timeout: 5000 }
   );
