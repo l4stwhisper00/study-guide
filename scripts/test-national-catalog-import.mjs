@@ -64,7 +64,7 @@ try {
   const imported = catalog.records;
   const baseContext = {};
   vm.runInNewContext(
-    readFileSync(path.join(root, 'data.js'), 'utf8') + '\\n' +
+    readFileSync(path.join(root, 'data.js'), 'utf8') + '\n' +
     readFileSync(path.join(root, 'data-extra.js'), 'utf8') +
     '\\n;globalThis.__baseSchools = SCHOOLS.slice();',
     baseContext,
