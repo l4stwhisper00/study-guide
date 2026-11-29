@@ -198,7 +198,55 @@ chem: [
 
 /* ---------- Диалог тренажёра ---------- */
 let drillDialog = null;
-function openDrill(key) {
+function openDrill(key, examMode = 'ЕГЭ') {
+  if (examMode === 'ОГЭ') {
+    const [ogeSubject, ...topicParts] = key.split(':');
+    const ogeTopic = topicParts.join(':');
+    const curriculum = window.OGE_CURRICULUM || OGE_CURRICULUM;
+    const subject = curriculum[ogeSubject];
+    const lesson = subject?.topics.find(item => item.title === ogeTopic);
+    if (!lesson) return;
+    if (!drillDialog) {
+      document.body.insertAdjacentHTML('beforeend',
+        '<dialog class="dialog drill-dialog" id="drillDialog"><div class="dialog-body" id="drillBody"></div></dialog>');
+      drillDialog = document.querySelector('#drillDialog');
+      drillDialog.addEventListener('click', e => {
+        if (e.target.closest('[data-close]') || e.target === drillDialog) drillDialog.close();
+      });
+    }
+    const body = document.querySelector('#drillBody');
+    body.innerHTML = `
+      <button type="button" class="dialog-close" data-close aria-label="Закрыть">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <h2>${escapeHtml(lesson.title)}</h2>
+      <p class="muted">${escapeHtml(subject.name)} · ОГЭ</p>
+      <div class="drill-note"><b>Конспект.</b> ${escapeHtml(lesson.note)}</div>
+      <div class="drill-task">
+        <p class="drill-q">${escapeHtml(lesson.q)}</p>
+        <div class="drill-opts">${lesson.options.map((option, i) =>
+          `<label class="drill-opt"><input type="radio" name="ogeDrillOpt" value="${i}"><span>${escapeHtml(option)}</span></label>`).join('')}</div>
+      </div>
+      <div class="drill-actions">
+        <button type="button" class="btn btn-primary" id="drillCheck">Проверить</button>
+        <button type="button" class="btn" data-close>Закрыть</button>
+      </div>
+      <p class="drill-msg" id="drillMsg" role="status"></p>`;
+    body.querySelector('#drillCheck').addEventListener('click', () => {
+      const msg = body.querySelector('#drillMsg');
+      const selected = body.querySelector('input[name="ogeDrillOpt"]:checked');
+      if (!selected) {
+        msg.textContent = 'Сначала выбери ответ.';
+        msg.className = 'drill-msg bad';
+        return;
+      }
+      const correct = Number(selected.value) === lesson.answer;
+      msg.innerHTML = (correct ? '<b>Верно.</b> ' : '<b>Пока неверно.</b> Правильный ответ: ' +
+        escapeHtml(lesson.options[lesson.answer]) + '. ') + escapeHtml(lesson.explanation);
+      msg.className = 'drill-msg ' + (correct ? 'ok' : 'bad');
+    });
+    drillDialog.showModal();
+    return;
+  }
   const [subj, topic] = key.split(':');
   const idx = EXAM_TOPICS[subj].topics.indexOf(topic);
   if (!drillDialog) {
