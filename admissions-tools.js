@@ -347,7 +347,7 @@
 
   // Short-answer tasks require the learner to enter the result rather than choose an option.
   bank.math.push({type:'text',q:'Решите уравнение 2x + 5 = 17. Введите значение x.',answer:'6',accepted:['6,0'],e:'2x = 12, поэтому x = 6.'});
-  bank.rus.push({type:'text',q:'Запишите слово с нормативным ударением: звонит.',answer:'звонит',accepted:['звонит'],e:'Нормативное ударение: звонИт.'});
+  bank.rus.push({type:'text',q:'Вставьте пропущенную букву и запишите слово целиком: звон..т.',answer:'звонит',accepted:['звонит'],e:'Нормативное ударение: звонИт.'});
   bank.soc.push({type:'text',q:'Как называется устойчивое повышение общего уровня цен?',answer:'инфляция',accepted:['инфляция'],e:'Инфляция — устойчивый рост общего уровня цен.'});
   bank.inf.push({type:'text',q:'Переведите десятичное число 13 в двоичную систему. Введите запись без индекса основания.',answer:'1101',accepted:['1101'],e:'13 = 8 + 4 + 1, поэтому двоичная запись — 1101.'});
   bank.phys.push({type:'text',q:'Тело прошло 150 м за 30 с. Найдите скорость в м/с.',answer:'5',accepted:['5,0'],e:'v = s/t = 150/30 = 5 м/с.'});
@@ -379,7 +379,7 @@
   function finishMock(){
     if(mockFinished||!mockItems.length)return;mockFinished=true;clearInterval(mockTicker);
     mockExamSelect.disabled=false;$('#mock-subject').disabled=false;$('#mock-duration').disabled=false;$('#mock-start').disabled=false;
-    const normalizeAnswer=value=>String(value??'').normalize('NFC').trim().toLocaleLowerCase('ru').replace(/\\s+/g,'').replace(/,/g,'.');
+    const normalizeAnswer=value=>String(value??'').normalize('NFC').trim().toLocaleLowerCase('ru').replace(/\s+/g,'').replace(/,/g,'.');
     const isCorrect=(question,value)=>question.type==='text'
       ? [question.answer,...(question.accepted||[])].some(candidate=>normalizeAnswer(candidate)!==''&&normalizeAnswer(candidate)===normalizeAnswer(value))
       : Number(value)===question.c;
@@ -403,7 +403,7 @@
     write('mock_mistakes',[...mistakeMap.values()].sort((x,y)=>String(y.lastSeen).localeCompare(String(x.lastSeen))).slice(0,50));
     renderMockMistakes();
     const subjectName=(exam==='ОГЭ'?(OGE_CURRICULUM?.[subject]?.name):(topicSubjects[subject]?.name))||subject;
-    mockArea.innerHTML='<h3>'+(mockReviewMode?'Повторение ошибок · ':'')+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+unanswered+'.</p>'+mockItems.map((q,i)=>{const ok=isCorrect(q,mockAnswers[i]),given=hasAnswer(mockAnswers[i])?mockAnswers[i]:'не выбран';return '<div class="mock-review"><strong class="'+(ok?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(ok?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(given)+'</p><p>Правильный ответ: '+esc(correctAnswer(q))+'</p><p class="muted-note">'+esc(q.e)+'</p></div>';}).join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
+    mockArea.innerHTML='<h3>'+(mockReviewMode?'Повторение ошибок · ':'')+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+unanswered+'.</p>'+mockItems.map((q,i)=>{const ok=isCorrect(q,mockAnswers[i]),given=!hasAnswer(mockAnswers[i])?'не выбран':(q.type==='text'?mockAnswers[i]:q.a[Number(mockAnswers[i])]);return '<div class="mock-review"><strong class="'+(ok?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(ok?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(given)+'</p><p>Правильный ответ: '+esc(correctAnswer(q))+'</p><p class="muted-note">'+esc(q.e)+'</p></div>';}).join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
     $('#mock-again').addEventListener('click',()=>startMock(false));clock.textContent='00:00';
   }
   function renderMockHistory(){
