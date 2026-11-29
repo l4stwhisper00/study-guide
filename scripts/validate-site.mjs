@@ -223,6 +223,12 @@ try {
     "Admissions local and cloud hydration keys must stay in sync");
   pass(localKeys.includes("mock_history"), "Mock attempt history must be included in cloud persistence");
   pass(localKeys.includes("mock_mistakes"), "Mock mistake review must be included in cloud persistence");
+  pass(toolsSource.includes("data-mock-answer") && toolsSource.includes("normalizeAnswer"),
+    "Mock exams must support short-answer input and normalized answer checking");
+  pass(toolsSource.includes("question.type==='text'") && toolsSource.includes("correctAnswer"),
+    "Mock exam review must display the expected text answer");
+  pass(toolsSource.includes("answer:question.answer") && toolsSource.includes("accepted:Array.isArray(question.accepted)"),
+    "Mistake review must preserve accepted short-answer variants");
   const admissionsHtml = readFileSync(path.join(root, "admissions.html"), "utf8");
   pass(toolsSource.includes("function renderMockMistakes()") && toolsSource.includes("startMock(true)"),
     "Mock mistakes must be reviewable from the admissions page");
