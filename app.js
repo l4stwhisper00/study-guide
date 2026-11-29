@@ -234,25 +234,11 @@ function schoolDescription(school, details, category) {
   if (!isGeneric) {
     return { text: raw, sourceUrl: details.sourceUrl, generated: false };
   }
-  const typeName = school.t === 'college' ? 'колледж или организация среднего профессионального образования' : 'организация высшего образования';
-  const place = school.locationKind === 'branch'
-    ? 'Это отдельный филиал' + (school.parentName ? ' головной организации «' + school.parentName + '»' : ' образовательной организации') + '.'
-    : school.locationKind === 'campus' ? 'Это отдельная учебная площадка организации.' : '';
-  const categoryText = PROFILE_CATEGORIES[school.cat] || PROFILE_CATEGORIES.other;
-  const listedPrograms = (details.programs || []).filter(Boolean).slice(0, 7);
-  const programsText = listedPrograms.length
-    ? ' На странице приёма учреждения перечислены направления: ' + listedPrograms.join('; ') + '.'
-    : '';
-  const missingProgramsText = listedPrograms.length
-    ? ' Полный перечень специальностей и условия приёма проверяй в актуальных правилах приёма.'
-    : ' Точный перечень специальностей, формы обучения и условия приёма нужно сверять с документами приёмной комиссии.';
   return {
-    text: school.n + ' — ' + typeName + ' в населённом пункте ' + school.c +
-      (school.region ? ' (' + school.region + ')' : '') + '. ' + place + ' ' + categoryText +
-      programsText + missingProgramsText,
-    sourceUrl: details.sourceUrl,
-    generated: true,
-    programsVerified: listedPrograms.length > 0
+    text: 'Нет данных',
+    sourceUrl: schoolOfficialUrl(school) || details.sourceUrl,
+    generated: false,
+    programsVerified: false
   };
 }
 
@@ -264,30 +250,36 @@ function tuitionOfficialLinks(details, school) {
     const official = schoolOfficialUrl(school);
     if (official && /^https?:\/\//i.test(official)) urls.push(official);
   }
+  if (!urls.length) {
+    const official = schoolOfficialUrl(school) || details.sourceUrl;
+    if (official && /^https?:\/\//i.test(official)) urls.push(official);
+  }
   return urls.map((url, index) =>
     '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
-    (urls.length > 1 ? 'Официальный источник ' + (index + 1) : 'Цены на официальном сайте') + '</a>'
+    (urls.length > 1 ? 'Официальный источник ' + (index + 1) : 'Сайт заведения') + '</a>'
   ).join(' · ');
+}
+
+function compactSchoolName(school) {
+  const full = String(school.shortName || school.n || '').trim();
+  const quoted = full.match(/^(?:Автономная|Негосударственная|Частная|Федеральная|Государственная|Муниципальная)[^«"]{0,220}[«"]([^»"]+)[»"]/i);
+  return quoted?.[1] ? quoted[1].trim() : full.replace(/\s+/g, ' ');
 }
 
 function renderCardAdmissionSummary(details, school) {
   const budget = budgetPlacesSummary(details);
   const score = passingScoreSummary(details);
-  const budgetText = budget
-    ? budget.count + ' мест по ' + budget.programs + ' указанным программам · ' + budget.year
-    : 'Нет подтверждённых данных';
+  const budgetText = budget ? budget.count + ' мест · ' + budget.year : 'Нет данных';
   const tuitionLinks = tuitionOfficialLinks(details, school);
-  const scoreText = score
-    ? (score.hasPassingScores
-      ? [
-        score.minBudget !== null ? 'бюджет от ' + score.minBudget : '',
-        score.minPaid !== null ? 'платное от ' + score.minPaid : ''
-      ].filter(Boolean).join(' / ') + ' баллов · ' + score.programs + ' программ · ' + score.year
-      : 'Есть только пороги ЕГЭ для подачи · ' + score.year)
-    : 'Нет подтверждённых данных';
+  const scoreText = score?.hasPassingScores
+    ? [
+      score.minBudget !== null ? 'бюджет от ' + score.minBudget : '',
+      score.minPaid !== null ? 'платное от ' + score.minPaid : ''
+    ].filter(Boolean).join(' / ') + ' баллов · ' + score.year
+    : 'Нет данных';
   return '<div class="card-admission-summary">' +
     '<p><span>Бюджетные места</span><b>' + escapeHtml(budgetText) + '</b></p>' +
-    '<p><span>Стоимость обучения</span><b>' + (tuitionLinks || 'Ссылка не опубликована') + '</b></p>' +
+    '<p><span>Стоимость обучения</span><b>' + (tuitionLinks || 'Нет данных') + '</b></p>' +
     '<p><span>Точные проходные</span><b>' + escapeHtml(scoreText) + '</b></p>' +
     '</div>';
 }
@@ -354,9 +346,9 @@ function renderTuition(details, school) {
 function scoreMeta(school) {
   if (school.s == null || !Number.isFinite(Number(school.s))) {
     return {
-      value: 'Нет подтверждённых данных',
+      value: 'Нет данных',
       label: school.t === 'college' ? 'Средний балл аттестата' : 'Проходной балл ЕГЭ',
-      note: 'Значение не опубликовано в каталоге. Уточни его в приёмной комиссии по конкретной специальности и форме обучения.',
+      note: 'Нет данных. Уточни сведения на официальном сайте заведения.',
     };
   }
   return {
@@ -479,35 +471,14 @@ function loadPortraits() {
 
 const photoCache = store.get('wiki_imgs', {});
 function initCardPhotos() {
-  const covers = $$('.card-cover[data-photo]');
-  if (!covers.length) return;
-  const apply = (box, url) => {
-    if (!url) return;
-    box.style.backgroundImage = `url('${url}')`;
-    box.classList.add('has-photo');
-  };
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const box = entry.target;
-      io.unobserve(box);
-      const key = box.dataset.photo;
-      if (key in photoCache) { apply(box, photoCache[key]); return; }
-      fetch('https://ru.wikipedia.org/w/api.php?action=query&format=json&origin=*' +
-            '&generator=search&gsrlimit=1&prop=pageimages&pithumbsize=640&gssearch=' + encodeURIComponent(key))
-        .then(r => (r.ok ? r.json() : Promise.reject()))
-        .then(j => {
-          const page = j.query && Object.values(j.query.pages)[0];
-          const url = page && page.thumbnail ? page.thumbnail.source : '';
-          if (Object.keys(photoCache).length < 80) { photoCache[key] = url; store.set('wiki_imgs', photoCache); }
-          apply(box, url);
-        })
-        .catch(() => { photoCache[key] = ''; store.set('wiki_imgs', photoCache); });
-    });
-  }, { rootMargin: '200px' });
-  covers.forEach(box => {
-    if (box.dataset.photo in photoCache) apply(box, photoCache[box.dataset.photo]);
-    else io.observe(box);
+  // Карточки используют локальные градиенты и иконки: внешние запросы к Wikipedia
+  // при прокрутке создавали всплески сети и лишнюю работу браузера.
+  $$('.card-cover[data-photo]').forEach(box => {
+    const cached = photoCache[box.dataset.photo];
+    if (cached) {
+      box.style.backgroundImage = `url('${cached}')`;
+      box.classList.add('has-photo');
+    }
   });
 }
 
@@ -875,7 +846,7 @@ function initVuzi() {
             <button type="button" class="fav-btn" data-fav="${s.id}" aria-pressed="${isFav}"
               aria-label="В избранное">${icon('i-star')}</button>
           </div>
-          <button type="button" class="card-open" data-open="${s.id}">${escapeHtml(s.n)}</button>
+          <button type="button" class="card-open" data-open="${s.id}" title="${escapeHtml(s.n)}" aria-label="Открыть: ${escapeHtml(s.n)}">${escapeHtml(compactSchoolName(s))}</button>
           ${renderCardAdmissionSummary(details, s)}
           <dl class="facts">
             <div><dt>${s.t === 'college' ? 'Справочный балл аттестата' : 'Справочная сумма ЕГЭ'} · не официальный проходной</dt>

@@ -838,3 +838,34 @@ select option:checked {
   .card-admission-summary p { align-items: flex-start; }
   .card-admission-summary b { max-width: 62%; }
 }
+
+
+/* Быстрый каталог без визуального упрощения */
+.cards > .card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 430px;
+  contain: layout paint style;
+}
+.card-open {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  min-height: 4.2em;
+  max-height: 4.2em;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.card-admission-summary b { max-width: 58%; }
+.card-admission-summary a,
+.catalog-tuition-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+.card-admission-summary a:hover,
+.catalog-tuition-links a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .cards > .card { animation-duration: .22s; }
+}
