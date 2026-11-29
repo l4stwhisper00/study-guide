@@ -1,22 +1,30 @@
-/* Load the national catalogue after the base page is interactive. */
+/* Load national catalogue metadata immediately and data shards only on the catalogue page. */
 (() => {
   'use strict';
 
-  async function fetchJson(url) {
-    const response = await fetch(url);
+  async function fetchJson(url, options) {
+    const response = await fetch(url, options);
     if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
     return response.json();
   }
 
   window.CATALOG_NATIONAL_READY = (async () => {
-    const manifest = await fetchJson('catalog-national-manifest.json?fresh=' + encodeURIComponent(String(Date.now())));
+    const manifest = await fetchJson('catalog-national-manifest.json', { cache: 'no-store' });
     if (!Array.isArray(manifest.shards) || !manifest.shards.length) {
       throw new Error('The national catalogue manifest has no data shards.');
     }
 
+    // Publish current catalogue counts before the larger records are downloaded.
+    window.CATALOG_NATIONAL = { ...manifest, records: [] };
+    window.dispatchEvent(new CustomEvent('catalog:national-meta-ready', { detail: manifest }));
+
+    // Home page needs only total counts and category totals. Do not download all
+    // 5,400 records until a visitor opens the full directory.
+    if (document.body.dataset.page !== 'vuzi') return window.CATALOG_NATIONAL;
+
     const version = encodeURIComponent(manifest.generatedAt || '1');
     const parts = await Promise.all(manifest.shards.map(name =>
-      fetchJson(name + '?v=' + version)
+      fetchJson(name + '?v=' + version, { cache: 'force-cache' })
     ));
     const records = parts.flat();
     if (records.length !== Number(manifest.importedRecords)) {
