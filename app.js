@@ -418,13 +418,26 @@ function chanceInfo(school) {
 }
 
 function renderStats() {
-  const vuz = SCHOOLS.filter(s => s.t === 'vuz').length;
-  const college = SCHOOLS.filter(s => s.t === 'college').length;
-  $$('[data-stat="vuz"]').forEach(el => el.textContent = vuz);
-  $$('[data-stat="college"]').forEach(el => el.textContent = college);
-  $$('[data-stat="cities"]').forEach(el => el.textContent = new Set(SCHOOLS.map(s => s.c)).size);
-  $$('[data-stat="topics"]').forEach(el => el.textContent = Object.values(EXAM_TOPICS).reduce((n, s) => n + s.topics.length, 0));
-  $$('[data-stat="total"]').forEach(el => el.textContent = SCHOOLS.length);
+  const meta = window.CATALOG_NATIONAL || {};
+  const totals = meta.totals || {};
+  const typeCounts = totals.combinedByType || {};
+  const vuz = Number.isFinite(Number(typeCounts.vuz)) && typeCounts.vuz !== ''
+    ? Number(typeCounts.vuz)
+    : SCHOOLS.filter(s => s.t === 'vuz').length;
+  const college = Number.isFinite(Number(typeCounts.college)) && typeCounts.college !== ''
+    ? Number(typeCounts.college)
+    : SCHOOLS.filter(s => s.t === 'college').length;
+  const cities = Number.isFinite(Number(totals.combinedCatalogueSettlements))
+    ? Number(totals.combinedCatalogueSettlements)
+    : new Set(SCHOOLS.map(s => s.c).filter(Boolean)).size;
+  const total = Number.isFinite(Number(totals.combinedCatalogueRecords))
+    ? Number(totals.combinedCatalogueRecords)
+    : SCHOOLS.length;
+  $('[data-stat="vuz"]').forEach(el => el.textContent = vuz.toLocaleString('ru-RU'));
+  $('[data-stat="college"]').forEach(el => el.textContent = college.toLocaleString('ru-RU'));
+  $('[data-stat="cities"]').forEach(el => el.textContent = cities.toLocaleString('ru-RU'));
+  $('[data-stat="topics"]').forEach(el => el.textContent = Object.values(EXAM_TOPICS).reduce((n, s) => n + s.topics.length, 0));
+  $('[data-stat="total"]').forEach(el => el.textContent = total.toLocaleString('ru-RU'));
 }
 
 /* ---------- Кастомный select ---------- */
@@ -548,13 +561,15 @@ function initHome() {
     </li>`).join('');
 
   const renderDirectories = () => {
-    const catCount = {};
-    SCHOOLS.forEach(s => { catCount[s.cat] = (catCount[s.cat] || 0) + 1; });
+    const catCount = { ...(window.CATALOG_NATIONAL?.totals?.combinedByCategory || {}) };
+    if (!Object.keys(catCount).length) {
+      SCHOOLS.forEach(s => { catCount[s.cat] = (catCount[s.cat] || 0) + 1; });
+    }
     $('#dirList').innerHTML = CATEGORIES.filter(c => catCount[c.key]).map(c => `
       <li class="reveal-up">
         <a class="dir-card" href="vuzi.html?cat=${c.key}">
           <span class="icon-box">${icon(c.icon)}</span>
-          <span><b>${c.name}</b><span>${catCount[c.key]} заведений</span></span>
+          <span><b>${c.name}</b><span>${Number(catCount[c.key]).toLocaleString('ru-RU')} заведений</span></span>
         </a>
       </li>`).join('');
   };
@@ -1095,17 +1110,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // The national data is fetched after the page UI starts. Refresh counts,
-  // category/city filters and visible cards once the background import completes.
+  const refreshNationalUi = () => {
+    updateCatalogFreshness();
+    if (typeof window.studyGuideRefreshCatalog === 'function') {
+      window.studyGuideRefreshCatalog();
+    } else {
+      renderStats();
+    }
+  };
+  window.addEventListener('catalog:national-meta-ready', refreshNationalUi);
+  window.addEventListener('catalog:national-ready', refreshNationalUi);
+
+  // The manifest promise can resolve before this DOMContentLoaded handler runs.
   if (window.CATALOG_NATIONAL_READY && typeof window.CATALOG_NATIONAL_READY.then === 'function') {
     window.CATALOG_NATIONAL_READY.then(payload => {
-      if (!payload) return;
-      updateCatalogFreshness();
-      if (typeof window.studyGuideRefreshCatalog === 'function') {
-        window.studyGuideRefreshCatalog();
-      } else {
-        renderStats();
-      }
+      if (payload) refreshNationalUi();
     });
   }
 });
