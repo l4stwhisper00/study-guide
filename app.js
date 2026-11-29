@@ -934,6 +934,10 @@ function initVuzi() {
     renderStats();
     render();
   };
+  window.addEventListener('study-guide-auth-state', () => {
+    fillScores();
+    render();
+  });
 }
 
 /* ---------- Страница подготовки ---------- */
@@ -1095,13 +1099,9 @@ function loadNationalCatalog() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Restore authenticated users' cloud scores/progress before rendering page state.
-  if (window.studyGuideAuthReady) {
-    try { await window.studyGuideAuthReady; } catch {}
-  }
   const page = document.body.dataset.page;
-  if (page === 'home') initHome();
-  else if (page === 'vuzi') {
+  if (page === 'vuzi') {
+    // Render immediately from the compact base list; account scores and national records hydrate in the background.
     initVuzi();
     const status = $('#catalogFreshness');
     if (status) status.textContent = 'Показываем основную часть каталога; загружаем полный список заведений…';
@@ -1113,6 +1113,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         status.textContent = 'Не удалось загрузить полный каталог. Сейчас показана основная часть (' + SCHOOLS.length.toLocaleString('ru-RU') + ' заведений); попробуй обновить страницу.';
       }
     });
-  } else if (page === 'exams') initExams();
+  } else {
+    if (window.studyGuideAuthReady) {
+      try { await window.studyGuideAuthReady; } catch {}
+    }
+    if (page === 'home') initHome();
+    else if (page === 'exams') initExams();
+  }
   initReveal();
 });
