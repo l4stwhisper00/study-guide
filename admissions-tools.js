@@ -7,7 +7,7 @@
   const write = (key, value) => { try { localStorage.setItem('nav_admissions_'+key, JSON.stringify(value)); } catch {} };
   const money = n => Number.isFinite(n) ? new Intl.NumberFormat('ru-RU').format(n)+' ₽/год' : 'Нет подтверждённых данных';
   const details = typeof CATALOG_DETAILS !== 'undefined' ? (CATALOG_DETAILS.schools || {}) : {};
-  const allSchools = Array.isArray(window.SCHOOLS) ? window.SCHOOLS : [];
+  const allSchools = typeof SCHOOLS !== 'undefined' && Array.isArray(SCHOOLS) ? SCHOOLS : [];
   const cats = typeof CATEGORIES !== 'undefined' ? CATEGORIES : [];
   const subs = typeof SUBJECTS !== 'undefined' ? SUBJECTS : {};
   const egeKeys = ['rus','math','phys','inf','soc','hist','eng','chem','bio'];
@@ -20,9 +20,9 @@
   const budgetPlaces = school => (getDetails(school).budgetPlaces || []).reduce((n,x)=>n+(Number(x.places)||0),0);
   const cityNames = [...new Set(allSchools.map(s=>s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
   const categoryName = key => cats.find(c=>c.key===key)?.name || 'Направление не уточнено';
-  const schoolUrl = s => s.u ? (String(s.u).startsWith('http')?s.u:'https://'+s.u) : '';
+  const schoolUrl = s => s.u ? (String(s.u).startsWith('http')?s.u:'https://'+s.u) : '';\n  const sourceUrl = s => { const d=getDetails(s); return (d.tuition||[]).find(x=>x.sourceUrl)?.sourceUrl || (d.budgetPlaces||[]).find(x=>x.sourceUrl)?.sourceUrl || d.sourceUrl || schoolUrl(s); };
   const knownScore = s => Number(s.s)>0 ? Number(s.s) : null;
-  const scoreStore = read('scores', {});
+  const scoreStore = (() => { try { return JSON.parse(localStorage.getItem('nav_scores') || '{}'); } catch { return read('scores', {}); } })();
   const scoreBox = $('#match-scores');
   scoreBox.innerHTML = egeKeys.map(k=>'<label>'+esc(subs[k]||k)+'<input type="number" min="0" max="100" step="1" inputmode="numeric" data-score="'+k+'" placeholder="—"></label>').join('') + '<label>Средний балл аттестата<input type="number" min="2" max="5" step=".1" data-score="gpa" placeholder="—"></label>';
   scoreBox.querySelectorAll('[data-score]').forEach(i=>i.value=scoreStore[i.dataset.score]||'');
@@ -52,7 +52,7 @@
     const wrap=$('#comparison-table-wrap');
     if(!chosen.length){wrap.innerHTML='';return;}
     const rows=[
-      ['Город',s=>s.c||'Нет данных'],['Тип',s=>s.t==='college'?'Колледж':'Вуз'],['Направление',s=>categoryName(s.cat)],['Нужные предметы',s=>(s.sub||[]).map(k=>subs[k]||k).join(', ')||'Нет данных'],['Проходной ориентир',s=>knownScore(s)===null?'Нет данных':(s.t==='college'?knownScore(s).toFixed(1):knownScore(s)+' баллов')],['Бюджетные места',s=>budgetPlaces(s)>0?budgetPlaces(s)+' мест':'Нет подтверждённых данных'],['Минимальная опубликованная цена',s=>money(annualPrice(s))],['Источник',s=>schoolUrl(s)?'<a href="'+esc(schoolUrl(s))+'" target="_blank" rel="noopener">Официальный сайт</a>':'Нет данных']
+      ['Город',s=>s.c||'Нет данных'],['Тип',s=>s.t==='college'?'Колледж':'Вуз'],['Направление',s=>categoryName(s.cat)],['Нужные предметы',s=>(s.sub||[]).map(k=>subs[k]||k).join(', ')||'Нет данных'],['Проходной ориентир',s=>knownScore(s)===null?'Нет данных':(s.t==='college'?knownScore(s).toFixed(1):knownScore(s)+' баллов')],['Бюджетные места',s=>budgetPlaces(s)>0?budgetPlaces(s)+' мест':'Нет подтверждённых данных'],['Минимальная опубликованная цена',s=>money(annualPrice(s))],['Источник',s=>sourceUrl(s)?'<a href="'+esc(sourceUrl(s))+'" target="_blank" rel="noopener">Открыть источник</a>':'Нет данных']
     ];
     wrap.innerHTML='<div style="overflow-x:auto"><table class="comparison-table"><thead><tr><th>Критерий</th>'+chosen.map(s=>'<th>'+esc(s.n)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,fn])=>'<tr><th>'+label+'</th>'+chosen.map(s=>'<td>'+fn(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   }
@@ -61,7 +61,7 @@
   function runMatch(e) {
     e?.preventDefault();
     const scores={};scoreBox.querySelectorAll('[data-score]').forEach(i=>{scores[i.dataset.score]=i.value===''?0:Number(i.value);});
-    write('scores',scores);
+    write('scores',scores); try { localStorage.setItem('nav_scores', JSON.stringify(scores)); if (typeof window.studyGuidePersist === 'function') void window.studyGuidePersist('scores', scores); } catch {}
     const city=$('#match-city').value.trim().toLocaleLowerCase('ru');
     const type=$('#match-type').value,cat=$('#match-category').value,funding=$('#match-funding').value;
     const matches=allSchools.filter(s=>(!city||String(s.c||'').toLocaleLowerCase('ru').includes(city))&&(type==='all'||s.t===type)&&(!cat||s.cat===cat));
@@ -125,7 +125,7 @@
     const total=Math.min(topics.length,weeks*sessions);
     const saved=read('plan',{});const tasks=[];
     for(let i=0;i<total;i++)tasks.push({id:key+'-'+i,topic:topics[i],week:Math.floor(i/sessions)+1,session:i%sessions+1});
-    saved[key]={exam:$('#plan-exam').value,weeks,sessions,tasks:saved[key]?.tasks||tasks.map(t=>({...t,done:false}))};
+    const previous=saved[key]?.tasks||[];const previousById=new Map(previous.map(t=>[t.id,t]));\n    saved[key]={exam:$('#plan-exam').value,weeks,sessions,tasks:tasks.map(t=>({...t,done:Boolean(previousById.get(t.id)?.done)}))};
     write('plan',saved);renderPlan(key);
   }
   function renderPlan(key=$('#plan-subject').value){
