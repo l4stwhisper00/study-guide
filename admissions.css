@@ -68,3 +68,10 @@
 .mock-history-list strong{font-size:.88rem;font-weight:600}
 .mock-history-list span{font-size:.82rem;color:var(--muted);text-align:right}
 @media(max-width:680px){.mock-history-list li{display:grid;gap:.2rem}.mock-history-list span{text-align:left}}
+
+.mock-mistakes{border-top:1px solid var(--border);padding-top:.9rem}
+.mock-mistakes h3{font-size:.98rem;margin-bottom:.6rem}
+.mock-mistake-list{list-style:none;padding:0;margin:0 0 .7rem;display:grid;gap:.45rem}
+.mock-mistake-list li{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;padding:.65rem .75rem;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.mock-mistake-list li span{font-size:.88rem}
+.mock-mistake-list li small{white-space:nowrap;color:var(--muted)}

@@ -222,6 +222,12 @@ try {
   pass(localKeys.length > 0 && JSON.stringify(localKeys) === JSON.stringify(cloudKeys),
     "Admissions local and cloud hydration keys must stay in sync");
   pass(localKeys.includes("mock_history"), "Mock attempt history must be included in cloud persistence");
+  pass(localKeys.includes("mock_mistakes"), "Mock mistake review must be included in cloud persistence");
+  const admissionsHtml = readFileSync(path.join(root, "admissions.html"), "utf8");
+  pass(toolsSource.includes("function renderMockMistakes()") && toolsSource.includes("startMock(true)"),
+    "Mock mistakes must be reviewable from the admissions page");
+  pass(toolsSource.includes(".slice(0,50)"), "Mock mistake storage must remain bounded");
+  pass(admissionsHtml.includes('id="mock-mistakes"'), "Admissions page must contain the mock mistake review region");
 } catch (error) {
   errors.push(`Admissions persistence validation failed: ${error.message}`);
 }
