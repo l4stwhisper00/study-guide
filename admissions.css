@@ -1,0 +1,62 @@
+/* Admissions tools: restrained, readable surfaces that fit the existing site. */
+.admissions-kicker{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:.35rem}
+.page-head{margin-bottom:1.6rem}
+.page-head h1{max-width:760px}
+.admissions-tabs{display:flex;gap:.45rem;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:0 0 .9rem;margin:0 0 2.2rem}
+.admissions-tabs a{padding:.45rem .75rem;border:1px solid var(--border);border-radius:8px;color:var(--ink);text-decoration:none;font-size:.9rem}
+.admissions-tabs a:hover{border-color:var(--accent);background:var(--surface-2)}
+.admissions-section{margin:0 0 3.2rem;scroll-margin-top:90px}
+.admissions-section .section-head{margin-bottom:1rem}
+.admissions-section .section-head h2{margin-bottom:.25rem}
+.admissions-section .section-head p{color:var(--muted);max-width:780px}
+.tool-panel{padding:1.15rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);display:grid;gap:1rem}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.tool-grid label,.score-entry-grid label{display:grid;gap:.35rem;font-size:.9rem;font-weight:600}
+.tool-grid input,.tool-grid select,.score-entry-grid input{width:100%;min-height:42px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg);padding:.55rem .7rem}
+.tool-subhead{display:flex;gap:.7rem;align-items:baseline;flex-wrap:wrap}
+.tool-subhead h3{font-size:1rem}.tool-subhead span,.muted-note{font-size:.84rem;color:var(--muted)}
+.score-entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.tool-actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.tool-results{display:grid;gap:.75rem;margin-top:1rem}
+.match-card,.comparison-item,.plan-week,.mock-question{padding:1rem;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.match-card h3{font-size:1.02rem;margin-bottom:.25rem}.match-card p{color:var(--muted);font-size:.9rem}
+.match-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.match-tag{font-size:.78rem;padding:.2rem .48rem;border-radius:5px;background:var(--surface-2);color:var(--muted)}
+.match-actions{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:.7rem}
+.match-actions a{font-size:.88rem}
+.match-actions button,.comparison-item button{border:1px solid var(--border-strong);background:transparent;border-radius:7px;padding:.4rem .65rem}
+.empty-note{padding:1rem;border:1px dashed var(--border-strong);border-radius:9px;color:var(--muted)}
+.comparison-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.comparison-item{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.comparison-item strong{font-size:.92rem}
+.comparison-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.9rem}
+.comparison-table th,.comparison-table td{padding:.7rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table th{color:var(--muted);font-weight:600;width:22%}
+.quiz-progress{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.88rem;color:var(--muted)}
+.plain-progress{height:5px;flex:1;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.plain-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.career-question h3{font-size:1.2rem;margin:.5rem 0 1rem}
+.answer-list{display:grid;gap:.55rem}
+.answer-choice{display:flex;gap:.65rem;align-items:flex-start;padding:.75rem;border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.answer-choice:has(input:checked){border-color:var(--accent);background:var(--surface-2)}
+.answer-choice input{margin-top:.25rem;accent-color:var(--accent)}
+.quiz-controls{display:flex;justify-content:space-between;gap:.7rem;margin-top:1rem}
+.career-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+.career-result-item{padding:.8rem;border:1px solid var(--border);border-radius:8px}
+.career-result-item strong{display:block}.career-result-item span{font-size:.84rem;color:var(--muted)}
+.plan-output{display:grid;gap:.65rem}
+.plan-week h3{font-size:.95rem;margin-bottom:.55rem}
+.plan-task{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;color:var(--ink);font-size:.9rem}
+.plan-task input{margin-top:.3rem;accent-color:var(--accent)}
+.plan-task.done span{text-decoration:line-through;color:var(--muted)}
+.mock-clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem}
+.mock-question h3{font-size:1rem;margin-bottom:.75rem}
+.mock-options{display:grid;gap:.45rem}
+.mock-options label{display:flex;gap:.55rem;align-items:flex-start;font-size:.92rem}
+.mock-options input{margin-top:.3rem;accent-color:var(--accent)}
+.mock-review{padding:.7rem 0;border-bottom:1px solid var(--border)}
+.mock-review:last-child{border-bottom:0}
+.mock-review strong{display:block;margin-bottom:.2rem}
+.mock-correct{color:var(--ok)}.mock-wrong{color:var(--bad)}
+@media(max-width:680px){.tool-grid,.score-entry-grid,.comparison-list,.career-result-grid{grid-template-columns:1fr}.tool-panel{padding:.85rem}.admissions-tabs{gap:.35rem}.admissions-tabs a{font-size:.82rem;padding:.4rem .55rem}.comparison-table{font-size:.82rem}.comparison-table th,.comparison-table td{padding:.5rem}}
+@media(prefers-reduced-motion:reduce){.plain-progress span{transition:none}}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подбор и план поступления — Навигатор выпускника</title>
+  <meta name="description" content="Подбери учебные заведения по баллам и интересам, сравни варианты, пройди профориентацию и составь план подготовки к экзаменам.">
+  <link rel="canonical" href="https://navigator.devs.li/admissions.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Навигатор выпускника">
+  <meta property="og:title" content="Подбор и план поступления — Навигатор выпускника">
+  <meta property="og:description" content="Подбор заведений, сравнение, профориентация и подготовка к ОГЭ и ЕГЭ.">
+  <meta property="og:url" content="https://navigator.devs.li/admissions.html">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="human-ui.css">
+  <link rel="stylesheet" href="admissions.css">
+</head>
+<body data-page="admissions">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="logo" href="index.html"><span class="logo-mark"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span><span class="logo-text">Навигатор выпускника</span></a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="vuzi.html">Заведения</a>
+        <a href="admissions.html" aria-current="page">Поступление</a>
+        <a href="exams.html">Подготовка</a>
+        <a href="account.html">Кабинет</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page">
+      <header class="page-head">
+        <p class="admissions-kicker">Поступление и подготовка</p>
+        <h1>Планируй следующий шаг</h1>
+        <p class="lead">Подбери заведения, сравни варианты и собери понятный план подготовки. Без обещаний поступления и без выдуманных данных.</p>
+      </header>
+
+      <nav class="admissions-tabs" aria-label="Инструменты поступления">
+        <a href="#matching">Подбор</a><a href="#comparison">Сравнение</a><a href="#career">Профориентация</a><a href="#study-plan">План подготовки</a><a href="#mock-exam">Пробный экзамен</a>
+      </nav>
+
+      <section class="admissions-section" id="matching">
+        <div class="section-head"><div><p class="admissions-kicker">01 · Поступление</p><h2>Подбор заведений</h2><p>Укажи город, направление и свои баллы. Результаты сортируются по соответствию введённым условиям.</p></div></div>
+        <form id="match-form" class="tool-panel">
+          <div class="tool-grid">
+            <label>Город или населённый пункт<input id="match-city" list="match-cities" placeholder="Например, Казань"><datalist id="match-cities"></datalist></label>
+            <label>Тип заведения<select id="match-type"><option value="all">Любой</option><option value="vuz">Вуз</option><option value="college">Колледж</option></select></label>
+            <label>Направление<select id="match-category"><option value="">Любое направление</option></select></label>
+            <label>Форма поступления<select id="match-funding"><option value="any">Любая</option><option value="budget">Интересует бюджет</option><option value="paid">Интересует платное</option></select></label>
+          </div>
+          <div class="tool-subhead"><h3>Мои результаты</h3><span>Можно заполнить только известные предметы</span></div>
+          <div id="match-scores" class="score-entry-grid"></div>
+          <div class="tool-actions"><button class="btn" type="submit">Подобрать заведения</button><button class="link-btn" type="reset" id="match-reset">Сбросить</button></div>
+        </form>
+        <p id="match-catalog-status" class="muted-note" role="status">Подключаем расширенный каталог заведений…</p>
+        <div id="match-results" class="tool-results" aria-live="polite"><p class="empty-note">Заполни условия и нажми «Подобрать заведения».</p></div>
+      </section>
+
+      <section class="admissions-section" id="comparison">
+        <div class="section-head"><div><p class="admissions-kicker">02 · Выбор</p><h2>Сравнение заведений</h2><p>Добавляй варианты из результатов подбора. Можно сравнить до четырёх.</p></div></div>
+        <div id="comparison-list" class="comparison-list"><p class="empty-note">Пока ничего не добавлено. Сначала подбери заведения.</p></div>
+        <div id="comparison-table-wrap"></div>
+      </section>
+
+      <section class="admissions-section" id="career">
+        <div class="section-head"><div><p class="admissions-kicker">03 · Интересы</p><h2>Профориентационный тест</h2><p>12 коротких ситуаций помогут увидеть направления, которые тебе ближе. Это ориентир для размышления, а не профессиональный диагноз.</p></div></div>
+        <div id="career-quiz" class="tool-panel">
+          <div class="quiz-progress"><span id="career-progress-label">Вопрос 1 из 12</span><div class="plain-progress"><span id="career-progress"></span></div></div>
+          <div id="career-question"></div>
+          <div id="career-result" hidden></div>
+        </div>
+      </section>
+
+      <section class="admissions-section" id="study-plan">
+        <div class="section-head"><div><p class="admissions-kicker">04 · Подготовка</p><h2>Личный план подготовки</h2><p>Собери расписание из тем на ближайшие недели. Отмечай выполненное — прогресс сохранится на этом устройстве.</p></div></div>
+        <div class="tool-panel">
+          <div class="tool-grid">
+            <label>Экзамен<select id="plan-exam"><option value="ЕГЭ">ЕГЭ</option><option value="ОГЭ">ОГЭ</option></select></label>
+            <label>Предмет<select id="plan-subject"></select></label>
+            <label>Сколько недель<select id="plan-weeks"><option value="2">2 недели</option><option value="4" selected>4 недели</option><option value="6">6 недель</option><option value="8">8 недель</option></select></label>
+            <label>Занятий в неделю<select id="plan-sessions"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></label>
+          </div>
+          <div class="tool-actions"><button class="btn" id="generate-plan" type="button">Составить план</button><button class="link-btn" id="clear-plan" type="button">Очистить план</button></div>
+          <div id="plan-output" class="plan-output"><p class="empty-note">Выбери предмет и параметры, чтобы составить план.</p></div>
+        </div>
+      </section>
+
+      <section class="admissions-section" id="mock-exam">
+        <div class="section-head"><div><p class="admissions-kicker">05 · Проверка знаний</p><h2>Пробный экзамен</h2><p>Небольшой тренировочный вариант с таймером, автоматической проверкой и разбором ответов. Задания авторские, не официальная демоверсия ФИПИ.</p></div></div>
+        <div class="tool-panel">
+          <div class="tool-grid">
+            <label>Предмет<select id="mock-subject"></select></label>
+            <label>Время<select id="mock-duration"><option value="15">15 минут</option><option value="25" selected>25 минут</option><option value="40">40 минут</option></select></label>
+          </div>
+          <div class="tool-actions"><button class="btn" id="mock-start" type="button">Начать вариант</button><span id="mock-clock" class="mock-clock" aria-live="off">25:00</span></div>
+          <div id="mock-area" class="mock-area"><p class="empty-note">Выбери предмет и начни тренировку.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-in"><p>© 2026 Навигатор выпускника · Данные об учебных заведениях требуют проверки по источникам</p><nav aria-label="Навигация в подвале"><a href="index.html">Главная</a><a href="vuzi.html">Заведения</a><a href="exams.html">Подготовка</a></nav></div></footer>
+  <script src="icons.js"></script><script src="data.js"></script><script src="data-extra.js"></script><script src="catalog-details.js"></script><script src="catalog-data-live.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script><script src="supabase-config.js"></script><script src="supabase-client.js"></script><script src="theme.js"></script><script src="admissions-tools.js"></script>
+</body>
+</html>
