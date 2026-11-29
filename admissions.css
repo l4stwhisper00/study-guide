@@ -61,3 +61,10 @@
 @media(max-width:680px){.tool-grid,.score-entry-grid,.comparison-list,.career-result-grid{grid-template-columns:1fr}.tool-panel{padding:.85rem}.admissions-tabs{gap:.35rem}.admissions-tabs a{font-size:.82rem;padding:.4rem .55rem}.comparison-table{font-size:.82rem}.comparison-table th,.comparison-table td{padding:.5rem}}
 @media(prefers-reduced-motion:reduce){.plain-progress span{transition:none}}
 \n/* Exam practice details */\n.mock-question{margin-bottom:.75rem}.mock-review{line-height:1.55}.mock-review p{margin:.25rem 0}.mock-area>h3{margin-bottom:.4rem}\n
+.mock-history{border-top:1px solid var(--border);padding-top:.9rem}
+.mock-history h3{font-size:.98rem;margin-bottom:.6rem}
+.mock-history-list{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.mock-history-list li{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;padding:.65rem .75rem;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.mock-history-list strong{font-size:.88rem;font-weight:600}
+.mock-history-list span{font-size:.82rem;color:var(--muted);text-align:right}
+@media(max-width:680px){.mock-history-list li{display:grid;gap:.2rem}.mock-history-list span{text-align:left}}

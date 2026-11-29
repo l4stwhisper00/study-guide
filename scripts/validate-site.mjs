@@ -186,6 +186,46 @@ try {
   errors.push(`Institution profile metadata validation failed: ${error.message}`);
 }
 
+// Verify that OGE mock questions are built from the separate OGE curriculum.
+try {
+  const curriculum = readFileSync(path.join(root, "oge-curriculum.js"), "utf8") +
+    "\n;globalThis.__ogeCurriculum = OGE_CURRICULUM;";
+  const context = { window: {} };
+  vm.runInNewContext(curriculum, context, { timeout: 2000 });
+  const bankSource = readFileSync(path.join(root, "mock-exam-data.js"), "utf8");
+  vm.runInNewContext(bankSource, context, { timeout: 2000 });
+  const curriculumData = context.__ogeCurriculum;
+  const bank = context.window.OGE_MOCK_BANK;
+  pass(bank && Object.keys(bank).length >= 8, "OGE mock bank must include the core OGE subjects");
+  for (const [subject, questions] of Object.entries(bank || {})) {
+    pass(Array.isArray(curriculumData[subject]?.topics), `OGE mock bank has no curriculum for ${subject}`);
+    pass(questions.length > 0, `OGE mock bank is empty for ${subject}`);
+    for (const question of questions) {
+      pass(typeof question.q === "string" && question.q.length > 0, `OGE ${subject}: question text is missing`);
+      pass(Array.isArray(question.a) && question.a.length >= 2, `OGE ${subject}: answer options are missing`);
+      pass(Number.isInteger(question.c) && question.c >= 0 && question.c < question.a.length, `OGE ${subject}: correct answer index is invalid`);
+    }
+  }
+  pass(Boolean(bank.math && bank.rus), "OGE mock bank must include mandatory mathematics and Russian language");
+} catch (error) {
+  errors.push(`OGE mock bank validation failed: ${error.message}`);
+}
+
+// Keep the admissions local-storage keys aligned with Supabase account hydration.
+try {
+  const toolsSource = readFileSync(path.join(root, "admissions-tools.js"), "utf8");
+  const clientSource = readFileSync(path.join(root, "supabase-client.js"), "utf8");
+  const localKeys = toolsSource.match(/const admissionKeys = \[([^\]]+)\]/)?.[1]
+    ?.match(/'[^']+'/g)?.map(value => value.slice(1, -1)) || [];
+  const cloudKeys = clientSource.match(/const admissionsKeys = \[([^\]]+)\]/)?.[1]
+    ?.match(/'[^']+'/g)?.map(value => value.slice(1, -1)) || [];
+  pass(localKeys.length > 0 && JSON.stringify(localKeys) === JSON.stringify(cloudKeys),
+    "Admissions local and cloud hydration keys must stay in sync");
+  pass(localKeys.includes("mock_history"), "Mock attempt history must be included in cloud persistence");
+} catch (error) {
+  errors.push(`Admissions persistence validation failed: ${error.message}`);
+}
+
 // Fail if an actual Supabase secret has accidentally been committed.
 for (const file of files.filter((file) => /\.(?:js|ts|json|html)$/i.test(file))) {
   const source = readFileSync(file, "utf8");

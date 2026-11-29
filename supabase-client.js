@@ -21,7 +21,7 @@
 
   let activeUserId = null;
   let isHydrating = false;
-  const admissionsKeys = ['compare', 'scores', 'career_result', 'plan', 'last_mock'];
+  const admissionsKeys = ['compare', 'scores', 'career_result', 'plan', 'last_mock', 'mock_history'];
   const readAdmissionsLocal = () => {
     const value = {};
     for (const key of admissionsKeys) {

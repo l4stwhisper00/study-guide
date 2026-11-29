@@ -4,7 +4,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const read = (key, fallback) => { try { const v=localStorage.getItem('nav_admissions_'+key); return v===null?fallback:JSON.parse(v); } catch { return fallback; } };
-  const admissionKeys = ['compare', 'scores', 'career_result', 'plan', 'last_mock'];
+  const admissionKeys = ['compare', 'scores', 'career_result', 'plan', 'last_mock', 'mock_history'];
   const write = (key, value) => {
     try {
       localStorage.setItem('nav_admissions_'+key, JSON.stringify(value));
@@ -73,14 +73,34 @@
   });
   $('#match-category').innerHTML+=[...cats].map(c=>'<option value="'+esc(c.key)+'">'+esc(c.name)+'</option>').join('');
   const topicSubjects = typeof EXAM_TOPICS !== 'undefined' ? EXAM_TOPICS : {};
-  function fillPlanSubjects(){const exam=$('#plan-exam').value;const available=Object.keys(topicSubjects).filter(k=>String(topicSubjects[k].exam||'').includes(exam));const select=$('#plan-subject');const previous=select.value;select.innerHTML=available.map(k=>'<option value="'+esc(k)+'">'+esc(topicSubjects[k].name||subs[k]||k)+'</option>').join('');if(available.includes(previous))select.value=previous;}
+  function fillPlanSubjects(){
+    const exam=$('#plan-exam').value;
+    const source=exam==='ОГЭ'?(typeof OGE_CURRICULUM!=='undefined'?OGE_CURRICULUM:{}):topicSubjects;
+    const available=Object.keys(source).filter(k=>exam==='ОГЭ'
+      ? Array.isArray(source[k].topics)&&source[k].topics.length
+      : String(source[k].exam||'').includes(exam));
+    const select=$('#plan-subject'),previous=select.value;
+    select.innerHTML=available.map(k=>'<option value="'+esc(k)+'">'+esc(source[k].name||subs[k]||k)+'</option>').join('');
+    if(available.includes(previous))select.value=previous;
+  }
+  const planStorageKey=(exam,key)=>exam==='ОГЭ'?'oge-'+key:key;
   fillPlanSubjects();
   const mockExamSelect=$('#mock-exam-type');
+  function getMockBank(exam){
+    if(exam==='ОГЭ') return typeof OGE_MOCK_BANK!=='undefined' ? OGE_MOCK_BANK : {};
+    return bank;
+  }
   function fillMockSubjects(){
     const exam=mockExamSelect.value;
-    const available=Object.keys(topicSubjects).filter(k=>String(topicSubjects[k].exam||'').includes(exam));
+    const available=exam==='ОГЭ'
+      ? Object.keys(getMockBank(exam)).filter(k=>Array.isArray(getMockBank(exam)[k])&&getMockBank(exam)[k].length)
+      : egeKeys.filter(k=>topicSubjects[k]);
     const select=$('#mock-subject'),previous=select.value;
-    select.innerHTML=available.map(k=>'<option value="'+esc(k)+'">'+esc(topicSubjects[k].name||subs[k]||k)+'</option>').join('');
+    select.disabled=!available.length;
+    select.innerHTML=available.length?available.map(k=>{
+      const name=exam==='ОГЭ'?(OGE_CURRICULUM?.[k]?.name||subs[k]||k):(topicSubjects[k]?.name||subs[k]||k);
+      return '<option value="'+esc(k)+'">'+esc(name)+'</option>';
+    }).join(''):'<option value="">Нет доступных заданий</option>';
     if(available.includes(previous))select.value=previous;
   }
   fillMockSubjects();
@@ -188,25 +208,34 @@
 
   /* Personal plan, based on the topic list already used by the learning section. */
   function generatePlan(){
-    const key=$('#plan-subject').value,meta=topicSubjects[key];if(!meta)return;
-    const weeks=Number($('#plan-weeks').value),sessions=Number($('#plan-sessions').value),topics=meta.topics||[];
-    const total=Math.min(topics.length,weeks*sessions);
-    const saved=read('plan',{});const tasks=[];
-    for(let i=0;i<total;i++)tasks.push({id:key+'-'+i,topic:topics[i],week:Math.floor(i/sessions)+1,session:i%sessions+1});
-    const previous=saved[key]?.tasks||[];const previousById=new Map(previous.map(t=>[t.id,t]));
-    saved[key]={exam:$('#plan-exam').value,weeks,sessions,tasks:tasks.map(t=>({...t,done:Boolean(previousById.get(t.id)?.done)}))};
-    write('plan',saved);renderPlan(key);
+    const exam=$('#plan-exam').value,key=$('#plan-subject').value;
+    const source=exam==='ОГЭ'?(typeof OGE_CURRICULUM!=='undefined'?OGE_CURRICULUM:{}):topicSubjects;
+    const meta=source[key];if(!meta)return;
+    const topics=exam==='ОГЭ'?(meta.topics||[]).map(topic=>topic.title).filter(Boolean):(meta.topics||[]);
+    const weeks=Number($('#plan-weeks').value),sessions=Number($('#plan-sessions').value);
+    const storageKey=planStorageKey(exam,key),total=Math.min(topics.length,weeks*sessions);
+    const saved=read('plan',{}),tasks=[];
+    for(let i=0;i<total;i++)tasks.push({id:storageKey+'-'+i,topic:topics[i],week:Math.floor(i/sessions)+1,session:i%sessions+1});
+    const previous=saved[storageKey]?.tasks||[];
+    const previousById=new Map(previous.map(t=>[t.id,t]));
+    saved[storageKey]={exam,subject:key,weeks,sessions,tasks:tasks.map(t=>({...t,done:Boolean(previousById.get(t.id)?.done)}))};
+    write('plan',saved);renderPlan(storageKey);
   }
-  function renderPlan(key=$('#plan-subject').value){
-    const plan=read('plan',{})[key],out=$('#plan-output');if(!plan){out.innerHTML='<p class="empty-note">План ещё не создан.</p>';return;}
+  function renderPlan(key=planStorageKey($('#plan-exam').value,$('#plan-subject').value)){
+    const plan=read('plan',{})[key],out=$('#plan-output');
+    if(!plan){out.innerHTML='<p class="empty-note">План ещё не создан.</p>';return;}
     const grouped={};plan.tasks.forEach(t=>(grouped[t.week]??=[]).push(t));
     out.innerHTML=Object.entries(grouped).map(([week,tasks])=>'<section class="plan-week"><h3>Неделя '+week+'</h3>'+tasks.map(t=>'<label class="plan-task '+(t.done?'done':'')+'"><input type="checkbox" data-plan-task="'+esc(t.id)+'" '+(t.done?'checked':'')+'><span>Занятие '+t.session+': '+esc(t.topic)+'</span></label>').join('')+'</section>').join('');
   }
   $('#generate-plan').addEventListener('click',generatePlan);
-  $('#clear-plan').addEventListener('click',()=>{const p=read('plan',{});delete p[$('#plan-subject').value];write('plan',p);renderPlan();});
+  $('#clear-plan').addEventListener('click',()=>{const p=read('plan',{});delete p[planStorageKey($('#plan-exam').value,$('#plan-subject').value)];write('plan',p);renderPlan();});
   $('#plan-subject').addEventListener('change',()=>renderPlan());
   $('#plan-exam').addEventListener('change',()=>{fillPlanSubjects();renderPlan();});
-  $('#plan-output').addEventListener('change',e=>{const box=e.target.closest('[data-plan-task]');if(!box)return;const key=$('#plan-subject').value,p=read('plan',{});if(p[key]){const task=p[key].tasks.find(t=>t.id===box.dataset.planTask);if(task)task.done=box.checked;write('plan',p);renderPlan(key);}});
+  $('#plan-output').addEventListener('change',e=>{
+    const box=e.target.closest('[data-plan-task]');if(!box)return;
+    const key=planStorageKey($('#plan-exam').value,$('#plan-subject').value),p=read('plan',{});
+    if(p[key]){const task=p[key].tasks.find(t=>t.id===box.dataset.planTask);if(task)task.done=box.checked;write('plan',p);renderPlan(key);}
+  });
   renderPlan();
 
   /* Small timed practice variants with transparent explanations. */
@@ -321,8 +350,10 @@
   function clockText(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
   function drawClock(){const left=Math.max(0,Math.ceil((mockEnd-Date.now())/1000));clock.textContent=clockText(left);if(left===0)finishMock();}
   function startMock(){
-    clearInterval(mockTicker);const subject=$('#mock-subject').value;
-    const pool=bank[subject]||bank.math;mockItems=shuffle(pool).slice(0,Math.min(10,pool.length));mockAnswers={};mockFinished=false;
+    clearInterval(mockTicker);const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
+    const examBank=getMockBank(exam),pool=examBank[subject]||[];
+    if(!pool.length){mockItems=[];mockAnswers={};mockFinished=false;mockArea.innerHTML='<p class="empty-note">Для выбранного предмета пока нет заданий. Выбери другой предмет.</p>';return;}
+    mockItems=shuffle(pool).slice(0,Math.min(10,pool.length));mockAnswers={};mockFinished=false;
     mockEnd=Date.now()+Number($('#mock-duration').value)*60000;drawClock();mockTicker=setInterval(drawClock,1000);
     mockArea.innerHTML=mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3><div class="mock-options">'+q.a.map((a,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(a)+'</span></label>').join('')+'</div></article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
     mockArea.querySelectorAll('input[type=radio]').forEach(i=>i.addEventListener('change',()=>{mockAnswers[Number(i.name.split('-')[1])]=Number(i.value);}));
@@ -332,11 +363,29 @@
     if(mockFinished||!mockItems.length)return;mockFinished=true;clearInterval(mockTicker);
     const correct=mockItems.reduce((n,q,i)=>n+(mockAnswers[i]===q.c?1:0),0);
     const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
-    write('last_mock',{exam,subject,correct,total:mockItems.length,percent:Math.round(correct/mockItems.length*100),completedAt:new Date().toISOString()});
-    const subjectName=topicSubjects[$('#mock-subject').value]?.name||$('#mock-subject').value;
+    const attempt={exam,subject,correct,total:mockItems.length,percent:Math.round(correct/mockItems.length*100),completedAt:new Date().toISOString()};
+    write('last_mock',attempt);
+    const history=read('mock_history',[]);
+    write('mock_history',[attempt,...(Array.isArray(history)?history:[])].slice(0,30));
+    renderMockHistory();
+    const subjectName=(exam==='ОГЭ'?(OGE_CURRICULUM?.[subject]?.name):(topicSubjects[subject]?.name))||subject;
     mockArea.innerHTML='<h3>'+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+(mockItems.length-Object.keys(mockAnswers).length)+'.</p>'+mockItems.map((q,i)=>'<div class="mock-review"><strong class="'+(mockAnswers[i]===q.c?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(mockAnswers[i]===q.c?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(mockAnswers[i]===undefined?'не выбран':q.a[mockAnswers[i]])+'</p><p>Правильный ответ: '+esc(q.a[q.c])+'</p><p class="muted-note">'+esc(q.e)+'</p></div>').join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
     $('#mock-again').addEventListener('click',startMock);clock.textContent='00:00';
   }
+  function renderMockHistory(){
+    const target=$('#mock-history');
+    if(!target)return;
+    const history=read('mock_history',[]);
+    const rows=Array.isArray(history)?history.slice(0,30):[];
+    target.innerHTML=rows.length
+      ? '<h3>История попыток</h3><ol class="mock-history-list">'+rows.map(item=>{
+          const name=(item.exam==='ОГЭ'?(OGE_CURRICULUM?.[item.subject]?.name):(topicSubjects[item.subject]?.name))||item.subject||'Предмет';
+          const date=Number.isNaN(Date.parse(item.completedAt||''))?'':new Date(item.completedAt).toLocaleString('ru-RU');
+          return '<li><strong>'+esc(item.exam||'Экзамен')+' · '+esc(name)+'</strong><span>'+Number(item.correct||0)+' из '+Number(item.total||0)+' · '+Number(item.percent||0)+'%'+(date?' · '+esc(date):'')+'</span></li>';
+        }).join('')+'</ol>'
+      : '<p class="empty-note">Здесь будут сохраняться результаты последних 30 попыток.</p>';
+  }
+  renderMockHistory();
   $('#mock-start').addEventListener('click',startMock);
 
   // Refresh in-memory UI when a session is restored, signed out, or switched.
@@ -353,5 +402,6 @@
     clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;
     clock.textContent=clockText(Number($('#mock-duration').value)*60);
     mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';
+    renderMockHistory();
   });
 })();
