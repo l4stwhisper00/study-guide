@@ -21,7 +21,7 @@ const walk = (dir) => {
 };
 
 const files = walk(root);
-const analyticsPolicyMigration = files.find((file) => file.endsWith("20261129090000_harden_analytics_event_insert_policy.sql"));
+const analyticsPolicyMigration = files.find((file) => file.endsWith("20261129084831_harden_analytics_event_insert_policy.sql"));
 pass(Boolean(analyticsPolicyMigration), "Analytics insert policy migration must be present");
 if (analyticsPolicyMigration) {
   const policySql = readFileSync(analyticsPolicyMigration, "utf8");
