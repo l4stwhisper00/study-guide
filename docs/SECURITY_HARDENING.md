@@ -17,6 +17,7 @@ The Edge Function validates requests, restricts browser origins to the productio
 - The browser contains only the public Supabase publishable key; no service-role key is present in public client code.
 - User profiles and notes have owner-only RLS.
 - The private `study-avatars` Storage bucket restricts each user's objects to their own UUID folder.
+- Public analytics inserts are restricted to the supported visitor identity: an event may be anonymous (`user_id` null) or attributed only to `auth.uid()`. The table's existing constraints bound event names, page paths, and labels; only allowlisted admins can read events.
 - Course read policies restrict learners to published courses, modules, lessons, and exercises. Admin writes are checked against the `site_admins` allowlist.
 - Correct exercise answers remain in the private schema and are checked through authenticated Edge Functions.
 - Exercise answer checking has a per-user request limit, bounded request bodies, UUID and answer-size validation, published-content checks, and non-cacheable responses.
