@@ -408,7 +408,7 @@
     const saved=read('mock_mistakes',[]);
     const rows=(Array.isArray(saved)?saved:[]).filter(item=>item.exam===exam&&item.subject===subject);
     target.innerHTML=rows.length
-      ? '<h3>Ошибки для повторения · '+rows.length+'</h3><ul class="mock-mistake-list">'+rows.slice(0,12).map(item=>'<li><span>'+esc(item.q)+'</span><small>Ошибок: '+Number(item.count||1)+'</small></li>').join('')+'</ul><button type="button" class="link-btn" id="mock-review-mistakes">Повторить ошибки по этому предмету</button>'
+      ? '<h3>Ошибки для повторения · '+rows.length+'</h3><ul class="mock-mistake-list">'+rows.slice(0,12).map(item=>'<li><span>'+esc(item.q)+'</span><small>Ошибок: '+Number(item.count||1)+'</small></li>').join('')+'</ul><button type="button" class="link-btn" id="mock-review-mistakes">Повторить до 10 ошибок по этому предмету</button>'
       : '<p class="empty-note">Ошибок по выбранному предмету пока нет. Неправильные ответы из пробников появятся здесь.</p>';
     const button=$('#mock-review-mistakes',target);
     if(button)button.addEventListener('click',()=>startMock(true));
