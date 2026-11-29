@@ -1047,21 +1047,6 @@ function initExams() {
 }
 
 /* ---------- Точка входа ---------- */
-function loadNationalCatalog() {
-  if (typeof CATALOG_NATIONAL !== 'undefined') return Promise.resolve(true);
-  return new Promise(resolve => {
-    const script = document.createElement('script');
-    script.src = 'catalog-national.js';
-    script.async = true;
-    script.onload = () => resolve(typeof CATALOG_NATIONAL !== 'undefined');
-    script.onerror = () => {
-      script.remove();
-      resolve(false);
-    };
-    document.head.appendChild(script);
-  });
-}
-
 document.addEventListener('DOMContentLoaded', async () => {
   // Restore authenticated users' cloud scores/progress before rendering page state.
   if (window.studyGuideAuthReady) {
@@ -1069,13 +1054,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   const page = document.body.dataset.page;
   if (page === 'home') initHome();
-  else if (page === 'vuzi') {
-    const loaded = await loadNationalCatalog();
-    if (!loaded) {
-      const status = $('#catalogFreshness');
-      if (status) status.textContent = 'Не удалось загрузить расширенный каталог. Сейчас показана базовая часть; попробуй обновить страницу.';
-    }
-    initVuzi();
-  } else if (page === 'exams') initExams();
+  else if (page === 'vuzi') initVuzi();
+  else if (page === 'exams') initExams();
   initReveal();
 });
