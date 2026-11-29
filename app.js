@@ -934,10 +934,11 @@ function initVuzi() {
     renderStats();
     render();
   };
-  window.addEventListener('study-guide-auth-state', () => {
+  window.refreshVuziUserState = () => {
     fillScores();
     render();
-  });
+  };
+  window.addEventListener('study-guide-auth-state', window.refreshVuziUserState);
 }
 
 /* ---------- Страница подготовки ---------- */
@@ -1103,6 +1104,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (page === 'vuzi') {
     // Render immediately from the compact base list; account scores and national records hydrate in the background.
     initVuzi();
+    if (window.studyGuideAuthReady) {
+      Promise.resolve(window.studyGuideAuthReady).then(() => window.refreshVuziUserState?.()).catch(() => {});
+    }
     const status = $('#catalogFreshness');
     if (status) status.textContent = 'Показываем основную часть каталога; загружаем полный список заведений…';
     loadNationalCatalog().then(loaded => {
