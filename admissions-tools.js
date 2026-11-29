@@ -17,7 +17,7 @@
     const values = (getDetails(school).tuition || []).map(x=>Number(x.annualRub)).filter(n=>Number.isFinite(n)&&n>0);
     return values.length ? Math.min(...values) : null;
   };
-  const budgetPlaces = school => (getDetails(school).budgetPlaces || []).reduce((n,x)=>n+(Number(x.places)||0),0);
+  const budgetPlaces = school => (getDetails(school).budgetPlaces || []).reduce((n,x)=>n+(Number(x.count)||0),0);
   const cityNames = [...new Set(allSchools.map(s=>s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
   const categoryName = key => cats.find(c=>c.key===key)?.name || 'Направление не уточнено';
   const schoolUrl = s => s.u ? (String(s.u).startsWith('http')?s.u:'https://'+s.u) : '';
