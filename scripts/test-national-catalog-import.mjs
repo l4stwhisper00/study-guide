@@ -62,6 +62,24 @@ try {
 
   const catalog = context.__result.CATALOG_NATIONAL;
   const imported = catalog.records;
+  const baseContext = {};
+  vm.runInNewContext(
+    readFileSync(path.join(root, 'data.js'), 'utf8') + '\\n' +
+    readFileSync(path.join(root, 'data-extra.js'), 'utf8') +
+    '\\n;globalThis.__baseSchools = SCHOOLS.slice();',
+    baseContext,
+    { timeout: 5000 }
+  );
+  const baseSchools = baseContext.__baseSchools;
+  const baseIds = new Set(baseSchools.map(record => record.id));
+  const expectedAdded = imported.filter(record => !baseIds.has(record.id));
+  const combinedIds = new Set(context.__result.SCHOOLS.map(record => record.id));
+  if (expectedAdded.some(record => !combinedIds.has(record.id))) {
+    throw new Error('National catalogue bundle did not append its imported records to SCHOOLS');
+  }
+  if (context.__result.SCHOOLS.length !== baseSchools.length + expectedAdded.length) {
+    throw new Error('Combined SCHOOLS length does not match the base and imported records');
+  }
   if (statsContext.__stats.totalRecords !== context.__result.SCHOOLS.length) {
     throw new Error('Generated catalogue stats do not match the combined catalogue');
   }
