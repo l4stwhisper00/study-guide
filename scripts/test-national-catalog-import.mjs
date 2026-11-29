@@ -31,6 +31,8 @@ try {
     '--source-url', 'https://tutvidnee.ru/data/'
   ];
   execFileSync(process.execPath, [...commonArgs, '--output', outputPath], { cwd: root, stdio: 'pipe' });
+  const statsContext = {};
+  vm.runInNewContext(readFileSync(path.join(temp, 'catalog-stats.js'), 'utf8') + '\n;globalThis.__stats = CATALOG_STATS;', statsContext, { timeout: 1000 });
   execFileSync(process.execPath, [...commonArgs, '--snapshot', '2025', '--output', yearOutputPath], { cwd: root, stdio: 'pipe' });
   execFileSync(process.execPath, [...commonArgs, '--preserve-existing-national', 'true', '--output', preservedOutputPath], {
     cwd: root,
@@ -60,6 +62,13 @@ try {
 
   const catalog = context.__result.CATALOG_NATIONAL;
   const imported = catalog.records;
+  if (statsContext.__stats.totalRecords !== context.__result.SCHOOLS.length) {
+    throw new Error('Generated catalogue stats do not match the combined catalogue');
+  }
+  if (statsContext.__stats.vuz !== context.__result.SCHOOLS.filter(record => record.t === 'vuz').length ||
+      statsContext.__stats.college !== context.__result.SCHOOLS.filter(record => record.t === 'college').length) {
+    throw new Error('Generated university/college stats do not match the combined catalogue');
+  }
   if (imported.length !== 5) throw new Error('Expected 5 records after deduplication/status filtering, got ' + imported.length);
   if (catalog.uniqueCities !== 2) throw new Error('Expected two cities, got ' + catalog.uniqueCities);
   if (catalog.byType.college !== 4 || catalog.byType.vuz !== 1) throw new Error('Unexpected counts by education level');
