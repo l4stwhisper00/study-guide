@@ -344,6 +344,17 @@
     {q:'Какова сумма коэффициентов в уравнении 2H₂ + O₂ → 2H₂O?',a:['3','4','5','6'],c:2,e:'Сумма коэффициентов: 2 + 1 + 2 = 5.'}
   ];
   bank.phys[2].e='Q = cmΔT = 4200·2·5 = 42000 Дж = 42 кДж.';
+
+  // Short-answer tasks require the learner to enter the result rather than choose an option.
+  bank.math.push({type:'text',q:'Решите уравнение 2x + 5 = 17. Введите значение x.',answer:'6',accepted:['6,0'],e:'2x = 12, поэтому x = 6.'});
+  bank.rus.push({type:'text',q:'Запишите слово с нормативным ударением: звонит.',answer:'звонит',accepted:['звонит'],e:'Нормативное ударение: звонИт.'});
+  bank.soc.push({type:'text',q:'Как называется устойчивое повышение общего уровня цен?',answer:'инфляция',accepted:['инфляция'],e:'Инфляция — устойчивый рост общего уровня цен.'});
+  bank.inf.push({type:'text',q:'Переведите десятичное число 13 в двоичную систему. Введите запись без индекса основания.',answer:'1101',accepted:['1101'],e:'13 = 8 + 4 + 1, поэтому двоичная запись — 1101.'});
+  bank.phys.push({type:'text',q:'Тело прошло 150 м за 30 с. Найдите скорость в м/с.',answer:'5',accepted:['5,0'],e:'v = s/t = 150/30 = 5 м/с.'});
+  bank.eng.push({type:'text',q:'Complete the sentence: She ___ (go) to school every day.',answer:'goes',accepted:['goes'],e:'В Present Simple с she к глаголу добавляется окончание -s.'});
+  bank.hist.push({type:'text',q:'В каком году в России отменили крепостное право? Введите год.',answer:'1861',accepted:['1861'],e:'Манифест об отмене крепостного права был подписан в 1861 году.'});
+  bank.bio.push({type:'text',q:'Сколько хромосом обычно содержит соматическая клетка человека?',answer:'46',accepted:['46'],e:'В норме соматические клетки человека содержат 46 хромосом.'});
+  bank.chem.push({type:'text',q:'Запишите химическую формулу воды латинскими буквами и цифрой.',answer:'H2O',accepted:['H₂O','h2o'],e:'Молекула воды состоит из двух атомов водорода и одного атома кислорода: H₂O.'});
   const shuffle = items => {const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   let mockItems=[],mockAnswers={},mockEnd=0,mockTicker=null,mockFinished=false,mockReviewMode=false;
   const clock=$('#mock-clock'),mockArea=$('#mock-area');
@@ -353,21 +364,29 @@
     clearInterval(mockTicker);const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
     const examBank=getMockBank(exam);
     const savedMistakes=read('mock_mistakes',[]);
-    const mistakePool=(Array.isArray(savedMistakes)?savedMistakes:[]).filter(item=>item.exam===exam&&item.subject===subject).map(item=>({q:item.q,a:item.a,c:item.c,e:item.e}));
+    const mistakePool=(Array.isArray(savedMistakes)?savedMistakes:[]).filter(item=>item.exam===exam&&item.subject===subject).map(item=>({type:item.type||'choice',q:item.q,a:Array.isArray(item.a)?item.a:[],c:item.c,answer:item.answer,accepted:Array.isArray(item.accepted)?item.accepted:[],e:item.e}));
     const pool=reviewOnly?mistakePool:(examBank[subject]||[]);
     mockReviewMode=Boolean(reviewOnly);
     if(!pool.length){mockItems=[];mockAnswers={};mockFinished=false;mockArea.innerHTML='<p class="empty-note">'+(reviewOnly?'Пока нет ошибок для повторения по этому предмету.':'Для выбранного предмета пока нет заданий. Выбери другой предмет.')+'</p>';return;}
     mockItems=shuffle(pool).slice(0,Math.min(10,pool.length));mockAnswers={};mockFinished=false;
     mockExamSelect.disabled=true;$('#mock-subject').disabled=true;$('#mock-duration').disabled=true;$('#mock-start').disabled=true;
     mockEnd=Date.now()+Number($('#mock-duration').value)*60000;drawClock();mockTicker=setInterval(drawClock,1000);
-    mockArea.innerHTML=(reviewOnly?'<p class="muted-note">Повторение вопросов, в которых раньше были ошибки.</p>':'')+mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3><div class="mock-options">'+q.a.map((a,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(a)+'</span></label>').join('')+'</div></article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
-    mockArea.querySelectorAll('input[type=radio]').forEach(i=>i.addEventListener('change',()=>{mockAnswers[Number(i.name.split('-')[1])]=Number(i.value);}));
+    mockArea.innerHTML=(reviewOnly?'<p class="muted-note">Повторение вопросов, в которых раньше были ошибки.</p>':'')+mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3>'+(q.type==='text'?'<label class="mock-short-answer">Твой ответ<input class="mock-answer-input" type="text" data-mock-answer="'+i+'" autocomplete="off" spellcheck="false" placeholder="Введи ответ" aria-label="Ответ на задание '+(i+1)+'"></label>':'<div class="mock-options">'+q.a.map((option,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(option)+'</span></label>').join('')+'</div>')+'</article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
+    mockArea.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>{mockAnswers[Number(input.name.split('-')[1])]=Number(input.value);}));
+    mockArea.querySelectorAll('[data-mock-answer]').forEach(input=>input.addEventListener('input',()=>{mockAnswers[Number(input.dataset.mockAnswer)]=input.value;}));
     $('#mock-submit').addEventListener('click',finishMock);
   }
   function finishMock(){
     if(mockFinished||!mockItems.length)return;mockFinished=true;clearInterval(mockTicker);
     mockExamSelect.disabled=false;$('#mock-subject').disabled=false;$('#mock-duration').disabled=false;$('#mock-start').disabled=false;
-    const correct=mockItems.reduce((n,q,i)=>n+(mockAnswers[i]===q.c?1:0),0);
+    const normalizeAnswer=value=>String(value??'').normalize('NFC').trim().toLocaleLowerCase('ru').replace(/\\s+/g,'').replace(/,/g,'.');
+    const isCorrect=(question,value)=>question.type==='text'
+      ? [question.answer,...(question.accepted||[])].some(candidate=>normalizeAnswer(candidate)!==''&&normalizeAnswer(candidate)===normalizeAnswer(value))
+      : Number(value)===question.c;
+    const correctAnswer=question=>question.type==='text'?question.answer:question.a[question.c];
+    const hasAnswer=value=>value!==undefined&&String(value).trim()!=='';
+    const correct=mockItems.reduce((n,q,i)=>n+(isCorrect(q,mockAnswers[i])?1:0),0);
+    const unanswered=mockItems.reduce((n,q,i)=>n+(!hasAnswer(mockAnswers[i])?1:0),0);
     const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
     const attempt={exam,subject,correct,total:mockItems.length,percent:Math.round(correct/mockItems.length*100),completedAt:new Date().toISOString()};
     write('last_mock',attempt);
@@ -377,14 +396,14 @@
     const mistakeMap=new Map((Array.isArray(read('mock_mistakes',[]))?read('mock_mistakes',[]):[]).map(item=>[item.id,item]));
     for(let i=0;i<mockItems.length;i++){
       const question=mockItems[i],id=exam+'|'+subject+'|'+question.q;
-      if(mockAnswers[i]===question.c){mistakeMap.delete(id);continue;}
+      if(isCorrect(question,mockAnswers[i])){mistakeMap.delete(id);continue;}
       const previous=mistakeMap.get(id);
-      mistakeMap.set(id,{id,exam,subject,q:question.q,a:question.a.slice(),c:question.c,e:question.e||'',count:Number(previous?.count||0)+1,lastSeen:attempt.completedAt});
+      mistakeMap.set(id,{id,exam,subject,type:question.type||'choice',q:question.q,a:Array.isArray(question.a)?question.a.slice():[],c:question.c,answer:question.answer,accepted:Array.isArray(question.accepted)?question.accepted.slice():[],e:question.e||'',count:Number(previous?.count||0)+1,lastSeen:attempt.completedAt});
     }
     write('mock_mistakes',[...mistakeMap.values()].sort((x,y)=>String(y.lastSeen).localeCompare(String(x.lastSeen))).slice(0,50));
     renderMockMistakes();
     const subjectName=(exam==='ОГЭ'?(OGE_CURRICULUM?.[subject]?.name):(topicSubjects[subject]?.name))||subject;
-    mockArea.innerHTML='<h3>'+(mockReviewMode?'Повторение ошибок · ':'')+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+(mockItems.length-Object.keys(mockAnswers).length)+'.</p>'+mockItems.map((q,i)=>'<div class="mock-review"><strong class="'+(mockAnswers[i]===q.c?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(mockAnswers[i]===q.c?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(mockAnswers[i]===undefined?'не выбран':q.a[mockAnswers[i]])+'</p><p>Правильный ответ: '+esc(q.a[q.c])+'</p><p class="muted-note">'+esc(q.e)+'</p></div>').join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
+    mockArea.innerHTML='<h3>'+(mockReviewMode?'Повторение ошибок · ':'')+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+unanswered+'.</p>'+mockItems.map((q,i)=>{const ok=isCorrect(q,mockAnswers[i]),given=hasAnswer(mockAnswers[i])?mockAnswers[i]:'не выбран';return '<div class="mock-review"><strong class="'+(ok?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(ok?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(given)+'</p><p>Правильный ответ: '+esc(correctAnswer(q))+'</p><p class="muted-note">'+esc(q.e)+'</p></div>';}).join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
     $('#mock-again').addEventListener('click',()=>startMock(false));clock.textContent='00:00';
   }
   function renderMockHistory(){
