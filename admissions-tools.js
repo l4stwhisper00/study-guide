@@ -30,7 +30,9 @@
   $('#match-cities').innerHTML=cityNames.map(c=>'<option value="'+esc(c)+'"></option>').join('');
   $('#match-category').innerHTML+=[...cats].map(c=>'<option value="'+esc(c.key)+'">'+esc(c.name)+'</option>').join('');
   const topicSubjects = typeof EXAM_TOPICS !== 'undefined' ? EXAM_TOPICS : {};
-  Object.keys(topicSubjects).forEach(k=>{const label=topicSubjects[k].name||subs[k]||k; $('#plan-subject').insertAdjacentHTML('beforeend','<option value="'+esc(k)+'">'+esc(label)+'</option>'); $('#mock-subject').insertAdjacentHTML('beforeend','<option value="'+esc(k)+'">'+esc(label)+'</option>');});
+  function fillPlanSubjects(){const exam=$('#plan-exam').value;const available=Object.keys(topicSubjects).filter(k=>String(topicSubjects[k].exam||'').includes(exam));const select=$('#plan-subject');const previous=select.value;select.innerHTML=available.map(k=>'<option value="'+esc(k)+'">'+esc(topicSubjects[k].name||subs[k]||k)+'</option>').join('');if(available.includes(previous))select.value=previous;}
+  fillPlanSubjects();
+  $('#mock-subject').innerHTML=['math','rus','soc','inf'].map(k=>'<option value="'+k+'">'+esc(topicSubjects[k]?.name||subs[k]||k)+'</option>').join('');
 
   function chance(s, scores) {
     if(s.t==='college') {
@@ -138,6 +140,7 @@
   $('#generate-plan').addEventListener('click',generatePlan);
   $('#clear-plan').addEventListener('click',()=>{const p=read('plan',{});delete p[$('#plan-subject').value];write('plan',p);renderPlan();});
   $('#plan-subject').addEventListener('change',()=>renderPlan());
+  $('#plan-exam').addEventListener('change',()=>{fillPlanSubjects();renderPlan();});
   $('#plan-output').addEventListener('change',e=>{const box=e.target.closest('[data-plan-task]');if(!box)return;const key=$('#plan-subject').value,p=read('plan',{});if(p[key]){const task=p[key].tasks.find(t=>t.id===box.dataset.planTask);if(task)task.done=box.checked;write('plan',p);renderPlan(key);}});
   renderPlan();
 
