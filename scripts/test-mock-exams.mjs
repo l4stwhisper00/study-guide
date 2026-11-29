@@ -27,7 +27,7 @@ function validateBank(bank, label) {
     const questions = bank[subject];
     assert(Array.isArray(questions) && questions.length > 0, label + ' is missing ' + subject);
     const shortAnswers = questions.filter(question => question.type === 'text');
-    assert(shortAnswers.length > 0, label + ' is missing short-answer tasks for ' + subject);
+    assert(shortAnswers.length >= 3, label + ' must include at least three short-answer tasks for ' + subject);
     for (const question of questions) {
       assert(typeof question.q === 'string' && question.q.trim(), label + '/' + subject + ' has an empty question');
       if (question.type === 'text') {
