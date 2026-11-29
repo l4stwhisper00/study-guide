@@ -104,7 +104,7 @@
     if(available.includes(previous))select.value=previous;
   }
   fillMockSubjects();
-  mockExamSelect.addEventListener('change',()=>{fillMockSubjects();clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;clock.textContent=clockText(Number($('#mock-duration').value)*60);mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';renderMockMistakes();});
+  mockExamSelect.addEventListener('change',()=>{fillMockSubjects();clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;mockReviewMode=false;clock.textContent=clockText(Number($('#mock-duration').value)*60);mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';renderMockMistakes();});
 
   function chance(s, scores) {
     if(s.t==='college') {
@@ -413,7 +413,7 @@
   }
   renderMockMistakes();
   $('#mock-start').addEventListener('click',()=>startMock(false));
-  $('#mock-subject').addEventListener('change',renderMockMistakes);
+  $('#mock-subject').addEventListener('change',()=>{clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;mockReviewMode=false;clock.textContent=clockText(Number($('#mock-duration').value)*60);mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';renderMockMistakes();});
 
   // Refresh in-memory UI when a session is restored, signed out, or switched.
   window.addEventListener('study-guide-auth-state', () => {
