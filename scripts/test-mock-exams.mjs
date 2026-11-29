@@ -48,7 +48,7 @@ const helperStart = admissions.indexOf('    const normalizeAnswer=');
 const helperEnd = admissions.indexOf('    const correct=mockItems.reduce', helperStart);
 assert(helperStart >= 0 && helperEnd > helperStart, 'Could not locate mock answer-checking helpers');
 vm.runInNewContext(admissions.slice(helperStart, helperEnd) +
-  '\\nglobalThis.__mockAnswerHelpers = { isCorrect, correctAnswer, hasAnswer };', context, { timeout: 5000 });
+  '\nglobalThis.__mockAnswerHelpers = { isCorrect, correctAnswer, hasAnswer };', context, { timeout: 5000 });
 const helpers = context.__mockAnswerHelpers;
 assert(helpers.isCorrect({type:'text',answer:'H2O',accepted:['H₂O']}, 'h2o'), 'Typed answers must be case-insensitive');
 assert(helpers.isCorrect({type:'text',answer:'6',accepted:['6,0']}, '6,0'), 'Typed answers must accept configured decimal-comma variants');
