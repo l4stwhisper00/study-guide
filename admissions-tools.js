@@ -28,6 +28,28 @@
   scoreBox.innerHTML = egeKeys.map(k=>'<label>'+esc(subs[k]||k)+'<input type="number" min="0" max="100" step="1" inputmode="numeric" data-score="'+k+'" placeholder="—"></label>').join('') + '<label>Средний балл аттестата<input type="number" min="2" max="5" step=".1" data-score="gpa" placeholder="—"></label>';
   scoreBox.querySelectorAll('[data-score]').forEach(i=>i.value=scoreStore[i.dataset.score]||'');
   $('#match-cities').innerHTML=cityNames.map(c=>'<option value="'+esc(c)+'"></option>').join('');
+  const matchButton=$('#match-form button[type="submit"]');
+  const catalogStatus=$('#match-catalog-status');
+  matchButton.disabled=true;
+  matchButton.textContent='Загружаем каталог…';
+  function loadNationalCatalog(){
+    if(typeof CATALOG_NATIONAL!=='undefined')return Promise.resolve(true);
+    return new Promise(resolve=>{
+      const script=document.createElement('script');
+      script.src='catalog-national.js';script.async=true;
+      script.onload=()=>resolve(typeof CATALOG_NATIONAL!=='undefined');
+      script.onerror=()=>{script.remove();resolve(false);};
+      document.head.appendChild(script);
+    });
+  }
+  loadNationalCatalog().then(loaded=>{
+    matchButton.disabled=false;matchButton.textContent='Подобрать заведения';
+    const cities=[...new Set(allSchools.map(s=>s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+    $('#match-cities').innerHTML=cities.map(c=>'<option value="'+esc(c)+'"></option>').join('');
+    catalogStatus.textContent=loaded
+      ? 'Расширенный каталог загружен: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Данные без подтверждения отмечаются отдельно.'
+      : 'Не удалось загрузить расширенный каталог. Подбор доступен по основной базе ('+allSchools.length+' заведений).';
+  });
   $('#match-category').innerHTML+=[...cats].map(c=>'<option value="'+esc(c.key)+'">'+esc(c.name)+'</option>').join('');
   const topicSubjects = typeof EXAM_TOPICS !== 'undefined' ? EXAM_TOPICS : {};
   function fillPlanSubjects(){const exam=$('#plan-exam').value;const available=Object.keys(topicSubjects).filter(k=>String(topicSubjects[k].exam||'').includes(exam));const select=$('#plan-subject');const previous=select.value;select.innerHTML=available.map(k=>'<option value="'+esc(k)+'">'+esc(topicSubjects[k].name||subs[k]||k)+'</option>').join('');if(available.includes(previous))select.value=previous;}
