@@ -14,7 +14,7 @@ a,button,input,select{transition:color .15s ease,border-color .15s ease,backgrou
 /* Exam track selector */
 .exam-track-control{display:grid;grid-template-columns:auto minmax(150px,240px);align-items:center;gap:.45rem .8rem;max-width:560px;margin:1.25rem 0 1.5rem;padding:1rem 1.1rem;border:1px solid var(--border-strong);border-radius:14px;background:var(--surface)}
 .exam-track-control label{font-weight:650}
-.exam-track-control select{width:100%;min-height:42px;padding:.55rem .8rem;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface-2);color:var(--text);font:inherit}
+.exam-track-control select{width:100%;min-height:42px;padding:.55rem .8rem;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface-2);color:var(--ink);font:inherit}
 .exam-track-control p{grid-column:1/-1;margin:0;font-size:.88rem;line-height:1.5;color:var(--muted)}
 .drill-note{line-height:1.7}
 .drill-msg{line-height:1.6}
