@@ -55,7 +55,9 @@
       localStorage.removeItem('nav_scores');
       localStorage.removeItem('nav_done');
       localStorage.removeItem('nav_progress_owner');
-      clearAdmissionsLocal();
+      // Keep guest workspace data on an anonymous visit, but clear any data
+      // previously associated with a signed-in account.
+      if (activeUserId || localStorage.getItem('nav_admissions_owner')) clearAdmissionsLocal();
       isHydrating = false;
       window.dispatchEvent(new CustomEvent('study-guide-auth-state', { detail: { user: null } }));
       return null;
