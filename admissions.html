@@ -94,11 +94,12 @@
       </section>
 
       <section class="admissions-section" id="mock-exam">
-        <div class="section-head"><div><p class="admissions-kicker">05 · Проверка знаний</p><h2>Пробный экзамен</h2><p>Небольшой тренировочный вариант с таймером, автоматической проверкой и разбором ответов. Задания авторские, не официальная демоверсия ФИПИ.</p></div></div>
+        <div class="section-head"><div><p class="admissions-kicker">05 · Проверка знаний</p><h2>Пробный экзамен</h2><p>Тренировочный вариант по выбранному предмету: задания, таймер, автоматическая проверка и разбор. Материалы авторские, не официальная демоверсия ФИПИ.</p></div></div>
         <div class="tool-panel">
           <div class="tool-grid">
+            <label>Экзамен<select id="mock-exam-type"><option value="ЕГЭ">ЕГЭ</option><option value="ОГЭ">ОГЭ</option></select></label>
             <label>Предмет<select id="mock-subject"></select></label>
-            <label>Время<select id="mock-duration"><option value="15">15 минут</option><option value="25" selected>25 минут</option><option value="40">40 минут</option></select></label>
+            <label>Время<select id="mock-duration"><option value="15">15 минут</option><option value="25" selected>25 минут</option><option value="40">40 минут</option><option value="60">60 минут</option></select></label>
           </div>
           <div class="tool-actions"><button class="btn" id="mock-start" type="button">Начать вариант</button><span id="mock-clock" class="mock-clock" aria-live="off">25:00</span></div>
           <div id="mock-area" class="mock-area"><p class="empty-note">Выбери предмет и начни тренировку.</p></div>
