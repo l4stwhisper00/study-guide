@@ -402,5 +402,6 @@
     clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;
     clock.textContent=clockText(Number($('#mock-duration').value)*60);
     mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';
+    renderMockHistory();
   });
 })();
