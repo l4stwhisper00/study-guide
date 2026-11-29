@@ -73,7 +73,17 @@
   });
   $('#match-category').innerHTML+=[...cats].map(c=>'<option value="'+esc(c.key)+'">'+esc(c.name)+'</option>').join('');
   const topicSubjects = typeof EXAM_TOPICS !== 'undefined' ? EXAM_TOPICS : {};
-  function fillPlanSubjects(){const exam=$('#plan-exam').value;const available=Object.keys(topicSubjects).filter(k=>String(topicSubjects[k].exam||'').includes(exam));const select=$('#plan-subject');const previous=select.value;select.innerHTML=available.map(k=>'<option value="'+esc(k)+'">'+esc(topicSubjects[k].name||subs[k]||k)+'</option>').join('');if(available.includes(previous))select.value=previous;}
+  function fillPlanSubjects(){
+    const exam=$('#plan-exam').value;
+    const source=exam==='ОГЭ'?(typeof OGE_CURRICULUM!=='undefined'?OGE_CURRICULUM:{}):topicSubjects;
+    const available=Object.keys(source).filter(k=>exam==='ОГЭ'
+      ? Array.isArray(source[k].topics)&&source[k].topics.length
+      : String(source[k].exam||'').includes(exam));
+    const select=$('#plan-subject'),previous=select.value;
+    select.innerHTML=available.map(k=>'<option value="'+esc(k)+'">'+esc(source[k].name||subs[k]||k)+'</option>').join('');
+    if(available.includes(previous))select.value=previous;
+  }
+  const planStorageKey=(exam,key)=>exam==='ОГЭ'?'oge-'+key:key;
   fillPlanSubjects();
   const mockExamSelect=$('#mock-exam-type');
   function getMockBank(exam){
@@ -198,25 +208,34 @@
 
   /* Personal plan, based on the topic list already used by the learning section. */
   function generatePlan(){
-    const key=$('#plan-subject').value,meta=topicSubjects[key];if(!meta)return;
-    const weeks=Number($('#plan-weeks').value),sessions=Number($('#plan-sessions').value),topics=meta.topics||[];
-    const total=Math.min(topics.length,weeks*sessions);
-    const saved=read('plan',{});const tasks=[];
-    for(let i=0;i<total;i++)tasks.push({id:key+'-'+i,topic:topics[i],week:Math.floor(i/sessions)+1,session:i%sessions+1});
-    const previous=saved[key]?.tasks||[];const previousById=new Map(previous.map(t=>[t.id,t]));
-    saved[key]={exam:$('#plan-exam').value,weeks,sessions,tasks:tasks.map(t=>({...t,done:Boolean(previousById.get(t.id)?.done)}))};
-    write('plan',saved);renderPlan(key);
+    const exam=$('#plan-exam').value,key=$('#plan-subject').value;
+    const source=exam==='ОГЭ'?(typeof OGE_CURRICULUM!=='undefined'?OGE_CURRICULUM:{}):topicSubjects;
+    const meta=source[key];if(!meta)return;
+    const topics=exam==='ОГЭ'?(meta.topics||[]).map(topic=>topic.title).filter(Boolean):(meta.topics||[]);
+    const weeks=Number($('#plan-weeks').value),sessions=Number($('#plan-sessions').value);
+    const storageKey=planStorageKey(exam,key),total=Math.min(topics.length,weeks*sessions);
+    const saved=read('plan',{}),tasks=[];
+    for(let i=0;i<total;i++)tasks.push({id:storageKey+'-'+i,topic:topics[i],week:Math.floor(i/sessions)+1,session:i%sessions+1});
+    const previous=saved[storageKey]?.tasks||[];
+    const previousById=new Map(previous.map(t=>[t.id,t]));
+    saved[storageKey]={exam,subject:key,weeks,sessions,tasks:tasks.map(t=>({...t,done:Boolean(previousById.get(t.id)?.done)}))};
+    write('plan',saved);renderPlan(storageKey);
   }
-  function renderPlan(key=$('#plan-subject').value){
-    const plan=read('plan',{})[key],out=$('#plan-output');if(!plan){out.innerHTML='<p class="empty-note">План ещё не создан.</p>';return;}
+  function renderPlan(key=planStorageKey($('#plan-exam').value,$('#plan-subject').value)){
+    const plan=read('plan',{})[key],out=$('#plan-output');
+    if(!plan){out.innerHTML='<p class="empty-note">План ещё не создан.</p>';return;}
     const grouped={};plan.tasks.forEach(t=>(grouped[t.week]??=[]).push(t));
     out.innerHTML=Object.entries(grouped).map(([week,tasks])=>'<section class="plan-week"><h3>Неделя '+week+'</h3>'+tasks.map(t=>'<label class="plan-task '+(t.done?'done':'')+'"><input type="checkbox" data-plan-task="'+esc(t.id)+'" '+(t.done?'checked':'')+'><span>Занятие '+t.session+': '+esc(t.topic)+'</span></label>').join('')+'</section>').join('');
   }
   $('#generate-plan').addEventListener('click',generatePlan);
-  $('#clear-plan').addEventListener('click',()=>{const p=read('plan',{});delete p[$('#plan-subject').value];write('plan',p);renderPlan();});
+  $('#clear-plan').addEventListener('click',()=>{const p=read('plan',{});delete p[planStorageKey($('#plan-exam').value,$('#plan-subject').value)];write('plan',p);renderPlan();});
   $('#plan-subject').addEventListener('change',()=>renderPlan());
   $('#plan-exam').addEventListener('change',()=>{fillPlanSubjects();renderPlan();});
-  $('#plan-output').addEventListener('change',e=>{const box=e.target.closest('[data-plan-task]');if(!box)return;const key=$('#plan-subject').value,p=read('plan',{});if(p[key]){const task=p[key].tasks.find(t=>t.id===box.dataset.planTask);if(task)task.done=box.checked;write('plan',p);renderPlan(key);}});
+  $('#plan-output').addEventListener('change',e=>{
+    const box=e.target.closest('[data-plan-task]');if(!box)return;
+    const key=planStorageKey($('#plan-exam').value,$('#plan-subject').value),p=read('plan',{});
+    if(p[key]){const task=p[key].tasks.find(t=>t.id===box.dataset.planTask);if(task)task.done=box.checked;write('plan',p);renderPlan(key);}
+  });
   renderPlan();
 
   /* Small timed practice variants with transparent explanations. */
