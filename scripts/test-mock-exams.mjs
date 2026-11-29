@@ -44,6 +44,20 @@ function validateBank(bank, label) {
 
 const ogeCount = validateBank(ogeBank, 'OGE');
 const egeCount = validateBank(egeBank, 'EGE');
+const helperStart = admissions.indexOf('    const normalizeAnswer=');
+const helperEnd = admissions.indexOf('    const correct=mockItems.reduce', helperStart);
+assert(helperStart >= 0 && helperEnd > helperStart, 'Could not locate mock answer-checking helpers');
+vm.runInNewContext(admissions.slice(helperStart, helperEnd) +
+  '\\nglobalThis.__mockAnswerHelpers = { isCorrect, correctAnswer, hasAnswer };', context, { timeout: 5000 });
+const helpers = context.__mockAnswerHelpers;
+assert(helpers.isCorrect({type:'text',answer:'H2O',accepted:['H₂O']}, 'h2o'), 'Typed answers must be case-insensitive');
+assert(helpers.isCorrect({type:'text',answer:'6',accepted:['6,0']}, '6,0'), 'Typed answers must accept configured decimal-comma variants');
+assert(helpers.isCorrect({type:'text',answer:'слово',accepted:['слово']}, '  СЛО ВО  ') === false, 'Typed answers must not accept changed internal spelling');
+assert(helpers.isCorrect({a:['нет','да'],c:1}, 1), 'Multiple-choice answers must still be checked by option index');
+assert(helpers.correctAnswer({type:'text',answer:'H2O'}) === 'H2O', 'Typed-answer review must show the expected value');
+assert(helpers.correctAnswer({a:['нет','да'],c:1}) === 'да', 'Multiple-choice review must show the selected option text');
+assert(!helpers.hasAnswer('   '), 'Whitespace-only input must count as unanswered');
+
 assert(admissions.includes("replace(/\\s+/g,'')"), 'Typed answers must normalize whitespace');
 assert(admissions.includes('data-mock-answer'), 'Mock exam UI must render typed-answer inputs');
 assert(admissions.includes("question.type==='text'"), 'Mock exam engine must score typed answers');
