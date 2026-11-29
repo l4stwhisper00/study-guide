@@ -38,38 +38,52 @@
   const schoolUrl = s => s.u ? (String(s.u).startsWith('http')?s.u:'https://'+s.u) : '';
   const sourceUrl = s => { const d=getDetails(s); return (d.tuition||[]).find(x=>x.sourceUrl)?.sourceUrl || (d.budgetPlaces||[]).find(x=>x.sourceUrl)?.sourceUrl || d.sourceUrl || schoolUrl(s); };
   const knownScore = s => Number(s.s)>0 ? Number(s.s) : null;
-  const scoreStore = (() => { try { return JSON.parse(localStorage.getItem('nav_scores') || '{}'); } catch { return read('scores', {}); } })();
   const scoreBox = $('#match-scores');
   scoreBox.innerHTML = egeKeys.map(k=>'<label>'+esc(subs[k]||k)+'<input type="number" min="0" max="100" step="1" inputmode="numeric" data-score="'+k+'" placeholder="—"></label>').join('') + '<label>Средний балл аттестата<input type="number" min="2" max="5" step=".1" data-score="gpa" placeholder="—"></label>';
-  scoreBox.querySelectorAll('[data-score]').forEach(i=>i.value=scoreStore[i.dataset.score]||'');
   $('#match-cities').innerHTML=cityNames.map(c=>'<option value="'+esc(c)+'"></option>').join('');
   const matchButton=$('#match-form button[type="submit"]');
   const catalogStatus=$('#match-catalog-status');
   matchButton.disabled=true;
-  matchButton.textContent='Загружаем каталог…';
+  matchButton.textContent='Подготовка…';
+  let nationalCatalogPromise=null;
   function loadNationalCatalog(){
     if(typeof CATALOG_NATIONAL!=='undefined')return Promise.resolve(true);
-    return new Promise(resolve=>{
+    if(nationalCatalogPromise)return nationalCatalogPromise;
+    nationalCatalogPromise=new Promise(resolve=>{
       const script=document.createElement('script');
       script.src='catalog-national.js';script.async=true;
-      script.onload=()=>resolve(typeof CATALOG_NATIONAL!=='undefined');
-      script.onerror=()=>{script.remove();resolve(false);};
+      script.onload=()=>{
+        const loaded=typeof CATALOG_NATIONAL!=='undefined';
+        if(!loaded)nationalCatalogPromise=null;
+        resolve(loaded);
+      };
+      script.onerror=()=>{script.remove();nationalCatalogPromise=null;resolve(false);};
       document.head.appendChild(script);
     });
+    return nationalCatalogPromise;
+  }
+  function refreshMatchCities(){
+    const cities=[...new Set(allSchools.map(s=>s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+    $('#match-cities').innerHTML=cities.map(c=>'<option value="'+esc(c)+'"></option>').join('');
   }
   const authReady=window.studyGuideAuthReady?Promise.resolve(window.studyGuideAuthReady).catch(()=>null):Promise.resolve(null);
-  Promise.all([loadNationalCatalog(),authReady]).then(([loaded])=>{
+  authReady.then(()=>{
     const latestScores=(()=>{try{return JSON.parse(localStorage.getItem('nav_scores')||'{}');}catch{return {};}})();
     scoreBox.querySelectorAll('[data-score]').forEach(input=>{input.value=latestScores[input.dataset.score]??'';});
     matchButton.disabled=false;matchButton.textContent='Подобрать заведения';
-    const cities=[...new Set(allSchools.map(s=>s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
-    $('#match-cities').innerHTML=cities.map(c=>'<option value="'+esc(c)+'"></option>').join('');
-    catalogStatus.textContent=loaded
-      ? 'Расширенный каталог загружен: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Данные без подтверждения отмечаются отдельно.'
-      : 'Не удалось загрузить расширенный каталог. Подбор доступен по основной базе ('+allSchools.length+' заведений).';
+    refreshMatchCities();
+    catalogStatus.textContent='Основной список готов: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Полный каталог загрузится при первом подборе.';
+    selectedIds.clear();
+    const savedCompare=read('compare',[]);
+    if(Array.isArray(savedCompare))savedCompare.forEach(id=>selectedIds.add(id));
     renderComparison();
     renderPlan();
     restoreCareerResult();
+    renderMockHistory();
+    renderMockMistakes();
+    if(selectedIds.size){
+      void loadNationalCatalog().then(loaded=>{if(loaded){refreshMatchCities();renderComparison();catalogStatus.textContent='Полный каталог загружен: '+allSchools.length.toLocaleString('ru-RU')+' заведений.';}});
+    }
   });
   $('#match-category').innerHTML+=[...cats].map(c=>'<option value="'+esc(c.key)+'">'+esc(c.name)+'</option>').join('');
   const topicSubjects = typeof EXAM_TOPICS !== 'undefined' ? EXAM_TOPICS : {};
@@ -133,8 +147,21 @@
   }
   $('#comparison-list').addEventListener('click',e=>{const b=e.target.closest('[data-remove-compare]');if(!b)return;selectedIds.delete(b.dataset.removeCompare);write('compare',[...selectedIds]);renderComparison();});
   function addCompare(id){if(selectedIds.has(id))return;if(selectedIds.size>=4){alert('Можно сравнить не больше четырёх заведений.');return;}selectedIds.add(id);write('compare',[...selectedIds]);renderComparison();}
-  function runMatch(e) {
+  async function runMatch(e) {
     e?.preventDefault();
+    if(typeof CATALOG_NATIONAL==='undefined'){
+      matchButton.disabled=true;matchButton.textContent='Загружаем…';
+      catalogStatus.textContent='Подгружаем полный каталог перед первым подбором…';
+      const loaded=await loadNationalCatalog();
+      matchButton.disabled=false;matchButton.textContent='Подобрать заведения';
+      if(loaded){
+        refreshMatchCities();
+        catalogStatus.textContent='Полный каталог загружен: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Данные без подтверждения отмечаются отдельно.';
+        renderComparison();
+      }else{
+        catalogStatus.textContent='Не удалось загрузить полный каталог. Подбор продолжится по основной базе ('+allSchools.length.toLocaleString('ru-RU')+' заведений).';
+      }
+    }
     const scores={};scoreBox.querySelectorAll('[data-score]').forEach(i=>{scores[i.dataset.score]=i.value===''?0:Number(i.value);});
     write('scores',scores); try { localStorage.setItem('nav_scores', JSON.stringify(scores)); if (typeof window.studyGuidePersist === 'function') void window.studyGuidePersist('scores', scores); } catch {}
     const city=$('#match-city').value.trim().toLocaleLowerCase('ru');
@@ -236,7 +263,7 @@
     const key=planStorageKey($('#plan-exam').value,$('#plan-subject').value),p=read('plan',{});
     if(p[key]){const task=p[key].tasks.find(t=>t.id===box.dataset.planTask);if(task)task.done=box.checked;write('plan',p);renderPlan(key);}
   });
-  renderPlan();
+  /* Plan rendering waits until the signed-in workspace has been hydrated. */
 
   /* Small timed practice variants with transparent explanations. */
   const bank={
@@ -344,6 +371,36 @@
     {q:'Какова сумма коэффициентов в уравнении 2H₂ + O₂ → 2H₂O?',a:['3','4','5','6'],c:2,e:'Сумма коэффициентов: 2 + 1 + 2 = 5.'}
   ];
   bank.phys[2].e='Q = cmΔT = 4200·2·5 = 42000 Дж = 42 кДж.';
+
+  // Short-answer tasks require the learner to enter the result rather than choose an option.
+  bank.math.push({type:'text',q:'Решите уравнение x² − 5x + 6 = 0. Введите меньший корень.',answer:'2',accepted:['2,0'],e:'Корни уравнения — 2 и 3; меньший корень равен 2.'});
+  bank.rus.push({type:'text',q:'Укажите приставку в слове «беззвучный».',answer:'без',accepted:['без-'],e:'Приставка — без-, корень — -звуч-.'});
+  bank.soc.push({type:'text',q:'Как называется процесс усвоения человеком социальных норм и ценностей?',answer:'социализация',accepted:['социализация'],e:'Социализация — усвоение социальных норм, ценностей и моделей поведения.'});
+  bank.inf.push({type:'text',q:'Сколько бит содержат два байта?',answer:'16',accepted:['16'],e:'Один байт равен 8 битам; два байта — 16 битам.'});
+  bank.phys.push({type:'text',q:'На тело массой 2 кг действует сила 10 Н. Найдите ускорение в м/с².',answer:'5',accepted:['5,0','5 м/с²'],e:'По второму закону Ньютона a = F/m = 10/2 = 5 м/с².'});
+  bank.eng.push({type:'text',q:'Complete: They ___ (be) at home yesterday.',answer:'were',accepted:['were'],e:'Для they в Past Simple используется форма were.'});
+  bank.hist.push({type:'text',q:'В каком году началась Великая Отечественная война?',answer:'1941',accepted:['1941'],e:'Начало Великой Отечественной войны — 22 июня 1941 года.'});
+  bank.bio.push({type:'text',q:'Какой органоид клетки является основным местом клеточного дыхания?',answer:'митохондрия',accepted:['митохондрии'],e:'Основные этапы клеточного дыхания у эукариот проходят в митохондриях.'});
+  bank.chem.push({type:'text',q:'Какой газ выделяется при взаимодействии кислоты с карбонатом?',answer:'углекислый газ',accepted:['co2','co₂','углекислый газ'],e:'При реакции кислоты с карбонатом выделяется углекислый газ.'});
+  bank.math.push({type:'text',q:'Решите уравнение 2x + 5 = 17. Введите значение x.',answer:'6',accepted:['6,0'],e:'2x = 12, поэтому x = 6.'});
+  bank.rus.push({type:'text',q:'Вставьте пропущенную букву и запишите слово целиком: звон..т.',answer:'звонит',accepted:['звонит'],e:'Нормативное ударение: звонИт.'});
+  bank.soc.push({type:'text',q:'Как называется устойчивое повышение общего уровня цен?',answer:'инфляция',accepted:['инфляция'],e:'Инфляция — устойчивый рост общего уровня цен.'});
+  bank.inf.push({type:'text',q:'Переведите десятичное число 13 в двоичную систему. Введите запись без индекса основания.',answer:'1101',accepted:['1101'],e:'13 = 8 + 4 + 1, поэтому двоичная запись — 1101.'});
+  bank.phys.push({type:'text',q:'Тело прошло 150 м за 30 с. Найдите скорость в м/с.',answer:'5',accepted:['5,0'],e:'v = s/t = 150/30 = 5 м/с.'});
+  bank.eng.push({type:'text',q:'Complete the sentence: She ___ (go) to school every day.',answer:'goes',accepted:['goes'],e:'В Present Simple с she к глаголу добавляется окончание -s.'});
+  bank.hist.push({type:'text',q:'В каком году в России отменили крепостное право? Введите год.',answer:'1861',accepted:['1861'],e:'Манифест об отмене крепостного права был подписан в 1861 году.'});
+  bank.bio.push({type:'text',q:'Сколько хромосом обычно содержит соматическая клетка человека?',answer:'46',accepted:['46'],e:'В норме соматические клетки человека содержат 46 хромосом.'});
+  bank.chem.push({type:'text',q:'Запишите химическую формулу воды латинскими буквами и цифрой.',answer:'H2O',accepted:['H₂O','h2o'],e:'Молекула воды состоит из двух атомов водорода и одного атома кислорода: H₂O.'});
+  bank.math.push({type:'text',q:'Сколько процентов составляет число 15 от числа 60?',answer:'25',accepted:['25%'],e:'15 / 60 × 100% = 25%.'});
+  bank.rus.push({type:'text',q:'Какой частью речи является слово «быстро» в предложении «Он быстро ответил»?',answer:'наречие',accepted:['наречие'],e:'Слово «быстро» обозначает признак действия и отвечает на вопрос «как?», это наречие.'});
+  bank.soc.push({type:'text',q:'Как называется форма государственного устройства, при которой субъекты обладают определённой самостоятельностью?',answer:'федерация',accepted:['федерация'],e:'Федерация — союзное государство, состоящее из субъектов с определённой самостоятельностью.'});
+  bank.inf.push({type:'text',q:'Какому десятичному числу соответствует двоичная запись 1010?',answer:'10',accepted:['десять'],e:'1010₂ = 8 + 2 = 10₁₀.'});
+  bank.phys.push({type:'text',q:'Сила 10 Н перемещает тело на 3 м по направлению движения. Найдите работу в джоулях.',answer:'30',accepted:['30 дж','30дж'],e:'A = F × s = 10 × 3 = 30 Дж.'});
+  bank.eng.push({type:'text',q:'Complete: I have ___ (finish) my homework.',answer:'finished',accepted:['finished'],e:'В Present Perfect используется have + третья форма глагола: finished.'});
+  bank.hist.push({type:'text',q:'В каком году произошло Бородинское сражение?',answer:'1812',accepted:['1812'],e:'Бородинское сражение произошло 7 сентября 1812 года.'});
+  bank.bio.push({type:'text',q:'Как называется процесс деления соматической клетки, при котором образуются две генетически сходные клетки?',answer:'митоз',accepted:['митоз'],e:'Митоз обеспечивает образование двух генетически сходных дочерних клеток.'});
+  bank.chem.push({type:'text',q:'Как называется химический элемент с символом Fe?',answer:'железо',accepted:['железо'],e:'Fe — химический символ железа.'});
+
   const shuffle = items => {const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   let mockItems=[],mockAnswers={},mockEnd=0,mockTicker=null,mockFinished=false,mockReviewMode=false;
   const clock=$('#mock-clock'),mockArea=$('#mock-area');
@@ -353,21 +410,29 @@
     clearInterval(mockTicker);const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
     const examBank=getMockBank(exam);
     const savedMistakes=read('mock_mistakes',[]);
-    const mistakePool=(Array.isArray(savedMistakes)?savedMistakes:[]).filter(item=>item.exam===exam&&item.subject===subject).map(item=>({q:item.q,a:item.a,c:item.c,e:item.e}));
+    const mistakePool=(Array.isArray(savedMistakes)?savedMistakes:[]).filter(item=>item.exam===exam&&item.subject===subject).map(item=>({type:item.type||'choice',q:item.q,a:Array.isArray(item.a)?item.a:[],c:item.c,answer:item.answer,accepted:Array.isArray(item.accepted)?item.accepted:[],e:item.e}));
     const pool=reviewOnly?mistakePool:(examBank[subject]||[]);
     mockReviewMode=Boolean(reviewOnly);
     if(!pool.length){mockItems=[];mockAnswers={};mockFinished=false;mockArea.innerHTML='<p class="empty-note">'+(reviewOnly?'Пока нет ошибок для повторения по этому предмету.':'Для выбранного предмета пока нет заданий. Выбери другой предмет.')+'</p>';return;}
     mockItems=shuffle(pool).slice(0,Math.min(10,pool.length));mockAnswers={};mockFinished=false;
     mockExamSelect.disabled=true;$('#mock-subject').disabled=true;$('#mock-duration').disabled=true;$('#mock-start').disabled=true;
     mockEnd=Date.now()+Number($('#mock-duration').value)*60000;drawClock();mockTicker=setInterval(drawClock,1000);
-    mockArea.innerHTML=(reviewOnly?'<p class="muted-note">Повторение вопросов, в которых раньше были ошибки.</p>':'')+mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3><div class="mock-options">'+q.a.map((a,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(a)+'</span></label>').join('')+'</div></article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
-    mockArea.querySelectorAll('input[type=radio]').forEach(i=>i.addEventListener('change',()=>{mockAnswers[Number(i.name.split('-')[1])]=Number(i.value);}));
+    mockArea.innerHTML=(reviewOnly?'<p class="muted-note">Повторение вопросов, в которых раньше были ошибки.</p>':'')+mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3>'+(q.type==='text'?'<label class="mock-short-answer">Твой ответ<input class="mock-answer-input" type="text" data-mock-answer="'+i+'" autocomplete="off" spellcheck="false" placeholder="Введи ответ" aria-label="Ответ на задание '+(i+1)+'"></label>':'<div class="mock-options">'+q.a.map((option,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(option)+'</span></label>').join('')+'</div>')+'</article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
+    mockArea.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>{mockAnswers[Number(input.name.split('-')[1])]=Number(input.value);}));
+    mockArea.querySelectorAll('[data-mock-answer]').forEach(input=>input.addEventListener('input',()=>{mockAnswers[Number(input.dataset.mockAnswer)]=input.value;}));
     $('#mock-submit').addEventListener('click',finishMock);
   }
   function finishMock(){
     if(mockFinished||!mockItems.length)return;mockFinished=true;clearInterval(mockTicker);
     mockExamSelect.disabled=false;$('#mock-subject').disabled=false;$('#mock-duration').disabled=false;$('#mock-start').disabled=false;
-    const correct=mockItems.reduce((n,q,i)=>n+(mockAnswers[i]===q.c?1:0),0);
+    const normalizeAnswer=value=>String(value??'').normalize('NFC').trim().toLocaleLowerCase('ru').replace(/\s+/g,'').replace(/,/g,'.');
+    const isCorrect=(question,value)=>question.type==='text'
+      ? [question.answer,...(question.accepted||[])].some(candidate=>normalizeAnswer(candidate)!==''&&normalizeAnswer(candidate)===normalizeAnswer(value))
+      : Number(value)===question.c;
+    const correctAnswer=question=>question.type==='text'?question.answer:question.a[question.c];
+    const hasAnswer=value=>value!==undefined&&String(value).trim()!=='';
+    const correct=mockItems.reduce((n,q,i)=>n+(isCorrect(q,mockAnswers[i])?1:0),0);
+    const unanswered=mockItems.reduce((n,q,i)=>n+(!hasAnswer(mockAnswers[i])?1:0),0);
     const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
     const attempt={exam,subject,correct,total:mockItems.length,percent:Math.round(correct/mockItems.length*100),completedAt:new Date().toISOString()};
     write('last_mock',attempt);
@@ -377,14 +442,14 @@
     const mistakeMap=new Map((Array.isArray(read('mock_mistakes',[]))?read('mock_mistakes',[]):[]).map(item=>[item.id,item]));
     for(let i=0;i<mockItems.length;i++){
       const question=mockItems[i],id=exam+'|'+subject+'|'+question.q;
-      if(mockAnswers[i]===question.c){mistakeMap.delete(id);continue;}
+      if(isCorrect(question,mockAnswers[i])){mistakeMap.delete(id);continue;}
       const previous=mistakeMap.get(id);
-      mistakeMap.set(id,{id,exam,subject,q:question.q,a:question.a.slice(),c:question.c,e:question.e||'',count:Number(previous?.count||0)+1,lastSeen:attempt.completedAt});
+      mistakeMap.set(id,{id,exam,subject,type:question.type||'choice',q:question.q,a:Array.isArray(question.a)?question.a.slice():[],c:question.c,answer:question.answer,accepted:Array.isArray(question.accepted)?question.accepted.slice():[],e:question.e||'',count:Number(previous?.count||0)+1,lastSeen:attempt.completedAt});
     }
     write('mock_mistakes',[...mistakeMap.values()].sort((x,y)=>String(y.lastSeen).localeCompare(String(x.lastSeen))).slice(0,50));
     renderMockMistakes();
     const subjectName=(exam==='ОГЭ'?(OGE_CURRICULUM?.[subject]?.name):(topicSubjects[subject]?.name))||subject;
-    mockArea.innerHTML='<h3>'+(mockReviewMode?'Повторение ошибок · ':'')+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+(mockItems.length-Object.keys(mockAnswers).length)+'.</p>'+mockItems.map((q,i)=>'<div class="mock-review"><strong class="'+(mockAnswers[i]===q.c?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(mockAnswers[i]===q.c?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(mockAnswers[i]===undefined?'не выбран':q.a[mockAnswers[i]])+'</p><p>Правильный ответ: '+esc(q.a[q.c])+'</p><p class="muted-note">'+esc(q.e)+'</p></div>').join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
+    mockArea.innerHTML='<h3>'+(mockReviewMode?'Повторение ошибок · ':'')+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+unanswered+'.</p>'+mockItems.map((q,i)=>{const ok=isCorrect(q,mockAnswers[i]),given=!hasAnswer(mockAnswers[i])?'не выбран':(q.type==='text'?mockAnswers[i]:q.a[Number(mockAnswers[i])]);return '<div class="mock-review"><strong class="'+(ok?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(ok?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(given)+'</p><p>Правильный ответ: '+esc(correctAnswer(q))+'</p><p class="muted-note">'+esc(q.e)+'</p></div>';}).join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
     $('#mock-again').addEventListener('click',()=>startMock(false));clock.textContent='00:00';
   }
   function renderMockHistory(){
@@ -400,7 +465,6 @@
         }).join('')+'</ol>'
       : '<p class="empty-note">Здесь будут сохраняться результаты последних 30 попыток.</p>';
   }
-  renderMockHistory();
   function renderMockMistakes(){
     const target=$('#mock-mistakes');
     if(!target)return;
@@ -413,7 +477,6 @@
     const button=$('#mock-review-mistakes',target);
     if(button)button.addEventListener('click',()=>startMock(true));
   }
-  renderMockMistakes();
   $('#mock-start').addEventListener('click',()=>startMock(false));
   $('#mock-subject').addEventListener('change',()=>{clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;mockReviewMode=false;clock.textContent=clockText(Number($('#mock-duration').value)*60);mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';renderMockMistakes();});
 
@@ -423,13 +486,16 @@
     const savedCompare=read('compare',[]);
     if(Array.isArray(savedCompare)) savedCompare.forEach(id=>selectedIds.add(id));
     renderComparison();
+    if(selectedIds.size&&typeof CATALOG_NATIONAL==='undefined'){
+      void loadNationalCatalog().then(loaded=>{if(loaded){refreshMatchCities();renderComparison();}});
+    }
     const latestScores=(()=>{try{return JSON.parse(localStorage.getItem('nav_scores')||'{}');}catch{return {};}})();
     scoreBox.querySelectorAll('[data-score]').forEach(input=>{input.value=latestScores[input.dataset.score]??'';});
     renderPlan();
     restoreCareerResult();
     $('#match-results').innerHTML='<p class="empty-note">Заполни условия и нажми «Подобрать заведения».</p>';
     clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;mockReviewMode=false;
-    mockExamSelect.disabled=false;$('#mock-subject').disabled=false;$('#mock-duration').disabled=false;
+    mockExamSelect.disabled=false;$('#mock-subject').disabled=false;$('#mock-duration').disabled=false;$('#mock-start').disabled=false;
     clock.textContent=clockText(Number($('#mock-duration').value)*60);
     mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';
     renderMockHistory();

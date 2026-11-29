@@ -552,7 +552,7 @@ function initVuzi() {
     $('#gpaInput').value = s.gpa ?? '';
     updateSummary();
   };
-  fillScores();
+  // Scores are filled after the authenticated workspace has been hydrated.
 
   egeInputs.addEventListener('input', () => {
     const s = store.get('scores', {});
@@ -902,6 +902,43 @@ function initVuzi() {
     if (school) setTimeout(() => openDialog(school), 100);
   }
   render();
+  window.refreshVuziCatalogue = () => {
+    for (const key of Object.keys(catCount)) delete catCount[key];
+    for (const key of Object.keys(cityCount)) delete cityCount[key];
+    for (const key of Object.keys(subjCount)) delete subjCount[key];
+    SCHOOLS.forEach(school => {
+      catCount[school.cat] = (catCount[school.cat] || 0) + 1;
+      cityCount[school.c] = (cityCount[school.c] || 0) + 1;
+      (school.sub || []).forEach(key => { subjCount[key] = (subjCount[key] || 0) + 1; });
+    });
+    catChips.innerHTML =
+      '<button type="button" class="chip" data-cat="" aria-pressed="' + (state.cat === '') + '">Все</button>' +
+      CATEGORIES.filter(category => catCount[category.key]).map(category =>
+        '<button type="button" class="chip" data-cat="' + escapeHtml(category.key) + '" aria-pressed="' + (state.cat === category.key) + '">' +
+        escapeHtml(category.name) + ' <span class="count">' + catCount[category.key] + '</span></button>').join('');
+    const allCities = Object.keys(cityCount).sort((a,b) => a.localeCompare(b,'ru'));
+    cityOptions.innerHTML = allCities.map(city => '<option value="' + escapeHtml(city) + '"></option>').join('');
+    citySearch.value = state.city;
+    const topCities = Object.keys(cityCount).filter(city => cityCount[city] >= 2)
+      .sort((a,b) => cityCount[b] - cityCount[a]).slice(0,14);
+    cityChips.innerHTML =
+      '<button type="button" class="chip" data-city="" aria-pressed="' + (state.city === '') + '">Все</button>' +
+      topCities.map(city => '<button type="button" class="chip" data-city="' + escapeHtml(city) + '" aria-pressed="' + (state.city === city) + '">' +
+        escapeHtml(city) + ' <span class="count">' + cityCount[city] + '</span></button>').join('');
+    subjChips.innerHTML = Object.keys(SUBJECTS).filter(key => subjCount[key]).map(key =>
+      '<button type="button" class="chip" data-subj="' + escapeHtml(key) + '" aria-pressed="' + (state.subj === key) + '">' +
+      escapeHtml(SUBJECTS[key]) + '</button>').join('');
+    syncChips(catChips, 'data-cat', state.cat);
+    syncChips(cityChips, 'data-city', state.city);
+    syncChips(subjChips, 'data-subj', state.subj);
+    renderStats();
+    render();
+  };
+  window.refreshVuziUserState = () => {
+    fillScores();
+    render();
+  };
+  window.addEventListener('study-guide-auth-state', window.refreshVuziUserState);
 }
 
 /* ---------- Страница подготовки ---------- */
@@ -1063,19 +1100,31 @@ function loadNationalCatalog() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Restore authenticated users' cloud scores/progress before rendering page state.
-  if (window.studyGuideAuthReady) {
-    try { await window.studyGuideAuthReady; } catch {}
-  }
   const page = document.body.dataset.page;
-  if (page === 'home') initHome();
-  else if (page === 'vuzi') {
-    const loaded = await loadNationalCatalog();
-    if (!loaded) {
-      const status = $('#catalogFreshness');
-      if (status) status.textContent = 'Не удалось загрузить расширенный каталог. Сейчас показана базовая часть; попробуй обновить страницу.';
-    }
+  if (page === 'vuzi') {
+    // Render immediately from the compact base list; account scores and national records hydrate in the background.
     initVuzi();
-  } else if (page === 'exams') initExams();
+    if (window.studyGuideAuthReady) {
+      Promise.resolve(window.studyGuideAuthReady).then(() => window.refreshVuziUserState?.()).catch(() => {});
+    } else {
+      window.refreshVuziUserState?.();
+    }
+    const status = $('#catalogFreshness');
+    if (status) status.textContent = 'Показываем основную часть каталога; загружаем полный список заведений…';
+    loadNationalCatalog().then(loaded => {
+      if (loaded) {
+        if (window.refreshVuziCatalogue) window.refreshVuziCatalogue();
+        if (status) status.textContent = 'Полный каталог загружен: ' + SCHOOLS.length.toLocaleString('ru-RU') + ' заведений. Данные и условия приёма сверяй по источникам в карточках.';
+      } else if (status) {
+        status.textContent = 'Не удалось загрузить полный каталог. Сейчас показана основная часть (' + SCHOOLS.length.toLocaleString('ru-RU') + ' заведений); попробуй обновить страницу.';
+      }
+    });
+  } else {
+    if (window.studyGuideAuthReady) {
+      try { await window.studyGuideAuthReady; } catch {}
+    }
+    if (page === 'home') initHome();
+    else if (page === 'exams') initExams();
+  }
   initReveal();
 });

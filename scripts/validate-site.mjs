@@ -202,8 +202,13 @@ try {
     pass(questions.length > 0, `OGE mock bank is empty for ${subject}`);
     for (const question of questions) {
       pass(typeof question.q === "string" && question.q.length > 0, `OGE ${subject}: question text is missing`);
-      pass(Array.isArray(question.a) && question.a.length >= 2, `OGE ${subject}: answer options are missing`);
-      pass(Number.isInteger(question.c) && question.c >= 0 && question.c < question.a.length, `OGE ${subject}: correct answer index is invalid`);
+      if (question.type === "text") {
+        pass(typeof question.answer === "string" && question.answer.trim().length > 0, `OGE ${subject}: expected typed answer is missing`);
+        pass(Array.isArray(question.accepted) && question.accepted.length > 0, `OGE ${subject}: accepted typed-answer variants are missing`);
+      } else {
+        pass(Array.isArray(question.a) && question.a.length >= 2, `OGE ${subject}: answer options are missing`);
+        pass(Number.isInteger(question.c) && question.c >= 0 && question.c < question.a.length, `OGE ${subject}: correct answer index is invalid`);
+      }
     }
   }
   pass(Boolean(bank.math && bank.rus), "OGE mock bank must include mandatory mathematics and Russian language");
@@ -223,6 +228,18 @@ try {
     "Admissions local and cloud hydration keys must stay in sync");
   pass(localKeys.includes("mock_history"), "Mock attempt history must be included in cloud persistence");
   pass(localKeys.includes("mock_mistakes"), "Mock mistake review must be included in cloud persistence");
+  pass(toolsSource.includes("async function runMatch") && toolsSource.includes("await loadNationalCatalog()"),
+    "Admissions matching must defer the national catalogue download until the first search");
+  const appSource = readFileSync(path.join(root, "app.js"), "utf8");
+  pass(appSource.includes("function loadNationalCatalog()") && appSource.includes("loadNationalCatalog().then") &&
+    appSource.indexOf("initVuzi();") < appSource.indexOf("loadNationalCatalog().then"),
+    "The catalogue page must render its base view before asynchronously hydrating national records");
+  pass(toolsSource.includes("data-mock-answer") && toolsSource.includes("normalizeAnswer"),
+    "Mock exams must support short-answer input and normalized answer checking");
+  pass(toolsSource.includes("question.type==='text'") && toolsSource.includes("correctAnswer"),
+    "Mock exam review must display the expected text answer");
+  pass(toolsSource.includes("answer:question.answer") && toolsSource.includes("accepted:Array.isArray(question.accepted)"),
+    "Mistake review must preserve accepted short-answer variants");
   const admissionsHtml = readFileSync(path.join(root, "admissions.html"), "utf8");
   pass(toolsSource.includes("function renderMockMistakes()") && toolsSource.includes("startMock(true)"),
     "Mock mistakes must be reviewable from the admissions page");
