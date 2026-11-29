@@ -12,6 +12,16 @@
     "vuz": 1560,
     "college": 3858
   },
+  "totals": {
+    "nationalLayerRecords": 5418,
+    "nationalLayerSettlements": 1528,
+    "nationalLayerLocations": 1572,
+    "combinedCatalogueRecords": 5808,
+    "combinedCatalogueSettlements": 1532,
+    "combinedCatalogueLocations": 1683,
+    "baseMainRecords": 390,
+    "baseMainSettlements": 111
+  },
   "shards": [
     "catalog-national-data-01.json",
     "catalog-national-data-02.json",
@@ -23,28 +33,5 @@
     "catalog-national-data-08.json",
     "catalog-national-data-09.json",
     "catalog-national-data-10.json"
-  ],
-  "recordFields": [
-    "id",
-    "n",
-    "t",
-    "c",
-    "region",
-    "regionId",
-    "address",
-    "cat",
-    "s",
-    "sub",
-    "d",
-    "u",
-    "officialUrl",
-    "parentName",
-    "locationKind",
-    "ownership",
-    "programs",
-    "coordinates",
-    "sourceUrl",
-    "catalogSource",
-    "sourceSnapshot"
   ]
 }
