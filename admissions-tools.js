@@ -467,6 +467,9 @@
     const savedCompare=read('compare',[]);
     if(Array.isArray(savedCompare)) savedCompare.forEach(id=>selectedIds.add(id));
     renderComparison();
+    if(selectedIds.size&&typeof CATALOG_NATIONAL==='undefined'){
+      void loadNationalCatalog().then(loaded=>{if(loaded){refreshMatchCities();renderComparison();}});
+    }
     const latestScores=(()=>{try{return JSON.parse(localStorage.getItem('nav_scores')||'{}');}catch{return {};}})();
     scoreBox.querySelectorAll('[data-score]').forEach(input=>{input.value=latestScores[input.dataset.score]??'';});
     renderPlan();
