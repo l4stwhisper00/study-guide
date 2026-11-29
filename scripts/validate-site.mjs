@@ -25,7 +25,7 @@ const analyticsPolicyMigration = files.find((file) => file.endsWith("20261129090
 pass(Boolean(analyticsPolicyMigration), "Analytics insert policy migration must be present");
 if (analyticsPolicyMigration) {
   const policySql = readFileSync(analyticsPolicyMigration, "utf8");
-  pass(/user_id\s+IS\s+NULL/i.test(policySql) && /user_id\s*=\s*\(SELECT\s+auth\\.uid\(\)\)/i.test(policySql),
+  pass(/user_id\s+IS\s+NULL/i.test(policySql) && /user_id\s*=\s*\(SELECT\s+auth\.uid\(\)\)/i.test(policySql),
     "Analytics inserts must not be attributed to another authenticated user");
 }
 const jsFiles = files.filter((file) => file.endsWith(".js") || file.endsWith(".mjs"));
