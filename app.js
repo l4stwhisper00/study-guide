@@ -908,40 +908,65 @@ function initVuzi() {
 function initExams() {
   renderStats();
   const done = store.get('done', {});
-  let current = Object.keys(EXAM_TOPICS)[0];
+  const trackSelect = $('#examTrack');
+  const trackHint = $('#examTrackHint');
+  let examTrack = localStorage.getItem('nav_exam_track') === 'ОГЭ' ? 'ОГЭ' : 'ЕГЭ';
+  trackSelect.value = examTrack;
+  let current = null;
   let sidebarAnim = true;
   const subjectList = $('#subjectList');
   const panel = $('#subjectPanel');
 
-  const subjectMeta = key => {
-    const list = EXAM_TOPICS[key].topics;
-    return { n: list.filter(t => done[key + ':' + t]).length, total: list.length };
+  const getSubjects = () => {
+    if (examTrack === 'ОГЭ') return OGE_CURRICULUM;
+    return Object.fromEntries(Object.entries(EXAM_TOPICS)
+      .filter(([, sub]) => String(sub.exam).includes('ЕГЭ'))
+      .map(([key, sub]) => [key, {
+        ...sub,
+        topics: sub.topics.filter(topic =>
+          !/\(ОГЭ\)|Сжатое изложение|Сочинение 9\.3/i.test(topic))
+      }]));
+  };
+  const getDoneKey = (subject, topic) => examTrack === 'ОГЭ'
+    ? 'oge:' + subject + ':' + topic
+    : subject + ':' + topic;
+  const subjectMeta = (key, subjects) => {
+    const topics = subjects[key]?.topics || [];
+    return { n: topics.filter(item => Boolean(done[getDoneKey(key, typeof item === 'string' ? item : item.title)])).length, total: topics.length };
   };
 
   function renderSidebar() {
-    subjectList.innerHTML = Object.entries(EXAM_TOPICS).map(([key, sub], i) => {
-      const { n, total } = subjectMeta(key);
+    const subjects = getSubjects();
+    if (!subjects[current]) current = Object.keys(subjects)[0] || null;
+    subjectList.innerHTML = Object.entries(subjects).map(([key, sub], i) => {
+      const { n, total } = subjectMeta(key, subjects);
       return `
       <button type="button" style="--i:${i}"
-        class="subject-btn ${n === total ? 'done' : ''}${sidebarAnim ? ' in' : ''}"
-        data-sub="${key}" aria-current="${key === current}">
-        <span>${sub.name}</span><span class="cnt">${n}/${total}</span>
+        class="subject-btn ${n === total && total ? 'done' : ''}${sidebarAnim ? ' in' : ''}"
+        data-sub="${escapeHtml(key)}" aria-current="${key === current}">
+        <span>${escapeHtml(sub.name)}</span><span class="cnt">${n}/${total}</span>
       </button>`;
     }).join('');
     sidebarAnim = false;
   }
 
   function renderPanel() {
-    const sub = EXAM_TOPICS[current];
-    const { n, total } = subjectMeta(current);
+    const subjects = getSubjects();
+    const sub = subjects[current];
+    if (!sub) {
+      panel.innerHTML = '<p class="muted">Для этого экзамена пока нет учебных материалов.</p>';
+      return;
+    }
+    const { n, total } = subjectMeta(current, subjects);
     panel.innerHTML = `
       <div class="panel-head">
-        <h2>${sub.name} <span class="muted" style="font-size:1rem">· ${sub.exam}</span></h2>
-        <span class="muted">${n} из ${total}</span>
+        <h2>${escapeHtml(sub.name)} <span class="muted" style="font-size:1rem">· ${examTrack}</span></h2>
+        <span class="muted">${n} из ${total} тем</span>
       </div>
       <ul class="topics">
-        ${sub.topics.map((t, i) => {
-          const key = current + ':' + t;
+        ${sub.topics.map((item, i) => {
+          const title = typeof item === 'string' ? item : item.title;
+          const key = getDoneKey(current, title);
           const checked = done[key] ? 'checked' : '';
           return `
           <li style="--i:${i}">
@@ -949,9 +974,9 @@ function initExams() {
               <label class="topic">
                 <input type="checkbox" data-topic="${escapeHtml(key)}" ${checked}>
                 <span class="box">${icon('i-check')}</span>
-                <span class="topic-text"><span class="topic-name">${t}</span></span>
+                <span class="topic-text"><span class="topic-name">${escapeHtml(title)}</span></span>
               </label>
-              <button type="button" class="drill-btn" data-drill="${escapeHtml(key)}">конспект + практика</button>
+              <button type="button" class="drill-btn" data-drill="${escapeHtml(current + ':' + title)}" data-exam="${examTrack}">конспект + практика</button>
             </div>
           </li>`;
         }).join('')}
@@ -960,19 +985,41 @@ function initExams() {
       inp.addEventListener('change', () => {
         done[inp.dataset.topic] = inp.checked;
         store.set('done', done);
-        renderSidebar(); renderOverall();
+        renderSidebar(); renderPanel(); renderOverall();
       });
     });
   }
 
   function renderOverall() {
-    const total = Object.values(EXAM_TOPICS).reduce((n, s) => n + s.topics.length, 0);
-    const n = Object.values(done).filter(Boolean).length;
+    const subjects = getSubjects();
+    const total = Object.values(subjects).reduce((n, sub) => n + sub.topics.length, 0);
+    const n = Object.entries(subjects).reduce((sum, [key, sub]) =>
+      sum + sub.topics.filter(item => Boolean(done[getDoneKey(key, typeof item === 'string' ? item : item.title)])).length, 0);
     const pct = total ? Math.round(n / total * 100) : 0;
     $('#overallPct').textContent = pct + '%';
-    $('#overallLabel').textContent = `пройдено тем из ${total}`;
+    $('#overallLabel').textContent = 'пройдено тем ' + examTrack + ' · ' + n + ' из ' + total;
     $('#overallBar').style.transform = `scaleX(${pct / 100})`;
+    const bar = $('#overallBar').parentElement;
+    if (bar) bar.setAttribute('aria-valuenow', String(pct));
+    trackHint.textContent = examTrack === 'ОГЭ'
+      ? 'Отдельная программа ОГЭ с собственными темами и заданиями. Прогресс ОГЭ хранится отдельно от ЕГЭ.'
+      : 'Программа ЕГЭ. Темы, специфичные для ОГЭ, скрыты; ранее отмеченный прогресс ЕГЭ сохранён.';
+    $('#resetTopics').textContent = 'Сбросить прогресс ' + examTrack;
   }
+
+  function renderAll() {
+    renderSidebar();
+    renderPanel();
+    renderOverall();
+  }
+
+  trackSelect.addEventListener('change', () => {
+    examTrack = trackSelect.value === 'ОГЭ' ? 'ОГЭ' : 'ЕГЭ';
+    localStorage.setItem('nav_exam_track', examTrack);
+    current = null;
+    sidebarAnim = true;
+    renderAll();
+  });
 
   subjectList.addEventListener('click', e => {
     const btn = e.target.closest('[data-sub]');
@@ -983,16 +1030,20 @@ function initExams() {
 
   panel.addEventListener('click', e => {
     const b = e.target.closest('[data-drill]');
-    if (b && window.openDrill) openDrill(b.dataset.drill);
+    if (b && window.openDrill) openDrill(b.dataset.drill, b.dataset.exam);
   });
 
   $('#resetTopics').addEventListener('click', () => {
-    store.set('done', {});
-    Object.keys(done).forEach(k => delete done[k]);
-    renderSidebar(); renderPanel(); renderOverall();
+    if (!confirm('Сбросить отметки о пройденных темах только для ' + examTrack + '?')) return;
+    const subjects = getSubjects();
+    Object.keys(subjects).forEach(key => subjects[key].topics.forEach(item => {
+      delete done[getDoneKey(key, typeof item === 'string' ? item : item.title)];
+    }));
+    store.set('done', done);
+    renderAll();
   });
 
-  renderSidebar(); renderPanel(); renderOverall();
+  renderAll();
 }
 
 /* ---------- Точка входа ---------- */

@@ -47,7 +47,15 @@
     <div class="wrap page">
       <header class="page-head reveal-up">
         <h1>Подготовка к экзаменам</h1>
-        <p class="lead">Чек-лист тем по предметам. Отмечай то, что уже повторил, а кнопка «конспект + практика» откроет теорию и свежую задачу по теме.</p>
+        <p class="lead">Выбери экзамен, предмет и тему. Для каждой темы есть краткий конспект и тренировочное задание с объяснением ответа.</p>
+        <div class="exam-track-control">
+          <label for="examTrack">Готовлюсь к</label>
+          <select id="examTrack" aria-label="Выбор экзамена">
+            <option value="ЕГЭ">ЕГЭ</option>
+            <option value="ОГЭ">ОГЭ</option>
+          </select>
+          <p id="examTrackHint" class="muted" aria-live="polite">Материалы ЕГЭ и ОГЭ разделены. Прогресс сохраняется отдельно для каждого экзамена.</p>
+        </div>
       </header>
 
       <!-- Общий прогресс -->
@@ -107,6 +115,7 @@
   <script src="icons.js"></script>
   <script src="data.js"></script>
   <script src="data-extra.js"></script>
+  <script src="oge-curriculum.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
   <script src="supabase-config.js"></script>
   <script src="supabase-client.js"></script>
