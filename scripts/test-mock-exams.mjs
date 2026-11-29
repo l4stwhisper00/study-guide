@@ -52,7 +52,8 @@ vm.runInNewContext(admissions.slice(helperStart, helperEnd) +
 const helpers = context.__mockAnswerHelpers;
 assert(helpers.isCorrect({type:'text',answer:'H2O',accepted:['H₂O']}, 'h2o'), 'Typed answers must be case-insensitive');
 assert(helpers.isCorrect({type:'text',answer:'6',accepted:['6,0']}, '6,0'), 'Typed answers must accept configured decimal-comma variants');
-assert(helpers.isCorrect({type:'text',answer:'слово',accepted:['слово']}, '  СЛО ВО  ') === false, 'Typed answers must not accept changed internal spelling');
+assert(helpers.isCorrect({type:'text',answer:'слово',accepted:['слово']}, '  СЛО ВО  '), 'Typed answers must ignore surrounding and internal whitespace');
+assert(!helpers.isCorrect({type:'text',answer:'слово',accepted:['слово']}, 'словА'), 'Typed answers must reject a different spelling');
 assert(helpers.isCorrect({a:['нет','да'],c:1}, 1), 'Multiple-choice answers must still be checked by option index');
 assert(helpers.correctAnswer({type:'text',answer:'H2O'}) === 'H2O', 'Typed-answer review must show the expected value');
 assert(helpers.correctAnswer({a:['нет','да'],c:1}) === 'да', 'Multiple-choice review must show the selected option text');
