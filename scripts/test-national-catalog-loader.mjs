@@ -35,7 +35,7 @@ for (const school of [...baseSchools, ...records]) {
 assert.equal(manifest.totals.combinedCatalogueRecords, baseSchools.length + records.length);
 assert.deepEqual(manifest.totals.combinedByType, combinedByType);
 assert.deepEqual(manifest.totals.combinedByCategory, combinedByCategory);
-assert.equal(manifest.totals.combinedCatalogueSettlements, 1532);
+assert.equal(manifest.totals.combinedCatalogueSettlements, new Set([...baseSchools, ...records].map((school) => school.c)).size);
 
 const monoBytes = statSync(path.join(root, "catalog-national.js")).size;
 assert(monoBytes < 12000, "The blocking national JavaScript file must remain a small metadata stub.");
