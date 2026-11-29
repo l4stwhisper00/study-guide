@@ -47,26 +47,14 @@
   const catalogStatus=$('#match-catalog-status');
   matchButton.disabled=true;
   matchButton.textContent='Загружаем каталог…';
-  function loadNationalCatalog(){
-    if(typeof CATALOG_NATIONAL!=='undefined')return Promise.resolve(true);
-    return new Promise(resolve=>{
-      const script=document.createElement('script');
-      script.src='catalog-national.js';script.async=true;
-      script.onload=()=>resolve(typeof CATALOG_NATIONAL!=='undefined');
-      script.onerror=()=>{script.remove();resolve(false);};
-      document.head.appendChild(script);
-    });
-  }
   const authReady=window.studyGuideAuthReady?Promise.resolve(window.studyGuideAuthReady).catch(()=>null):Promise.resolve(null);
-  Promise.all([loadNationalCatalog(),authReady]).then(([loaded])=>{
+  authReady.then(()=>{
     const latestScores=(()=>{try{return JSON.parse(localStorage.getItem('nav_scores')||'{}');}catch{return {};}})();
     scoreBox.querySelectorAll('[data-score]').forEach(input=>{input.value=latestScores[input.dataset.score]??'';});
     matchButton.disabled=false;matchButton.textContent='Подобрать заведения';
     const cities=[...new Set(allSchools.map(s=>s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
     $('#match-cities').innerHTML=cities.map(c=>'<option value="'+esc(c)+'"></option>').join('');
-    catalogStatus.textContent=loaded
-      ? 'Расширенный каталог загружен: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Данные без подтверждения отмечаются отдельно.'
-      : 'Не удалось загрузить расширенный каталог. Подбор доступен по основной базе ('+allSchools.length+' заведений).';
+    catalogStatus.textContent='Каталог для подбора готов: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Данные без подтверждения отмечаются отдельно.';
     renderComparison();
     renderPlan();
     restoreCareerResult();
