@@ -75,7 +75,16 @@
   const topicSubjects = typeof EXAM_TOPICS !== 'undefined' ? EXAM_TOPICS : {};
   function fillPlanSubjects(){const exam=$('#plan-exam').value;const available=Object.keys(topicSubjects).filter(k=>String(topicSubjects[k].exam||'').includes(exam));const select=$('#plan-subject');const previous=select.value;select.innerHTML=available.map(k=>'<option value="'+esc(k)+'">'+esc(topicSubjects[k].name||subs[k]||k)+'</option>').join('');if(available.includes(previous))select.value=previous;}
   fillPlanSubjects();
-  $('#mock-subject').innerHTML=['math','rus','soc','inf'].map(k=>'<option value="'+k+'">'+esc(topicSubjects[k]?.name||subs[k]||k)+'</option>').join('');
+  const mockExamSelect=$('#mock-exam-type');
+  function fillMockSubjects(){
+    const exam=mockExamSelect.value;
+    const available=Object.keys(topicSubjects).filter(k=>String(topicSubjects[k].exam||'').includes(exam));
+    const select=$('#mock-subject'),previous=select.value;
+    select.innerHTML=available.map(k=>'<option value="'+esc(k)+'">'+esc(topicSubjects[k].name||subs[k]||k)+'</option>').join('');
+    if(available.includes(previous))select.value=previous;
+  }
+  fillMockSubjects();
+  mockExamSelect.addEventListener('change',()=>{fillMockSubjects();clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;clock.textContent=clockText(Number($('#mock-duration').value)*60);mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';});
 
   function chance(s, scores) {
     if(s.t==='college') {
@@ -235,13 +244,85 @@
       {q:'Какой объём занимает 1 Кбайт в традиционной школьной трактовке?',a:['100 байт','512 байт','1024 байта','2048 байт'],c:2,e:'В школьных задачах обычно принимают 1 Кбайт = 1024 байта.'}
     ]
   };
+  bank.math.push(
+    {q:'Решите неравенство: 2x − 5 > 7.',a:['x > 1','x > 6','x < 6','x > 12'],c:1,e:'Переносим −5: 2x > 12. Делим на 2: x > 6.'},
+    {q:'В коробке 4 красных и 6 синих шаров. Какова вероятность достать красный?',a:['0,2','0,4','0,6','0,8'],c:1,e:'Всего 10 шаров, красных 4. Вероятность 4/10 = 0,4.'},
+    {q:'Найдите корни уравнения x² − 5x + 6 = 0.',a:['1 и 6','−2 и −3','2 и 3','−1 и −6'],c:2,e:'Разложение: (x − 2)(x − 3) = 0, поэтому x = 2 или x = 3.'}
+  );
+  bank.rus.push(
+    {q:'В каком варианте НЕ со словом пишется раздельно?',a:['(не)прочитанная книга','(не)высокий, а низкий дом','(не)ряшливый вид','(не)доумевать'],c:1,e:'Есть противопоставление с союзом «а»: не высокий, а низкий.'},
+    {q:'Укажите предложение с деепричастным оборотом.',a:['Солнце, скрывшись за лесом, окрасило небо.','Солнце скрылось за лесом.','Когда солнце скрылось, похолодало.','Солнце было ярким.'],c:0,e:'«Скры́вшись за лесом» — деепричастный оборот.'},
+    {q:'В каком слове ударение поставлено верно?',a:['красИвее','красивЕе','красивеЕ','крАсивее'],c:0,e:'Нормативный вариант: красИвее.'}
+  );
+  bank.soc.push(
+    {q:'Какой институт обеспечивает передачу культурного опыта между поколениями?',a:['Образование','Рынок','Суд','Банк'],c:0,e:'Образование передаёт знания, нормы и культурный опыт.'},
+    {q:'Что из перечисленного является формой государства?',a:['Форма правления','Уровень инфляции','Размер ВВП','Численность населения'],c:0,e:'Форма государства включает форму правления, государственное устройство и политический режим.'},
+    {q:'Как называется устойчивое повышение общего уровня цен?',a:['Дефляция','Инфляция','Девальвация','Конкуренция'],c:1,e:'Инфляция — устойчивый рост общего уровня цен.'}
+  );
+  bank.inf.push(
+    {q:'Чему равна сумма двоичных чисел 101₂ и 11₂?',a:['110₂','1000₂','111₂','1010₂'],c:1,e:'101₂ = 5, 11₂ = 3; сумма 8 = 1000₂.'},
+    {q:'Какой результат даст len("школа") в Python?',a:['4','5','6','Ошибка'],c:1,e:'В слове «школа» пять символов.'},
+    {q:'Какой алгоритм поиска в отсортированном массиве делит область поиска пополам?',a:['Линейный поиск','Бинарный поиск','Сортировка пузырьком','Обход в глубину'],c:1,e:'Бинарный поиск на каждом шаге сокращает область поиска примерно вдвое.'}
+  );
+  bank.phys=[
+    {q:'Тело прошло 120 м за 20 с. Чему равна средняя скорость?',a:['4 м/с','5 м/с','6 м/с','8 м/с'],c:2,e:'v = s/t = 120/20 = 6 м/с.'},
+    {q:'Как изменится сила тяготения при увеличении расстояния между телами в 2 раза?',a:['Увеличится в 2 раза','Уменьшится в 2 раза','Уменьшится в 4 раза','Не изменится'],c:2,e:'По закону всемирного тяготения сила обратно пропорциональна квадрату расстояния.'},
+    {q:'Какое количество теплоты нужно для нагревания 2 кг воды на 5 °C? c = 4200 Дж/(кг·°C).',a:['4,2 кДж','21 кДж','42 кДж','84 кДж'],c:3,e:'Q = cmΔT = 4200·2·5 = 42000 Дж = 42 кДж. Правильный вариант: 42 кДж.',fix:true},
+    {q:'Как соединены потребители в бытовой электросети?',a:['Только последовательно','Параллельно','Без соединения','Поочерёдно'],c:1,e:'Параллельное соединение позволяет приборам работать независимо.'},
+    {q:'В каких единицах измеряется мощность?',a:['Дж','Н','Вт','Па'],c:2,e:'Мощность измеряется в ваттах (Вт).'},
+    {q:'Как направлена сила Архимеда?',a:['Вниз','Вверх','По движению тела','К центру Земли'],c:1,e:'Выталкивающая сила направлена вертикально вверх.'},
+    {q:'Какова частота колебаний, если период равен 0,5 с?',a:['0,5 Гц','1 Гц','2 Гц','5 Гц'],c:2,e:'ν = 1/T = 1/0,5 = 2 Гц.'},
+    {q:'Как называется явление изменения направления света на границе сред?',a:['Дисперсия','Преломление','Интерференция','Дифракция'],c:1,e:'При переходе между средами направление луча может измениться — это преломление.'}
+  ];
+  bank.eng=[
+    {q:'Choose the correct form: She ___ to school every day.',a:['go','goes','going','gone'],c:1,e:'В Present Simple с he/she/it к глаголу добавляется окончание -s.'},
+    {q:'Choose the correct article: I saw ___ interesting film yesterday.',a:['a','an','the','—'],c:1,e:'Перед словом interesting с начальным гласным звуком используется an.'},
+    {q:'Choose the correct option: If I ___ time, I will call you.',a:['have','had','will have','having'],c:0,e:'В первом типе условных предложений после if используется Present Simple.'},
+    {q:'What is the opposite of “generous”?',a:['kind','selfish','polite','honest'],c:1,e:'Selfish означает «эгоистичный», противоположно generous.'},
+    {q:'Choose the correct preposition: interested ___ science.',a:['on','at','in','for'],c:2,e:'Устойчивое сочетание: interested in.'},
+    {q:'Choose the correct reported speech: He said, “I am tired.”',a:['He said he is tired.','He said he was tired.','He said I was tired.','He says he tired.'],c:1,e:'При согласовании времён Present Simple обычно сдвигается в Past Simple.'},
+    {q:'Choose the correct word: This is the ___ book I have ever read.',a:['more exciting','most exciting','exciting','excited'],c:1,e:'С конструкцией the ... ever используется превосходная степень.'},
+    {q:'Choose the correct form: They ___ dinner when I arrived.',a:['have','were having','are having','had have'],c:1,e:'Длительное действие в прошлом: Past Continuous.'}
+  ];
+  bank.hist=[
+    {q:'Крещение Руси при князе Владимире произошло в:',a:['862 г.','988 г.','1019 г.','1147 г.'],c:1,e:'Традиционная дата Крещения Руси — 988 год.'},
+    {q:'Кто провёл военную реформу и создал регулярную армию в начале XVIII века?',a:['Иван IV','Пётр I','Александр II','Николай II'],c:1,e:'Пётр I провёл масштабные военные преобразования и создал регулярную армию и флот.'},
+    {q:'Отмена крепостного права в России состоялась в:',a:['1812 г.','1825 г.','1861 г.','1905 г.'],c:2,e:'Манифест об отмене крепостного права подписан Александром II в 1861 году.'},
+    {q:'Какое событие произошло раньше остальных?',a:['Куликовская битва','Стояние на Угре','Восстание декабристов','Полтавская битва'],c:0,e:'Куликовская битва состоялась в 1380 году.'},
+    {q:'В каком году началась Великая Отечественная война?',a:['1939','1941','1943','1945'],c:1,e:'Великая Отечественная война началась 22 июня 1941 года.'},
+    {q:'Первый полёт человека в космос совершил:',a:['С. П. Королёв','Ю. А. Гагарин','А. А. Леонов','В. Терешкова'],c:1,e:'Юрий Гагарин совершил полёт 12 апреля 1961 года.'},
+    {q:'Какое событие связано с 1991 годом?',a:['Начало перестройки','Распад СССР','Первый полёт в космос','Отмена крепостного права'],c:1,e:'В декабре 1991 года СССР прекратил существование.'},
+    {q:'Как назывался высший орган власти в СССР в период между съездами Советов?',a:['Государственная Дума','ВЦИК','Сенат','Земский собор'],c:1,e:'ВЦИК был высшим законодательным, распорядительным и контролирующим органом между съездами Советов.'}
+  ];
+  bank.bio=[
+    {q:'Какая органелла клетки отвечает за синтез белка?',a:['Лизосома','Рибосома','Вакуоль','Аппарат Гольджи'],c:1,e:'Синтез белка происходит на рибосомах.'},
+    {q:'Какой процесс обеспечивает образование двух генетически одинаковых дочерних клеток?',a:['Мейоз','Митоз','Оплодотворение','Трансляция'],c:1,e:'При митозе образуются две дочерние клетки с тем же набором хромосом.'},
+    {q:'Сколько хромосом обычно в соматической клетке человека?',a:['23','44','46','48'],c:2,e:'В норме соматические клетки человека содержат 46 хромосом.'},
+    {q:'Какой организм является продуцентом в экосистеме?',a:['Волк','Гриб','Зелёное растение','Червь'],c:2,e:'Продуценты создают органические вещества из неорганических, обычно используя энергию света.'},
+    {q:'Как называется совокупность всех генов организма?',a:['Фенотип','Генотип','Популяция','Кариотип'],c:1,e:'Генотип — совокупность генов организма.'},
+    {q:'Где происходит фотосинтез у растений?',a:['В митохондриях','В хлоропластах','В рибосомах','В ядре'],c:1,e:'Фотосинтез протекает в хлоропластах.'},
+    {q:'Какой уровень организации живого представлен совокупностью особей одного вида на общей территории?',a:['Клеточный','Организменный','Популяционно-видовой','Биосферный'],c:2,e:'Популяция — группа особей одного вида, длительно обитающая на общей территории.'},
+    {q:'Как называется деление клетки, при котором число хромосом уменьшается вдвое?',a:['Митоз','Мейоз','Амитоз','Почкование'],c:1,e:'Мейоз приводит к уменьшению числа хромосом вдвое.'}
+  ];
+  bank.chem=[
+    {q:'Какой заряд имеет электрон?',a:['Положительный','Отрицательный','Нейтральный','Переменный'],c:1,e:'Электрон имеет отрицательный электрический заряд.'},
+    {q:'Формула поваренной соли:',a:['NaCl','HCl','NaOH','KClO₃'],c:0,e:'Хлорид натрия имеет формулу NaCl.'},
+    {q:'Какой газ выделяется при реакции кислоты с карбонатом?',a:['Кислород','Водород','Углекислый газ','Азот'],c:2,e:'При взаимодействии кислоты с карбонатом выделяется CO₂.'},
+    {q:'Какова степень окисления кислорода в большинстве соединений?',a:['−2','−1','0','+2'],c:0,e:'Обычно кислород имеет степень окисления −2; есть исключения.'},
+    {q:'Какой тип связи в молекуле H₂?',a:['Ионная','Ковалентная неполярная','Ковалентная полярная','Металлическая'],c:1,e:'Атомы одинакового элемента образуют ковалентную неполярную связь.'},
+    {q:'Какой раствор имеет pH меньше 7?',a:['Кислый','Щелочной','Нейтральный','Любой'],c:0,e:'Кислая среда характеризуется pH ниже 7.'},
+    {q:'Как называется вещество, ускоряющее реакцию и не расходующееся в итоге?',a:['Индикатор','Катализатор','Растворитель','Окислитель'],c:1,e:'Катализатор изменяет скорость реакции и регенерируется в ходе процесса.'},
+    {q:'Какова сумма коэффициентов в уравнении 2H₂ + O₂ → 2H₂O?',a:['3','4','5','6'],c:2,e:'Сумма коэффициентов: 2 + 1 + 2 = 5.'}
+  ];
+  bank.phys[2].e='Q = cmΔT = 4200·2·5 = 42000 Дж = 42 кДж.';
+  const shuffle = items => {const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   let mockItems=[],mockAnswers={},mockEnd=0,mockTicker=null,mockFinished=false;
   const clock=$('#mock-clock'),mockArea=$('#mock-area');
   function clockText(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
   function drawClock(){const left=Math.max(0,Math.ceil((mockEnd-Date.now())/1000));clock.textContent=clockText(left);if(left===0)finishMock();}
   function startMock(){
     clearInterval(mockTicker);const subject=$('#mock-subject').value;
-    const pool=bank[subject]||bank.math;mockItems=pool.slice().sort(()=>Math.random()-.5).slice(0,Math.min(6,pool.length));mockAnswers={};mockFinished=false;
+    const pool=bank[subject]||bank.math;mockItems=shuffle(pool).slice(0,Math.min(10,pool.length));mockAnswers={};mockFinished=false;
     mockEnd=Date.now()+Number($('#mock-duration').value)*60000;drawClock();mockTicker=setInterval(drawClock,1000);
     mockArea.innerHTML=mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3><div class="mock-options">'+q.a.map((a,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(a)+'</span></label>').join('')+'</div></article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
     mockArea.querySelectorAll('input[type=radio]').forEach(i=>i.addEventListener('change',()=>{mockAnswers[Number(i.name.split('-')[1])]=Number(i.value);}));
@@ -250,8 +331,10 @@
   function finishMock(){
     if(mockFinished||!mockItems.length)return;mockFinished=true;clearInterval(mockTicker);
     const correct=mockItems.reduce((n,q,i)=>n+(mockAnswers[i]===q.c?1:0),0);
-    write('last_mock',{subject:$('#mock-subject').value,correct,total:mockItems.length,completedAt:new Date().toISOString()});
-    mockArea.innerHTML='<h3>Результат: '+correct+' из '+mockItems.length+'</h3><p class="muted-note">Это тренировочный мини-вариант, он не переводится напрямую в баллы ЕГЭ/ОГЭ.</p>'+mockItems.map((q,i)=>'<div class="mock-review"><strong class="'+(mockAnswers[i]===q.c?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(mockAnswers[i]===q.c?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(mockAnswers[i]===undefined?'не выбран':q.a[mockAnswers[i]])+'</p><p>Правильный ответ: '+esc(q.a[q.c])+'</p><p class="muted-note">'+esc(q.e)+'</p></div>').join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
+    const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
+    write('last_mock',{exam,subject,correct,total:mockItems.length,percent:Math.round(correct/mockItems.length*100),completedAt:new Date().toISOString()});
+    const exam=$('#mock-exam-type').value,subjectName=topicSubjects[$('#mock-subject').value]?.name||$('#mock-subject').value;
+    mockArea.innerHTML='<h3>'+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+(mockItems.length-Object.keys(mockAnswers).length)+'.</p>'+mockItems.map((q,i)=>'<div class="mock-review"><strong class="'+(mockAnswers[i]===q.c?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(mockAnswers[i]===q.c?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(mockAnswers[i]===undefined?'не выбран':q.a[mockAnswers[i]])+'</p><p>Правильный ответ: '+esc(q.a[q.c])+'</p><p class="muted-note">'+esc(q.e)+'</p></div>').join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
     $('#mock-again').addEventListener('click',startMock);clock.textContent='00:00';
   }
   $('#mock-start').addEventListener('click',startMock);
