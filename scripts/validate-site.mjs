@@ -215,9 +215,9 @@ try {
 try {
   const toolsSource = readFileSync(path.join(root, "admissions-tools.js"), "utf8");
   const clientSource = readFileSync(path.join(root, "supabase-client.js"), "utf8");
-  const localKeys = toolsSource.match(/const admissionKeys = \\[([^\\]]+)\\]/)?.[1]
+  const localKeys = toolsSource.match(/const admissionKeys = \[([^\]]+)\]/)?.[1]
     ?.match(/'[^']+'/g)?.map(value => value.slice(1, -1)) || [];
-  const cloudKeys = clientSource.match(/const admissionsKeys = \\[([^\\]]+)\\]/)?.[1]
+  const cloudKeys = clientSource.match(/const admissionsKeys = \[([^\]]+)\]/)?.[1]
     ?.match(/'[^']+'/g)?.map(value => value.slice(1, -1)) || [];
   pass(localKeys.length > 0 && JSON.stringify(localKeys) === JSON.stringify(cloudKeys),
     "Admissions local and cloud hydration keys must stay in sync");
