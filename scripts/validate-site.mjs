@@ -228,10 +228,12 @@ try {
     "Admissions local and cloud hydration keys must stay in sync");
   pass(localKeys.includes("mock_history"), "Mock attempt history must be included in cloud persistence");
   pass(localKeys.includes("mock_mistakes"), "Mock mistake review must be included in cloud persistence");
-  pass(!toolsSource.includes("catalog-national.js"), "Admissions matching must not download the unused national catalogue");
+  pass(toolsSource.includes("async function runMatch") && toolsSource.includes("await loadNationalCatalog()"),
+    "Admissions matching must defer the national catalogue download until the first search");
   const appSource = readFileSync(path.join(root, "app.js"), "utf8");
-  pass(!appSource.includes("catalog-national.js") && !appSource.includes("CATALOG_NATIONAL"),
-    "The catalogue page must not download the unused national catalogue bundle");
+  pass(appSource.includes("function loadNationalCatalog()") && appSource.includes("loadNationalCatalog().then") &&
+    appSource.indexOf("initVuzi();") < appSource.indexOf("loadNationalCatalog().then"),
+    "The catalogue page must render its base view before asynchronously hydrating national records");
   pass(toolsSource.includes("data-mock-answer") && toolsSource.includes("normalizeAnswer"),
     "Mock exams must support short-answer input and normalized answer checking");
   pass(toolsSource.includes("question.type==='text'") && toolsSource.includes("correctAnswer"),
