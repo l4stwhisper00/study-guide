@@ -21,6 +21,32 @@
 
   let activeUserId = null;
   let isHydrating = false;
+  const admissionsKeys = ['compare', 'scores', 'career_result', 'plan', 'last_mock'];
+  const readAdmissionsLocal = () => {
+    const value = {};
+    for (const key of admissionsKeys) {
+      try {
+        const raw = localStorage.getItem('nav_admissions_' + key);
+        if (raw !== null) value[key] = JSON.parse(raw);
+      } catch {}
+    }
+    return value;
+  };
+  const writeAdmissionsLocal = value => {
+    for (const key of admissionsKeys) {
+      try {
+        if (Object.prototype.hasOwnProperty.call(value || {}, key)) {
+          localStorage.setItem('nav_admissions_' + key, JSON.stringify(value[key]));
+        } else {
+          localStorage.removeItem('nav_admissions_' + key);
+        }
+      } catch {}
+    }
+  };
+  const clearAdmissionsLocal = () => {
+    for (const key of admissionsKeys) localStorage.removeItem('nav_admissions_' + key);
+    localStorage.removeItem('nav_admissions_owner');
+  };
   const syncState = async (session) => {
     const user = session?.user;
     if (!user) {
@@ -29,6 +55,7 @@
       localStorage.removeItem('nav_scores');
       localStorage.removeItem('nav_done');
       localStorage.removeItem('nav_progress_owner');
+      clearAdmissionsLocal();
       isHydrating = false;
       window.dispatchEvent(new CustomEvent('study-guide-auth-state', { detail: { user: null } }));
       return null;
@@ -44,20 +71,38 @@
       localStorage.removeItem('nav_scores');
       localStorage.removeItem('nav_done');
     }
+    const admissionsOwner = localStorage.getItem('nav_admissions_owner');
+    if (admissionsOwner && admissionsOwner !== user.id) clearAdmissionsLocal();
     localStorage.setItem('nav_progress_owner', user.id);
 
     const { data, error } = await client
       .from('study_profiles')
-      .select('exam_scores, exam_progress')
+      .select('exam_scores, exam_progress, admissions_data')
       .eq('user_id', user.id)
       .maybeSingle();
 
     if (error) {
       console.warn('Study Guide profile state could not be synchronized:', error.message);
-    } else if (data) {
+    } else {
       isHydrating = true;
-      localStorage.setItem('nav_scores', JSON.stringify(data.exam_scores || {}));
-      localStorage.setItem('nav_done', JSON.stringify(data.exam_progress || {}));
+      if (data) {
+        localStorage.setItem('nav_scores', JSON.stringify(data.exam_scores || {}));
+        localStorage.setItem('nav_done', JSON.stringify(data.exam_progress || {}));
+      }
+      const remoteAdmissions = data?.admissions_data && typeof data.admissions_data === 'object'
+        && !Array.isArray(data.admissions_data) ? data.admissions_data : {};
+      if (Object.keys(remoteAdmissions).length) {
+        writeAdmissionsLocal(remoteAdmissions);
+      } else {
+        const localAdmissions = readAdmissionsLocal();
+        if (Object.keys(localAdmissions).length) {
+          const { error: saveError } = await client
+            .from('study_profiles')
+            .upsert({ user_id: user.id, admissions_data: localAdmissions, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+          if (saveError) console.warn('Study Guide admissions workspace could not be migrated to the cloud:', saveError.message);
+        }
+      }
+      localStorage.setItem('nav_admissions_owner', user.id);
       isHydrating = false;
     }
 
@@ -91,12 +136,15 @@
     });
 
   window.studyGuidePersist = async (key, value) => {
-    const column = key === 'scores' ? 'exam_scores' : key === 'done' ? 'exam_progress' : null;
+    const column = key === 'scores' ? 'exam_scores'
+      : key === 'done' ? 'exam_progress'
+      : key === 'admissions' ? 'admissions_data' : null;
     if (!column || !activeUserId || isHydrating) return;
-    const { error } = await client
-      .from('study_profiles')
-      .update({ [column]: value, updated_at: new Date().toISOString() })
-      .eq('user_id', activeUserId);
+    const payload = { [column]: value, updated_at: new Date().toISOString() };
+    const request = key === 'admissions'
+      ? client.from('study_profiles').upsert({ user_id: activeUserId, ...payload }, { onConflict: 'user_id' })
+      : client.from('study_profiles').update(payload).eq('user_id', activeUserId);
+    const { error } = await request;
     if (error) console.warn('Study Guide cloud progress was not saved:', error.message);
   };
 
