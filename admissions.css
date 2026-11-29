@@ -75,3 +75,7 @@
 .mock-mistake-list li{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;padding:.65rem .75rem;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
 .mock-mistake-list li span{font-size:.88rem}
 .mock-mistake-list li small{white-space:nowrap;color:var(--muted)}
+
+.mock-short-answer{display:grid;gap:.45rem;max-width:520px;font-size:.9rem;font-weight:600}
+.mock-answer-input{width:100%;min-height:44px;padding:.65rem .75rem;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.mock-answer-input:focus{outline:2px solid var(--accent);outline-offset:2px}
