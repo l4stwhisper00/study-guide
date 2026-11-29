@@ -358,6 +358,7 @@
     mockReviewMode=Boolean(reviewOnly);
     if(!pool.length){mockItems=[];mockAnswers={};mockFinished=false;mockArea.innerHTML='<p class="empty-note">'+(reviewOnly?'Пока нет ошибок для повторения по этому предмету.':'Для выбранного предмета пока нет заданий. Выбери другой предмет.')+'</p>';return;}
     mockItems=shuffle(pool).slice(0,Math.min(10,pool.length));mockAnswers={};mockFinished=false;
+    mockExamSelect.disabled=true;$('#mock-subject').disabled=true;$('#mock-duration').disabled=true;
     mockEnd=Date.now()+Number($('#mock-duration').value)*60000;drawClock();mockTicker=setInterval(drawClock,1000);
     mockArea.innerHTML=(reviewOnly?'<p class="muted-note">Повторение вопросов, в которых раньше были ошибки.</p>':'')+mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3><div class="mock-options">'+q.a.map((a,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(a)+'</span></label>').join('')+'</div></article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
     mockArea.querySelectorAll('input[type=radio]').forEach(i=>i.addEventListener('change',()=>{mockAnswers[Number(i.name.split('-')[1])]=Number(i.value);}));
@@ -365,6 +366,7 @@
   }
   function finishMock(){
     if(mockFinished||!mockItems.length)return;mockFinished=true;clearInterval(mockTicker);
+    mockExamSelect.disabled=false;$('#mock-subject').disabled=false;$('#mock-duration').disabled=false;
     const correct=mockItems.reduce((n,q,i)=>n+(mockAnswers[i]===q.c?1:0),0);
     const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
     const attempt={exam,subject,correct,total:mockItems.length,percent:Math.round(correct/mockItems.length*100),completedAt:new Date().toISOString()};
@@ -426,7 +428,8 @@
     renderPlan();
     restoreCareerResult();
     $('#match-results').innerHTML='<p class="empty-note">Заполни условия и нажми «Подобрать заведения».</p>';
-    clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;
+    clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;mockReviewMode=false;
+    mockExamSelect.disabled=false;$('#mock-subject').disabled=false;$('#mock-duration').disabled=false;
     clock.textContent=clockText(Number($('#mock-duration').value)*60);
     mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';
     renderMockHistory();
