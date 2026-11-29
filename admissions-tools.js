@@ -46,18 +46,42 @@
   const matchButton=$('#match-form button[type="submit"]');
   const catalogStatus=$('#match-catalog-status');
   matchButton.disabled=true;
-  matchButton.textContent='Загружаем каталог…';
+  matchButton.textContent='Подготовка…';
+  let nationalCatalogPromise=null;
+  function loadNationalCatalog(){
+    if(typeof CATALOG_NATIONAL!=='undefined')return Promise.resolve(true);
+    if(nationalCatalogPromise)return nationalCatalogPromise;
+    nationalCatalogPromise=new Promise(resolve=>{
+      const script=document.createElement('script');
+      script.src='catalog-national.js';script.async=true;
+      script.onload=()=>{
+        const loaded=typeof CATALOG_NATIONAL!=='undefined';
+        if(!loaded)nationalCatalogPromise=null;
+        resolve(loaded);
+      };
+      script.onerror=()=>{script.remove();nationalCatalogPromise=null;resolve(false);};
+      document.head.appendChild(script);
+    });
+    return nationalCatalogPromise;
+  }
+  function refreshMatchCities(){
+    const cities=[...new Set(allSchools.map(s=>s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+    $('#match-cities').innerHTML=cities.map(c=>'<option value="'+esc(c)+'"></option>').join('');
+  }
   const authReady=window.studyGuideAuthReady?Promise.resolve(window.studyGuideAuthReady).catch(()=>null):Promise.resolve(null);
   authReady.then(()=>{
     const latestScores=(()=>{try{return JSON.parse(localStorage.getItem('nav_scores')||'{}');}catch{return {};}})();
     scoreBox.querySelectorAll('[data-score]').forEach(input=>{input.value=latestScores[input.dataset.score]??'';});
     matchButton.disabled=false;matchButton.textContent='Подобрать заведения';
-    const cities=[...new Set(allSchools.map(s=>s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
-    $('#match-cities').innerHTML=cities.map(c=>'<option value="'+esc(c)+'"></option>').join('');
-    catalogStatus.textContent='Каталог для подбора готов: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Данные без подтверждения отмечаются отдельно.';
+    refreshMatchCities();
+    catalogStatus.textContent='Основной список готов: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Полный каталог загрузится при первом подборе.';
+    matchButton.textContent='Подобрать заведения';
     renderComparison();
     renderPlan();
     restoreCareerResult();
+    if(selectedIds.size){
+      void loadNationalCatalog().then(loaded=>{if(loaded){refreshMatchCities();renderComparison();catalogStatus.textContent='Полный каталог загружен: '+allSchools.length.toLocaleString('ru-RU')+' заведений.';}});
+    }
   });
   $('#match-category').innerHTML+=[...cats].map(c=>'<option value="'+esc(c.key)+'">'+esc(c.name)+'</option>').join('');
   const topicSubjects = typeof EXAM_TOPICS !== 'undefined' ? EXAM_TOPICS : {};
@@ -121,8 +145,21 @@
   }
   $('#comparison-list').addEventListener('click',e=>{const b=e.target.closest('[data-remove-compare]');if(!b)return;selectedIds.delete(b.dataset.removeCompare);write('compare',[...selectedIds]);renderComparison();});
   function addCompare(id){if(selectedIds.has(id))return;if(selectedIds.size>=4){alert('Можно сравнить не больше четырёх заведений.');return;}selectedIds.add(id);write('compare',[...selectedIds]);renderComparison();}
-  function runMatch(e) {
+  async function runMatch(e) {
     e?.preventDefault();
+    if(typeof CATALOG_NATIONAL==='undefined'){
+      matchButton.disabled=true;matchButton.textContent='Загружаем…';
+      catalogStatus.textContent='Подгружаем полный каталог перед первым подбором…';
+      const loaded=await loadNationalCatalog();
+      matchButton.disabled=false;matchButton.textContent='Подобрать заведения';
+      if(loaded){
+        refreshMatchCities();
+        catalogStatus.textContent='Полный каталог загружен: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Данные без подтверждения отмечаются отдельно.';
+        renderComparison();
+      }else{
+        catalogStatus.textContent='Не удалось загрузить полный каталог. Подбор продолжится по основной базе ('+allSchools.length.toLocaleString('ru-RU')+' заведений).';
+      }
+    }
     const scores={};scoreBox.querySelectorAll('[data-score]').forEach(i=>{scores[i.dataset.score]=i.value===''?0:Number(i.value);});
     write('scores',scores); try { localStorage.setItem('nav_scores', JSON.stringify(scores)); if (typeof window.studyGuidePersist === 'function') void window.studyGuidePersist('scores', scores); } catch {}
     const city=$('#match-city').value.trim().toLocaleLowerCase('ru');
