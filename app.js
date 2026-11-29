@@ -163,25 +163,37 @@ function budgetPlacesSummary(details) {
 }
 
 function tuitionSummary(details) {
-  const rows = latestYearRows((details.tuition || []).filter(item => hasNumber(item.annualRub) || hasNumber(item.monthlyRub)));
+  const rows = latestYearRows((details.tuition || []).filter(item =>
+    item.sourceUrl || hasNumber(item.annualRub) || hasNumber(item.monthlyRub)
+  ));
   if (!rows.length) return null;
-  const annualValues = rows.filter(item => hasNumber(item.annualRub)).map(item => Number(item.annualRub));
-  const monthlyValues = rows.filter(item => hasNumber(item.monthlyRub)).map(item => Number(item.monthlyRub));
-  const cheapest = annualValues.length
-    ? rows.filter(item => hasNumber(item.annualRub)).sort((a, b) => Number(a.annualRub) - Number(b.annualRub))[0]
-    : rows.filter(item => hasNumber(item.monthlyRub)).sort((a, b) => Number(a.monthlyRub) - Number(b.monthlyRub))[0];
-  const annualRub = hasNumber(cheapest?.annualRub) ? Number(cheapest.annualRub) : null;
-  const monthlyRub = hasNumber(cheapest?.monthlyRub)
-    ? Number(cheapest.monthlyRub)
-    : annualRub !== null ? Math.round((annualRub / 12) * 100) / 100 : null;
   return {
     year: Number(rows[0].year),
-    annualRub,
-    monthlyRub,
-    monthlyIsEquivalent: cheapest?.monthlyIsEquivalent === true || (!hasNumber(cheapest?.monthlyRub) && annualRub !== null),
     programs: new Set(rows.map(item => item.program || '')).size,
-    program: cheapest?.program || ''
+    sources: [...new Set(rows.map(item => item.sourceUrl).filter(Boolean))]
   };
+}
+
+function tuitionSourceLinks(details, school) {
+  const grouped = new Map();
+  (details.tuition || []).forEach(item => {
+    const url = item.sourceUrl || '';
+    if (!url) return;
+    if (!grouped.has(url)) grouped.set(url, { url, programs: [], years: [] });
+    const row = grouped.get(url);
+    if (item.program && !row.programs.includes(item.program)) row.programs.push(item.program);
+    if (item.year && !row.years.includes(Number(item.year))) row.years.push(Number(item.year));
+  });
+  if (!grouped.size) {
+    const url = schoolOfficialUrl(school) || details.sourceUrl || '';
+    if (url) grouped.set(url, {
+      url,
+      programs: [],
+      years: [],
+      fallback: true
+    });
+  }
+  return [...grouped.values()];
 }
 
 function passingScoreSummary(details) {
@@ -265,15 +277,17 @@ function schoolDescription(school, details, category) {
 function renderCardAdmissionSummary(details, school) {
   const budget = budgetPlacesSummary(details);
   const tuition = tuitionSummary(details);
+  const tuitionLinks = tuitionSourceLinks(details, school);
   const score = passingScoreSummary(details);
   const budgetText = budget
     ? budget.count + ' мест по ' + budget.programs + ' указанным программам · ' + budget.year
     : 'Нет подтверждённых данных';
   const tuitionText = tuition
-    ? (tuition.annualRub !== null ? 'от ' + money(tuition.annualRub) + '/год' : 'Цена за месяц: ' + money(tuition.monthlyRub)) +
-      (tuition.monthlyRub !== null ? ' · ' + money(tuition.monthlyRub) + '/мес.' + (tuition.monthlyIsEquivalent ? ' (экв.)' : '') : '') +
-      ' · цены по ' + tuition.programs + ' программам · ' + tuition.year
-    : 'Нет подтверждённых данных';
+    ? 'Цена и условия на сайте · ' + tuition.programs + ' программ · ' + tuition.year
+    : tuitionLinks.length ? 'Проверь актуальную цену на сайте учреждения' : 'Нет подтверждённой ссылки на цену';
+  const tuitionLink = tuitionLinks[0]
+    ? '<a class="card-source-link" href="' + escapeHtml(tuitionLinks[0].url) + '" target="_blank" rel="noopener noreferrer">Открыть страницу с ценами</a>'
+    : '';
   const scoreText = score
     ? (score.hasPassingScores
       ? [
@@ -284,7 +298,7 @@ function renderCardAdmissionSummary(details, school) {
     : 'Нет подтверждённых данных';
   return '<div class="card-admission-summary">' +
     '<p><span>Бюджетные места</span><b>' + escapeHtml(budgetText) + '</b></p>' +
-    '<p><span>Платное обучение</span><b>' + escapeHtml(tuitionText) + '</b></p>' +
+    '<p><span>Платное обучение</span><b>' + escapeHtml(tuitionText) + '</b>' + tuitionLink + '</p>' +
     '<p><span>Точные проходные</span><b>' + escapeHtml(scoreText) + '</b></p>' +
     '</div>';
 }
@@ -341,23 +355,27 @@ function renderPassingScores(details, school) {
   }).join('') + '</ul>';
 }
 
-function renderTuition(details) {
-  const rows = (details.tuition || []).filter(item =>
-    hasNumber(item.annualRub) || hasNumber(item.monthlyRub)
-  );
-  if (!rows.length) return '<p class="catalog-data-empty">Стоимость платного обучения пока не подтверждена официальным документом для конкретной программы. Проверь цену на сайте приёмной комиссии.</p>';
-  return '<div class="catalog-tuition-list">' + rows.map(item => {
-    const monthly = hasNumber(item.monthlyRub)
-      ? money(item.monthlyRub) + (item.monthlyIsEquivalent ? ' (эквивалент)' : '')
-      : hasNumber(item.annualRub) ? money(Number(item.annualRub) / 12) + ' (эквивалент)' : 'Не опубликовано';
-    const annual = hasNumber(item.annualRub) ? money(item.annualRub) : 'Не опубликовано';
-    return '<article class="catalog-tuition-row"><b>' + escapeHtml(item.program || 'Программа не указана') +
-      '</b><div><span>В месяц</span><strong>' + escapeHtml(monthly) + '</strong></div><div><span>В год</span><strong>' +
-      escapeHtml(annual) + '</strong></div><small>' + escapeHtml(String(item.year || 'Год набора не указан')) +
-      (item.paymentPeriod ? ' · ' + escapeHtml(item.paymentPeriod) : '') +
-      (item.sourceUrl ? ' · <a href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Источник</a>' : '') +
-      '</small></article>';
-  }).join('') + '</div>';
+function renderTuition(details, school) {
+  const links = tuitionSourceLinks(details, school);
+  if (!links.length) {
+    return '<p class="catalog-data-empty">Актуальную стоимость и варианты оплаты нужно уточнить на официальном сайте учреждения или в приёмной комиссии.</p>';
+  }
+  return '<p class="school-profile-hint">Цены здесь не дублируются: они могут меняться по году набора, программе и форме обучения. Открой официальный источник, чтобы увидеть актуальную стоимость.</p>' +
+    '<ul class="catalog-data-list">' + links.map(item => {
+      const years = item.years.length
+        ? ' · год набора: ' + item.years.sort((a, b) => b - a).join(', ')
+        : '';
+      const programmeLabel = item.programs.length === 1
+        ? item.programs[0]
+        : item.programs.length
+          ? item.programs.length + ' программ'
+          : 'Официальный сайт учреждения';
+      return '<li><b>' + escapeHtml(programmeLabel) + '</b><span>' +
+        (item.fallback ? 'Перейди в раздел приёма и стоимости обучения' : 'Официальная страница с ценой и условиями оплаты') +
+        escapeHtml(years) +
+        ' · <a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">Посмотреть цены на сайте</a>' +
+        '</span></li>';
+    }).join('') + '</ul>';
 }
 
 function scoreMeta(school) {
@@ -529,15 +547,22 @@ function initHome() {
       <span class="sc">${s.s}<small> б. · ориентир</small></span>
     </li>`).join('');
 
-  const catCount = {};
-  SCHOOLS.forEach(s => { catCount[s.cat] = (catCount[s.cat] || 0) + 1; });
-  $('#dirList').innerHTML = CATEGORIES.filter(c => catCount[c.key]).map(c => `
-    <li class="reveal-up">
-      <a class="dir-card" href="vuzi.html?cat=${c.key}">
-        <span class="icon-box">${icon(c.icon)}</span>
-        <span><b>${c.name}</b><span>${catCount[c.key]} заведения</span></span>
-      </a>
-    </li>`).join('');
+  const renderDirectories = () => {
+    const catCount = {};
+    SCHOOLS.forEach(s => { catCount[s.cat] = (catCount[s.cat] || 0) + 1; });
+    $('#dirList').innerHTML = CATEGORIES.filter(c => catCount[c.key]).map(c => `
+      <li class="reveal-up">
+        <a class="dir-card" href="vuzi.html?cat=${c.key}">
+          <span class="icon-box">${icon(c.icon)}</span>
+          <span><b>${c.name}</b><span>${catCount[c.key]} заведений</span></span>
+        </a>
+      </li>`).join('');
+  };
+  renderDirectories();
+  window.studyGuideRefreshCatalog = () => {
+    renderStats();
+    renderDirectories();
+  };
 
   loadPortraits();
 }
@@ -594,16 +619,50 @@ function initVuzi() {
   });
   $('#clearScores').addEventListener('click', () => { store.set('scores', {}); fillScores(); render(); });
 
-  /* Чипсы направлений */
+  /* Фильтры пересобираются после асинхронной загрузки национального каталога. */
   const catChips = $('#catChips');
-  const catCount = {};
-  SCHOOLS.forEach(s => { catCount[s.cat] = (catCount[s.cat] || 0) + 1; });
-  catChips.innerHTML =
-    `<button type="button" class="chip" data-cat="" aria-pressed="${state.cat === ''}">Все</button>` +
-    CATEGORIES.filter(c => catCount[c.key]).map(c => `
-      <button type="button" class="chip" data-cat="${c.key}" aria-pressed="${state.cat === c.key}">
-        ${c.name} <span class="count">${catCount[c.key]}</span>
-      </button>`).join('');
+  const cityChips = $('#cityChips');
+  const citySearch = $('#citySearch');
+  const cityOptions = $('#catalogCityOptions');
+  const subjChips = $('#subjChips');
+
+  function rebuildFilterOptions() {
+    const catCount = {};
+    SCHOOLS.forEach(s => { catCount[s.cat] = (catCount[s.cat] || 0) + 1; });
+    catChips.innerHTML =
+      `<button type="button" class="chip" data-cat="" aria-pressed="${state.cat === ''}">Все</button>` +
+      CATEGORIES.filter(c => catCount[c.key]).map(c => `
+        <button type="button" class="chip" data-cat="${c.key}" aria-pressed="${state.cat === c.key}">
+          ${c.name} <span class="count">${catCount[c.key]}</span>
+        </button>`).join('');
+
+    const cityCount = {};
+    SCHOOLS.forEach(s => {
+      const city = String(s.c || '').trim();
+      if (city) cityCount[city] = (cityCount[city] || 0) + 1;
+    });
+    const allCities = Object.keys(cityCount).sort((a, b) => a.localeCompare(b, 'ru'));
+    citySearch.value = state.city;
+    cityOptions.innerHTML = allCities.map(city => '<option value="' + escapeHtml(city) + '"></option>').join('');
+    const topCities = Object.keys(cityCount).filter(c => cityCount[c] >= 2)
+      .sort((a, b) => cityCount[b] - cityCount[a]).slice(0, 14);
+    cityChips.innerHTML =
+      `<button type="button" class="chip" data-city="" aria-pressed="${state.city === ''}">Все</button>` +
+      topCities.map(c => `
+        <button type="button" class="chip" data-city="${escapeHtml(c)}" aria-pressed="${state.city === c}">
+          ${escapeHtml(c)} <span class="count">${cityCount[c]}</span>
+        </button>`).join('');
+
+    const subjCount = {};
+    SCHOOLS.forEach(s => (s.sub || []).forEach(k => { subjCount[k] = (subjCount[k] || 0) + 1; }));
+    subjChips.innerHTML = Object.keys(SUBJECTS).filter(k => subjCount[k]).map(k => `
+      <button type="button" class="chip" data-subj="${k}" aria-pressed="${state.subj === k}">${SUBJECTS[k]}</button>`).join('');
+    syncChips(catChips, 'data-cat', state.cat);
+    syncChips(cityChips, 'data-city', state.city);
+    syncChips(subjChips, 'data-subj', state.subj);
+  }
+
+  rebuildFilterOptions();
   catChips.addEventListener('click', e => {
     const btn = e.target.closest('[data-cat]');
     if (!btn) return;
@@ -612,23 +671,6 @@ function initVuzi() {
     render();
   });
 
-  /* Чипсы городов */
-  const cityChips = $('#cityChips');
-  const cityCount = {};
-  SCHOOLS.forEach(s => { cityCount[s.c] = (cityCount[s.c] || 0) + 1; });
-  const citySearch = $('#citySearch');
-  const cityOptions = $('#catalogCityOptions');
-  const allCities = Object.keys(cityCount).sort((a, b) => a.localeCompare(b, 'ru'));
-  citySearch.value = state.city;
-  cityOptions.innerHTML = allCities.map(city => '<option value="' + escapeHtml(city) + '"></option>').join('');
-  const topCities = Object.keys(cityCount).filter(c => cityCount[c] >= 2)
-    .sort((a, b) => cityCount[b] - cityCount[a]).slice(0, 14);
-  cityChips.innerHTML =
-    `<button type="button" class="chip" data-city="" aria-pressed="${state.city === ''}">Все</button>` +
-    topCities.map(c => `
-      <button type="button" class="chip" data-city="${escapeHtml(c)}" aria-pressed="${state.city === c}">
-        ${escapeHtml(c)} <span class="count">${cityCount[c]}</span>
-      </button>`).join('');
   cityChips.addEventListener('click', e => {
     const btn = e.target.closest('[data-city]');
     if (!btn) return;
@@ -637,19 +679,12 @@ function initVuzi() {
     syncChips(cityChips, 'data-city', state.city);
     render();
   });
-
   citySearch.addEventListener('input', () => {
     state.city = citySearch.value.trim();
     syncChips(cityChips, 'data-city', state.city);
     render();
   });
 
-  /* Чипсы предметов */
-  const subjChips = $('#subjChips');
-  const subjCount = {};
-  SCHOOLS.forEach(s => s.sub.forEach(k => { subjCount[k] = (subjCount[k] || 0) + 1; }));
-  subjChips.innerHTML = Object.keys(SUBJECTS).filter(k => subjCount[k]).map(k => `
-    <button type="button" class="chip" data-subj="${k}" aria-pressed="false">${SUBJECTS[k]}</button>`).join('');
   subjChips.addEventListener('click', e => {
     const btn = e.target.closest('[data-subj]');
     if (!btn) return;
@@ -771,7 +806,7 @@ function initVuzi() {
 
       <section class="school-profile-section" aria-label="Стоимость платного обучения">
         <h3>Платное обучение</h3>
-        ${renderTuition(details)}
+        ${renderTuition(details, school)}
         <p class="school-profile-hint">Если опубликована только годовая цена, месячная сумма показана как расчётный эквивалент (годовая стоимость ÷ 12), а не как обещание ежемесячной оплаты. Фактический график платежей смотрите в договоре.</p>
       </section>
 
@@ -825,7 +860,10 @@ function initVuzi() {
 
   /* Рендер карточек */
   const cards = $('#cards');
-  function render() {
+  const PAGE_SIZE = 48;
+  let visibleCount = PAGE_SIZE;
+  function render(keepVisible = false) {
+    if (!keepVisible) visibleCount = PAGE_SIZE;
     const q = state.q.trim().toLowerCase();
     const list = SCHOOLS.filter(s => {
       if (state.type !== 'all' && s.t !== state.type) return false;
@@ -855,7 +893,8 @@ function initVuzi() {
       return;
     }
 
-    cards.innerHTML = list.map((s, i) => {
+    const visibleList = list.slice(0, visibleCount);
+    cards.innerHTML = visibleList.map((s, i) => {
       const ch = chanceInfo(s);
       const isFav = state.fav.includes(s.id);
       const cat = CATEGORIES.find(c => c.key === s.cat);
@@ -885,10 +924,19 @@ function initVuzi() {
         </div>
       </article>`;
     }).join('');
+    if (list.length > visibleList.length) {
+      const remaining = list.length - visibleList.length;
+      cards.insertAdjacentHTML('beforeend', '<div class="catalog-more"><p>Показано ' + visibleList.length.toLocaleString('ru-RU') + ' из ' + list.length.toLocaleString('ru-RU') + '</p><button type="button" class="btn" data-show-more>Показать ещё ' + Math.min(PAGE_SIZE, remaining) + '</button></div>');
+    }
     initCardPhotos();
   }
 
   cards.addEventListener('click', e => {
+    if (e.target.closest('[data-show-more]')) {
+      visibleCount += PAGE_SIZE;
+      render(true);
+      return;
+    }
     const favBtn = e.target.closest('[data-fav]');
     if (favBtn) {
       const id = favBtn.dataset.fav;
@@ -913,6 +961,15 @@ function initVuzi() {
     if (school) setTimeout(() => openDialog(school), 100);
   }
   render();
+  window.studyGuideRefreshCatalog = () => {
+    renderStats();
+    rebuildFilterOptions();
+    render();
+  };
+  window.studyGuideRefreshProgress = () => {
+    fillScores();
+    render();
+  };
 }
 
 /* ---------- Страница подготовки ---------- */
@@ -1004,17 +1061,51 @@ function initExams() {
   });
 
   renderSidebar(); renderPanel(); renderOverall();
+  window.studyGuideRefreshProgress = () => {
+    const latest = store.get('done', {});
+    Object.keys(done).forEach(key => delete done[key]);
+    Object.assign(done, latest);
+    renderSidebar();
+    renderPanel();
+    renderOverall();
+  };
 }
 
 /* ---------- Точка входа ---------- */
-document.addEventListener('DOMContentLoaded', async () => {
-  // Restore authenticated users' cloud scores/progress before rendering page state.
-  if (window.studyGuideAuthReady) {
-    try { await window.studyGuideAuthReady; } catch {}
+window.addEventListener('study-guide-auth-state', () => {
+  if (typeof window.studyGuideRefreshProgress === 'function') {
+    window.studyGuideRefreshProgress();
   }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
   const page = document.body.dataset.page;
   if (page === 'home') initHome();
   else if (page === 'vuzi') initVuzi();
   else if (page === 'exams') initExams();
   initReveal();
+
+  // Render the catalogue immediately. Cloud progress is restored separately and
+  // refreshes only the personal score/progress controls when it becomes available.
+  if (window.studyGuideAuthReady && typeof window.studyGuideAuthReady.then === 'function') {
+    window.studyGuideAuthReady.then(() => {
+      if (typeof window.studyGuideRefreshProgress === 'function') {
+        window.studyGuideRefreshProgress();
+      }
+    });
+  }
+
+  // The national data is fetched after the page UI starts. Refresh counts,
+  // category/city filters and visible cards once the background import completes.
+  if (window.CATALOG_NATIONAL_READY && typeof window.CATALOG_NATIONAL_READY.then === 'function') {
+    window.CATALOG_NATIONAL_READY.then(payload => {
+      if (!payload) return;
+      updateCatalogFreshness();
+      if (typeof window.studyGuideRefreshCatalog === 'function') {
+        window.studyGuideRefreshCatalog();
+      } else {
+        renderStats();
+      }
+    });
+  }
 });
