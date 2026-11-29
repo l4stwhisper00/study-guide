@@ -202,8 +202,13 @@ try {
     pass(questions.length > 0, `OGE mock bank is empty for ${subject}`);
     for (const question of questions) {
       pass(typeof question.q === "string" && question.q.length > 0, `OGE ${subject}: question text is missing`);
-      pass(Array.isArray(question.a) && question.a.length >= 2, `OGE ${subject}: answer options are missing`);
-      pass(Number.isInteger(question.c) && question.c >= 0 && question.c < question.a.length, `OGE ${subject}: correct answer index is invalid`);
+      if (question.type === "text") {
+        pass(typeof question.answer === "string" && question.answer.trim().length > 0, `OGE ${subject}: expected typed answer is missing`);
+        pass(Array.isArray(question.accepted) && question.accepted.length > 0, `OGE ${subject}: accepted typed-answer variants are missing`);
+      } else {
+        pass(Array.isArray(question.a) && question.a.length >= 2, `OGE ${subject}: answer options are missing`);
+        pass(Number.isInteger(question.c) && question.c >= 0 && question.c < question.a.length, `OGE ${subject}: correct answer index is invalid`);
+      }
     }
   }
   pass(Boolean(bank.math && bank.rus), "OGE mock bank must include mandatory mathematics and Russian language");
