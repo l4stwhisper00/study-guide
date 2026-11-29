@@ -23,7 +23,7 @@ The Edge Function validates requests, restricts browser origins to the productio
 - Exercise answer checking has a per-user request limit, bounded request bodies, UUID and answer-size validation, published-content checks, and non-cacheable responses.
 - Future public-schema objects created by the migration role have restrictive default privileges.
 - `admin_dashboard_data()` is intentionally executable by signed-in users because the admin dashboard calls it through Supabase RPC. The `SECURITY DEFINER` function checks `auth.uid()` against `site_admins` before returning anything; the allowlist table has RLS and users can read only their own grant, with no browser insert/update permission. The Supabase Advisor warning is therefore expected for this guarded admin-only function; revoking `EXECUTE` would break the dashboard unless its access model is redesigned.
-- The admissions tools page is published at `/admissions.html`. Exam scores use the existing `study_profiles` sync. Comparison selections, career-test results, preparation plans and the latest mock-exam result are stored in the per-user `study_profiles.admissions_data` JSONB column when signed in; signed-out use remains on the current device. The existing owner-only `study_profiles` RLS policies protect the new column, and the payload is capped at 128 KiB.
+- The admissions tools page is published at `/admissions.html`. Exam scores use the existing `study_profiles` sync. Comparison selections, career-test results, separate OGE/EGE preparation plans, the latest mock result, the last 30 attempts, and up to 50 repeatable mistakes are stored in the per-user `study_profiles.admissions_data` JSONB column when signed in; signed-out use remains on the current device. The existing owner-only `study_profiles` RLS policies protect the new column, and the payload is capped at 128 KiB.
 
 ## Live Supabase verification (2026-11-29)
 
@@ -42,9 +42,10 @@ The repository contains a custom-domain `CNAME` and is structured as a GitHub Pa
 ## Recent publication and validation
 
 - PR #22 (catalogue missing-data copy and shorter institution names) was merged into `main` on 2026-11-29.
-- PR #29 (admissions tools and calmer shared UI) was merged into `main`; the GitHub Pages deployment and repository site checks completed successfully.
-- CodeQL analysis for the PR #29 merge commit completed successfully.
-- The scheduled catalogue refresh completed successfully. Its optional admissions-import test job was skipped, so that job should not be described as a completed test.
+- PR #29 (admissions tools and calmer shared UI) was merged into `main`; its GitHub Pages deployment and repository site checks completed successfully.
+- PR #35 separated OGE/EGE mock banks and added attempt history; PR #36 added repeatable mistake review.
+- PR #37 added typed-answer checking, account-safe admissions-state hydration, and asynchronous full-catalogue loading. It was merged into `main` on 2026-11-29; the Pages build and deploy, Site checks, PR CodeQL, and catalogue refresh completed successfully.
+- The scheduled catalogue refresh completed successfully. Its optional admissions-import test job was skipped on earlier runs; later runs on the PR #37 head completed the admissions-import test successfully.
 
 ## Remaining production checks
 
