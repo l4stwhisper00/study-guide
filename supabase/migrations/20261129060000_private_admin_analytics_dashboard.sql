@@ -14,7 +14,9 @@ alter table public.site_analytics_events enable row level security;
 revoke all on public.site_analytics_events from anon,authenticated;
 grant insert on public.site_analytics_events to anon,authenticated;
 grant usage,select on sequence public.site_analytics_events_id_seq to anon,authenticated;
+drop policy if exists "Visitors record analytics events" on public.site_analytics_events;
 create policy "Visitors record analytics events" on public.site_analytics_events for insert to anon,authenticated with check(true);
+drop policy if exists "Admins read analytics events" on public.site_analytics_events;
 create policy "Admins read analytics events" on public.site_analytics_events for select to authenticated using(exists(select 1 from public.site_admins a where a.user_id=(select auth.uid())));
 create or replace function public.admin_dashboard_data() returns jsonb language plpgsql security definer set search_path=public,auth as $$
 declare result jsonb;
