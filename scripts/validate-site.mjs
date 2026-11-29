@@ -87,17 +87,38 @@ try {
   errors.push("Account markup validation failed: " + error.message);
 }
 
-// Execute only the repository's static catalogue data in an isolated context.
+function readNationalCatalogue() {
+  const manifest = JSON.parse(readFileSync(path.join(root, "catalog-national-manifest.json"), "utf8"));
+  pass(Array.isArray(manifest.shards) && manifest.shards.length > 0, "National catalogue manifest must list data shards");
+  const records = (manifest.shards || []).flatMap((name) =>
+    JSON.parse(readFileSync(path.join(root, name), "utf8"))
+  );
+  pass(records.length === Number(manifest.importedRecords), "National catalogue manifest count must match shard records");
+  return { manifest, records };
+}
+
+// Execute the base catalogue plus compact JSON shards in an isolated context.
 try {
+  const national = readNationalCatalogue();
+  const nationalScript = "\nvar CATALOG_NATIONAL = " + JSON.stringify({ ...national.manifest, records: national.records }) +
+    ";\nSCHOOLS.push(...CATALOG_NATIONAL.records.filter(record => !SCHOOLS.some(item => item.id === record.id)));";
   const data = readFileSync(path.join(root, "data.js"), "utf8") + "\n" +
-    readFileSync(path.join(root, "data-extra.js"), "utf8") + "\n" +
-    readFileSync(path.join(root, "catalog-national.js"), "utf8") +
+    readFileSync(path.join(root, "data-extra.js"), "utf8") + nationalScript +
     "\n;globalThis.__studyGuideData = { SUBJECTS, CATEGORIES, SCHOOLS, CATALOG_NATIONAL };";
   const context = {};
-  vm.runInNewContext(data, context, { timeout: 2000 });
+  vm.runInNewContext(data, context, { timeout: 15000 });
   const { SUBJECTS, CATEGORIES, SCHOOLS, CATALOG_NATIONAL } = context.__studyGuideData;
   pass(Array.isArray(CATALOG_NATIONAL?.records), "catalog-national.js must expose a records array");
   pass(Number(CATALOG_NATIONAL?.importedRecords || 0) === CATALOG_NATIONAL.records.length, "national catalogue importedRecords must match its records array");
+  const baseByType = { vuz: 0, college: 0 };
+  for (const school of SCHOOLS.filter(item => !CATALOG_NATIONAL.records.some(record => record.id === item.id))) {
+    if (baseByType[school.t] !== undefined) baseByType[school.t]++;
+  }
+  const combinedByType = CATALOG_NATIONAL.totals?.combinedByType || {};
+  pass(Number(combinedByType.vuz) === baseByType.vuz + Number(CATALOG_NATIONAL.byType?.vuz || 0), "National manifest university total is inconsistent");
+  pass(Number(combinedByType.college) === baseByType.college + Number(CATALOG_NATIONAL.byType?.college || 0), "National manifest college total is inconsistent");
+  pass(Number(CATALOG_NATIONAL.totals?.combinedCatalogueRecords) === SCHOOLS.length, "National manifest total records does not match the combined catalogue");
+  pass(Number(CATALOG_NATIONAL.totals?.combinedCatalogueSettlements) > 0, "National manifest must expose the combined settlement count");
   for (const record of CATALOG_NATIONAL.records) {
     pass(["vuz", "college"].includes(record.t), `${record.id}: imported record must be a university or college`);
     pass(typeof record.catalogSource === "string" && record.catalogSource.length > 0, `${record.id}: missing data source name`);
@@ -129,9 +150,11 @@ try {
 
 // Validate the structured institution profile metadata and merged live data.
 try {
+  const national = readNationalCatalogue();
+  const nationalScript = "\nvar CATALOG_NATIONAL = " + JSON.stringify({ ...national.manifest, records: national.records }) +
+    ";\nSCHOOLS.push(...CATALOG_NATIONAL.records.filter(record => !SCHOOLS.some(item => item.id === record.id)));";
   const data = readFileSync(path.join(root, "data.js"), "utf8") + "\n" +
-    readFileSync(path.join(root, "data-extra.js"), "utf8") + "\n" +
-    readFileSync(path.join(root, "catalog-national.js"), "utf8") + "\n" +
+    readFileSync(path.join(root, "data-extra.js"), "utf8") + nationalScript + "\n" +
     readFileSync(path.join(root, "catalog-data-live.js"), "utf8") + "\n" +
     readFileSync(path.join(root, "catalog-details.js"), "utf8") +
     "\n;globalThis.__catalogCheck = { SCHOOLS, CATALOG_DETAILS, CATALOG_LIVE_DETAILS, getCatalogDetails };";
