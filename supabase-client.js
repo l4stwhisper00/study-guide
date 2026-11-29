@@ -99,4 +99,32 @@
       .eq('user_id', activeUserId);
     if (error) console.warn('Study Guide cloud progress was not saved:', error.message);
   };
+
+  // Privacy-conscious site analytics: page views and explicit UI clicks only.
+  // Never collect IP addresses, form values, passwords, or query-string data.
+  const visitorKey = 'study_guide_visitor_id';
+  const getVisitorId = () => {
+    try { let id=localStorage.getItem(visitorKey); if(!id){id=crypto.randomUUID();localStorage.setItem(visitorKey,id);} return id; }
+    catch { return crypto.randomUUID(); }
+  };
+  const recordAnalytics = async (eventName,label='') => {
+    if(location.pathname.endsWith('/admin.html')) return;
+    try {
+      const {data:{session}}=await client.auth.getSession();
+      await client.from('site_analytics_events').insert({
+        visitor_id:getVisitorId(), user_id:session?.user?.id||null,
+        event_name:eventName, page:(document.body?.dataset.page||location.pathname.split('/').pop()||'home').slice(0,120),
+        label:String(label||'').replace(/\s+/g,' ').trim().slice(0,160)
+      });
+    } catch(error) { console.debug('Analytics event was not recorded:',error?.message||error); }
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>void recordAnalytics('page_view'),{once:true});
+  else void recordAnalytics('page_view');
+  document.addEventListener('click',(event)=>{
+    const target=event.target?.closest?.('a,button,[role="button"]');
+    if(!target||target.disabled) return;
+    const label=target.getAttribute('aria-label')||target.innerText||target.textContent||target.getAttribute('href')||'';
+    if(label.trim()) void recordAnalytics('click',label);
+  },{capture:true});
+
 })();
