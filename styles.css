@@ -833,3 +833,29 @@ select option:checked {
   .card-admission-summary p { align-items: flex-start; }
   .card-admission-summary b { max-width: 62%; }
 }
+
+
+/* Performance and source links in the expanded catalogue */
+.card-admission-summary .card-source-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: 3px;
+  font-size: .82rem;
+  font-weight: 650;
+}
+.catalog-more {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  grid-column: 1 / -1;
+  padding: 18px 0 28px;
+}
+.catalog-more p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.catalog-more .btn {
+  min-width: 180px;
+}
