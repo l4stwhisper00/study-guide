@@ -4,7 +4,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const read = (key, fallback) => { try { const v=localStorage.getItem('nav_admissions_'+key); return v===null?fallback:JSON.parse(v); } catch { return fallback; } };
-  const admissionKeys = ['compare', 'scores', 'career_result', 'plan', 'last_mock', 'mock_history'];
+  const admissionKeys = ['compare', 'scores', 'career_result', 'plan', 'last_mock', 'mock_history', 'mock_mistakes'];
   const write = (key, value) => {
     try {
       localStorage.setItem('nav_admissions_'+key, JSON.stringify(value));
@@ -345,17 +345,21 @@
   ];
   bank.phys[2].e='Q = cmΔT = 4200·2·5 = 42000 Дж = 42 кДж.';
   const shuffle = items => {const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-  let mockItems=[],mockAnswers={},mockEnd=0,mockTicker=null,mockFinished=false;
+  let mockItems=[],mockAnswers={},mockEnd=0,mockTicker=null,mockFinished=false,mockReviewMode=false;
   const clock=$('#mock-clock'),mockArea=$('#mock-area');
   function clockText(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
   function drawClock(){const left=Math.max(0,Math.ceil((mockEnd-Date.now())/1000));clock.textContent=clockText(left);if(left===0)finishMock();}
-  function startMock(){
+  function startMock(reviewOnly=false){
     clearInterval(mockTicker);const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
-    const examBank=getMockBank(exam),pool=examBank[subject]||[];
+    const examBank=getMockBank(exam);
+    const savedMistakes=read('mock_mistakes',[]);
+    const mistakePool=(Array.isArray(savedMistakes)?savedMistakes:[]).filter(item=>item.exam===exam&&item.subject===subject).map(item=>({q:item.q,a:item.a,c:item.c,e:item.e}));
+    const pool=reviewOnly?mistakePool:(examBank[subject]||[]);
+    mockReviewMode=Boolean(reviewOnly);
     if(!pool.length){mockItems=[];mockAnswers={};mockFinished=false;mockArea.innerHTML='<p class="empty-note">Для выбранного предмета пока нет заданий. Выбери другой предмет.</p>';return;}
     mockItems=shuffle(pool).slice(0,Math.min(10,pool.length));mockAnswers={};mockFinished=false;
     mockEnd=Date.now()+Number($('#mock-duration').value)*60000;drawClock();mockTicker=setInterval(drawClock,1000);
-    mockArea.innerHTML=mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3><div class="mock-options">'+q.a.map((a,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(a)+'</span></label>').join('')+'</div></article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
+    mockArea.innerHTML=(reviewOnly?'<p class="muted-note">Повторение вопросов, в которых раньше были ошибки.</p>':'')+mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3><div class="mock-options">'+q.a.map((a,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(a)+'</span></label>').join('')+'</div></article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
     mockArea.querySelectorAll('input[type=radio]').forEach(i=>i.addEventListener('change',()=>{mockAnswers[Number(i.name.split('-')[1])]=Number(i.value);}));
     $('#mock-submit').addEventListener('click',finishMock);
   }
@@ -368,9 +372,18 @@
     const history=read('mock_history',[]);
     write('mock_history',[attempt,...(Array.isArray(history)?history:[])].slice(0,30));
     renderMockHistory();
+    const mistakeMap=new Map((Array.isArray(read('mock_mistakes',[]))?read('mock_mistakes',[]):[]).map(item=>[item.id,item]));
+    for(let i=0;i<mockItems.length;i++){
+      const question=mockItems[i],id=exam+'|'+subject+'|'+question.q;
+      if(mockAnswers[i]===question.c){mistakeMap.delete(id);continue;}
+      const previous=mistakeMap.get(id);
+      mistakeMap.set(id,{id,exam,subject,q:question.q,a:question.a.slice(),c:question.c,e:question.e||'',count:Number(previous?.count||0)+1,lastSeen:attempt.completedAt});
+    }
+    write('mock_mistakes',[...mistakeMap.values()].sort((x,y)=>String(y.lastSeen).localeCompare(String(x.lastSeen))).slice(0,50));
+    renderMockMistakes();
     const subjectName=(exam==='ОГЭ'?(OGE_CURRICULUM?.[subject]?.name):(topicSubjects[subject]?.name))||subject;
-    mockArea.innerHTML='<h3>'+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+(mockItems.length-Object.keys(mockAnswers).length)+'.</p>'+mockItems.map((q,i)=>'<div class="mock-review"><strong class="'+(mockAnswers[i]===q.c?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(mockAnswers[i]===q.c?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(mockAnswers[i]===undefined?'не выбран':q.a[mockAnswers[i]])+'</p><p>Правильный ответ: '+esc(q.a[q.c])+'</p><p class="muted-note">'+esc(q.e)+'</p></div>').join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
-    $('#mock-again').addEventListener('click',startMock);clock.textContent='00:00';
+    mockArea.innerHTML='<h3>'+(mockReviewMode?'Повторение ошибок · ':'')+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+(mockItems.length-Object.keys(mockAnswers).length)+'.</p>'+mockItems.map((q,i)=>'<div class="mock-review"><strong class="'+(mockAnswers[i]===q.c?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(mockAnswers[i]===q.c?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(mockAnswers[i]===undefined?'не выбран':q.a[mockAnswers[i]])+'</p><p>Правильный ответ: '+esc(q.a[q.c])+'</p><p class="muted-note">'+esc(q.e)+'</p></div>').join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
+    $('#mock-again').addEventListener('click',()=>startMock(false));clock.textContent='00:00';
   }
   function renderMockHistory(){
     const target=$('#mock-history');
@@ -386,7 +399,21 @@
       : '<p class="empty-note">Здесь будут сохраняться результаты последних 30 попыток.</p>';
   }
   renderMockHistory();
-  $('#mock-start').addEventListener('click',startMock);
+  function renderMockMistakes(){
+    const target=$('#mock-mistakes');
+    if(!target)return;
+    const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
+    const saved=read('mock_mistakes',[]);
+    const rows=(Array.isArray(saved)?saved:[]).filter(item=>item.exam===exam&&item.subject===subject);
+    target.innerHTML=rows.length
+      ? '<h3>Ошибки для повторения · '+rows.length+'</h3><ul class="mock-mistake-list">'+rows.slice(0,12).map(item=>'<li><span>'+esc(item.q)+'</span><small>Ошибок: '+Number(item.count||1)+'</small></li>').join('')+'</ul><button type="button" class="link-btn" id="mock-review-mistakes">Повторить ошибки по этому предмету</button>'
+      : '<p class="empty-note">Ошибок по выбранному предмету пока нет. Неправильные ответы из пробников появятся здесь.</p>';
+    const button=$('#mock-review-mistakes',target);
+    if(button)button.addEventListener('click',()=>startMock(true));
+  }
+  renderMockMistakes();
+  $('#mock-start').addEventListener('click',()=>startMock(false));
+  $('#mock-subject').addEventListener('change',renderMockMistakes);
 
   // Refresh in-memory UI when a session is restored, signed out, or switched.
   window.addEventListener('study-guide-auth-state', () => {
@@ -403,5 +430,6 @@
     clock.textContent=clockText(Number($('#mock-duration').value)*60);
     mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';
     renderMockHistory();
+    renderMockMistakes();
   });
 })();
