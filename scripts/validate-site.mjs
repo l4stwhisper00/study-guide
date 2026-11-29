@@ -211,6 +211,21 @@ try {
   errors.push(`OGE mock bank validation failed: ${error.message}`);
 }
 
+// Keep the admissions local-storage keys aligned with Supabase account hydration.
+try {
+  const toolsSource = readFileSync(path.join(root, "admissions-tools.js"), "utf8");
+  const clientSource = readFileSync(path.join(root, "supabase-client.js"), "utf8");
+  const localKeys = toolsSource.match(/const admissionKeys = \\[([^\\]]+)\\]/)?.[1]
+    ?.match(/'[^']+'/g)?.map(value => value.slice(1, -1)) || [];
+  const cloudKeys = clientSource.match(/const admissionsKeys = \\[([^\\]]+)\\]/)?.[1]
+    ?.match(/'[^']+'/g)?.map(value => value.slice(1, -1)) || [];
+  pass(localKeys.length > 0 && JSON.stringify(localKeys) === JSON.stringify(cloudKeys),
+    "Admissions local and cloud hydration keys must stay in sync");
+  pass(localKeys.includes("mock_history"), "Mock attempt history must be included in cloud persistence");
+} catch (error) {
+  errors.push(`Admissions persistence validation failed: ${error.message}`);
+}
+
 // Fail if an actual Supabase secret has accidentally been committed.
 for (const file of files.filter((file) => /\.(?:js|ts|json|html)$/i.test(file))) {
   const source = readFileSync(file, "utf8");
