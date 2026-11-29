@@ -91,11 +91,12 @@ try {
 try {
   const data = readFileSync(path.join(root, "data.js"), "utf8") + "\n" +
     readFileSync(path.join(root, "data-extra.js"), "utf8") + "\n" +
-    readFileSync(path.join(root, "catalog-national.js"), "utf8") +
-    "\n;globalThis.__studyGuideData = { SUBJECTS, CATEGORIES, SCHOOLS, CATALOG_NATIONAL };";
+    readFileSync(path.join(root, "catalog-national.js"), "utf8") + "\n" +
+    readFileSync(path.join(root, "catalog-stats.js"), "utf8") +
+    "\n;globalThis.__studyGuideData = { SUBJECTS, CATEGORIES, SCHOOLS, CATALOG_NATIONAL, CATALOG_STATS };";
   const context = {};
   vm.runInNewContext(data, context, { timeout: 2000 });
-  const { SUBJECTS, CATEGORIES, SCHOOLS, CATALOG_NATIONAL } = context.__studyGuideData;
+  const { SUBJECTS, CATEGORIES, SCHOOLS, CATALOG_NATIONAL, CATALOG_STATS } = context.__studyGuideData;
   pass(Array.isArray(CATALOG_NATIONAL?.records), "catalog-national.js must expose a records array");
   pass(Number(CATALOG_NATIONAL?.importedRecords || 0) === CATALOG_NATIONAL.records.length, "national catalogue importedRecords must match its records array");
   for (const record of CATALOG_NATIONAL.records) {
@@ -106,6 +107,10 @@ try {
     if (record.addressSnapshot) pass(/^(?:\d{4}|\d{4}-\d{2}-\d{2})$/.test(record.addressSnapshot), `${record.id}: invalid address snapshot`);
     pass(typeof record.c === "string" && record.c.trim().length > 0, `${record.id}: missing city`);
   }
+  pass(Number(CATALOG_STATS?.totalRecords) === SCHOOLS.length, "catalog-stats.js totalRecords must match the merged catalogue");
+  pass(Number(CATALOG_STATS?.vuz) === SCHOOLS.filter(item => item.t === "vuz").length, "catalog-stats.js university count is stale");
+  pass(Number(CATALOG_STATS?.college) === SCHOOLS.filter(item => item.t === "college").length, "catalog-stats.js college count is stale");
+  pass(Number(CATALOG_STATS?.cities) === new Set(SCHOOLS.map(item => item.c)).size, "catalog-stats.js city count is stale");
   pass(Array.isArray(SCHOOLS) && SCHOOLS.length > 0, "Catalogue is empty or invalid");
   const ids = new Set();
   const categoryKeys = new Set(CATEGORIES.map((item) => item.key));
