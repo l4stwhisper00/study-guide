@@ -552,7 +552,7 @@ function initVuzi() {
     $('#gpaInput').value = s.gpa ?? '';
     updateSummary();
   };
-  fillScores();
+  // Scores are filled after the authenticated workspace has been hydrated.
 
   egeInputs.addEventListener('input', () => {
     const s = store.get('scores', {});
@@ -1106,6 +1106,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     initVuzi();
     if (window.studyGuideAuthReady) {
       Promise.resolve(window.studyGuideAuthReady).then(() => window.refreshVuziUserState?.()).catch(() => {});
+    } else {
+      window.refreshVuziUserState?.();
     }
     const status = $('#catalogFreshness');
     if (status) status.textContent = 'Показываем основную часть каталога; загружаем полный список заведений…';
