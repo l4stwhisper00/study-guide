@@ -167,7 +167,13 @@
   }
   function restoreCareerResult(){
     const saved=read('career_result',null);
-    if(Array.isArray(saved?.top)&&saved.top.length) renderCareerSummary(saved.top);
+    if(Array.isArray(saved?.top)&&saved.top.length) {
+      renderCareerSummary(saved.top);
+    } else {
+      careerIndex=0;careerAnswers=[];
+      $('#career-question').hidden=false;$('#career-result').hidden=true;
+      renderCareer();
+    }
   }
   renderCareer();
 
@@ -249,4 +255,20 @@
     $('#mock-again').addEventListener('click',startMock);clock.textContent='00:00';
   }
   $('#mock-start').addEventListener('click',startMock);
+
+  // Refresh in-memory UI when a session is restored, signed out, or switched.
+  window.addEventListener('study-guide-auth-state', () => {
+    selectedIds.clear();
+    const savedCompare=read('compare',[]);
+    if(Array.isArray(savedCompare)) savedCompare.forEach(id=>selectedIds.add(id));
+    renderComparison();
+    const latestScores=(()=>{try{return JSON.parse(localStorage.getItem('nav_scores')||'{}');}catch{return {};}})();
+    scoreBox.querySelectorAll('[data-score]').forEach(input=>{input.value=latestScores[input.dataset.score]??'';});
+    renderPlan();
+    restoreCareerResult();
+    $('#match-results').innerHTML='<p class="empty-note">Заполни условия и нажми «Подобрать заведения».</p>';
+    clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;
+    clock.textContent=$('#mock-duration').value+':00';
+    mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';
+  });
 })();
