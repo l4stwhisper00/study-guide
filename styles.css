@@ -154,7 +154,7 @@ input::placeholder, textarea::placeholder { color: var(--faint); }
 
 /* ---------- Статистика ---------- */
 .stats-band { padding-bottom: 24px; }
-.stats-glass { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.stats-glass { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
 .stats-glass div { padding: 26px 24px; border-right: 1px solid var(--border); }
 .stats-glass div:last-child { border-right: 0; }
 .stats-glass dd { font-size: 2.4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -295,6 +295,10 @@ legend { padding: 0; margin-bottom: 8px; font-size: .875rem; color: var(--muted)
 
 /* ---------- Карточки заведений ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.catalog-load-more, .catalog-loading { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px 16px; color: var(--muted); text-align: center; }
+.catalog-load-more .btn { min-width: 190px; }
+.catalog-tuition-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 12px; }
+.catalog-tuition-links a { color: var(--accent, #8b7cff); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .card {
   position: relative; display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
@@ -499,8 +503,9 @@ html.js .reveal-up.is-visible, html.js .reveal-side.is-visible { opacity: 1; tra
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding-top: 48px; padding-bottom: 88px; }
   .stats-glass { grid-template-columns: repeat(2, 1fr); }
-  .stats-glass div:nth-child(2) { border-right: 0; }
-  .stats-glass div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .stats-glass div:nth-child(2n) { border-right: 0; }
+  .stats-glass div:nth-child(-n+4) { border-bottom: 1px solid var(--border); }
+  .stats-glass div:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
   .steps-glass { grid-template-columns: 1fr; }
   .quote-card, .quote-card.reverse { grid-template-columns: 1fr; gap: 20px; }
   .quote-card.reverse .quote-img { order: 0; }
