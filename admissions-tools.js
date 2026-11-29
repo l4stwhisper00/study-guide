@@ -1,0 +1,197 @@
+/* Admissions tools. Uses the site's curated school catalogue and keeps personal inputs on-device. */
+(() => {
+  'use strict';
+  const $ = (s, root=document) => root.querySelector(s);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const read = (key, fallback) => { try { const v=localStorage.getItem('nav_admissions_'+key); return v===null?fallback:JSON.parse(v); } catch { return fallback; } };
+  const write = (key, value) => { try { localStorage.setItem('nav_admissions_'+key, JSON.stringify(value)); } catch {} };
+  const money = n => Number.isFinite(n) ? new Intl.NumberFormat('ru-RU').format(n)+' ₽/год' : 'Нет подтверждённых данных';
+  const details = typeof CATALOG_DETAILS !== 'undefined' ? (CATALOG_DETAILS.schools || {}) : {};
+  const allSchools = Array.isArray(window.SCHOOLS) ? window.SCHOOLS : [];
+  const cats = typeof CATEGORIES !== 'undefined' ? CATEGORIES : [];
+  const subs = typeof SUBJECTS !== 'undefined' ? SUBJECTS : {};
+  const egeKeys = ['rus','math','phys','inf','soc','hist','eng','chem','bio'];
+  const selectedIds = new Set(read('compare', []));
+  const getDetails = school => details[school.id] || {};
+  const annualPrice = school => {
+    const values = (getDetails(school).tuition || []).map(x=>Number(x.annualRub)).filter(n=>Number.isFinite(n)&&n>0);
+    return values.length ? Math.min(...values) : null;
+  };
+  const budgetPlaces = school => (getDetails(school).budgetPlaces || []).reduce((n,x)=>n+(Number(x.places)||0),0);
+  const cityNames = [...new Set(allSchools.map(s=>s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+  const categoryName = key => cats.find(c=>c.key===key)?.name || 'Направление не уточнено';
+  const schoolUrl = s => s.u ? (String(s.u).startsWith('http')?s.u:'https://'+s.u) : '';
+  const knownScore = s => Number(s.s)>0 ? Number(s.s) : null;
+  const scoreStore = read('scores', {});
+  const scoreBox = $('#match-scores');
+  scoreBox.innerHTML = egeKeys.map(k=>'<label>'+esc(subs[k]||k)+'<input type="number" min="0" max="100" step="1" inputmode="numeric" data-score="'+k+'" placeholder="—"></label>').join('') + '<label>Средний балл аттестата<input type="number" min="2" max="5" step=".1" data-score="gpa" placeholder="—"></label>';
+  scoreBox.querySelectorAll('[data-score]').forEach(i=>i.value=scoreStore[i.dataset.score]||'');
+  $('#match-cities').innerHTML=cityNames.map(c=>'<option value="'+esc(c)+'"></option>').join('');
+  $('#match-category').innerHTML+=[...cats].map(c=>'<option value="'+esc(c.key)+'">'+esc(c.name)+'</option>').join('');
+  const topicSubjects = typeof EXAM_TOPICS !== 'undefined' ? EXAM_TOPICS : {};
+  Object.keys(topicSubjects).forEach(k=>{const label=topicSubjects[k].name||subs[k]||k; $('#plan-subject').insertAdjacentHTML('beforeend','<option value="'+esc(k)+'">'+esc(label)+'</option>'); $('#mock-subject').insertAdjacentHTML('beforeend','<option value="'+esc(k)+'">'+esc(label)+'</option>');});
+
+  function chance(s, scores) {
+    if(s.t==='college') {
+      const g=Number(scores.gpa), required=knownScore(s);
+      if(!g||!required)return {label:'Недостаточно данных',rank:0,explain:'Нужны проходной ориентир и средний балл аттестата.'};
+      const d=g-required;
+      return {label:d>=.25?'Выше ориентира':d>=-.2?'Рядом с ориентиром':'Ниже ориентира',rank:d>=.25?3:d>=-.2?2:1,explain:'Сравнение среднего балла аттестата с ориентиром из каталога.'};
+    }
+    const required=knownScore(s);
+    const relevant=(s.sub||[]).filter(k=>Number(scores[k])>0);
+    if(!required||!relevant.length)return {label:'Недостаточно данных',rank:0,explain:'Для оценки нужны подтверждённый проходной ориентир и подходящие баллы.'};
+    const total=relevant.reduce((n,k)=>n+Number(scores[k]),0);
+    const threshold=required*(relevant.length/(s.sub||[]).length);
+    const delta=total-threshold;
+    return {label:delta>=15?'Выше ориентира':delta>=-10?'Рядом с ориентиром':'Ниже ориентира',rank:delta>=15?3:delta>=-10?2:1,explain:'Сопоставление введённых предметов с опубликованным ориентиром; это не вероятность зачисления.'};
+  }
+  function renderComparison() {
+    const chosen=allSchools.filter(s=>selectedIds.has(s.id));
+    $('#comparison-list').innerHTML=chosen.length?chosen.map(s=>'<div class="comparison-item"><strong>'+esc(s.n)+'</strong><button type="button" data-remove-compare="'+esc(s.id)+'">Убрать</button></div>').join(''):'<p class="empty-note">Пока ничего не добавлено. Добавляй заведения из результатов подбора.</p>';
+    const wrap=$('#comparison-table-wrap');
+    if(!chosen.length){wrap.innerHTML='';return;}
+    const rows=[
+      ['Город',s=>s.c||'Нет данных'],['Тип',s=>s.t==='college'?'Колледж':'Вуз'],['Направление',s=>categoryName(s.cat)],['Нужные предметы',s=>(s.sub||[]).map(k=>subs[k]||k).join(', ')||'Нет данных'],['Проходной ориентир',s=>knownScore(s)===null?'Нет данных':(s.t==='college'?knownScore(s).toFixed(1):knownScore(s)+' баллов')],['Бюджетные места',s=>budgetPlaces(s)>0?budgetPlaces(s)+' мест':'Нет подтверждённых данных'],['Минимальная опубликованная цена',s=>money(annualPrice(s))],['Источник',s=>schoolUrl(s)?'<a href="'+esc(schoolUrl(s))+'" target="_blank" rel="noopener">Официальный сайт</a>':'Нет данных']
+    ];
+    wrap.innerHTML='<div style="overflow-x:auto"><table class="comparison-table"><thead><tr><th>Критерий</th>'+chosen.map(s=>'<th>'+esc(s.n)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,fn])=>'<tr><th>'+label+'</th>'+chosen.map(s=>'<td>'+fn(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  }
+  $('#comparison-list').addEventListener('click',e=>{const b=e.target.closest('[data-remove-compare]');if(!b)return;selectedIds.delete(b.dataset.removeCompare);write('compare',[...selectedIds]);renderComparison();});
+  function addCompare(id){if(selectedIds.has(id))return;if(selectedIds.size>=4){alert('Можно сравнить не больше четырёх заведений.');return;}selectedIds.add(id);write('compare',[...selectedIds]);renderComparison();}
+  function runMatch(e) {
+    e?.preventDefault();
+    const scores={};scoreBox.querySelectorAll('[data-score]').forEach(i=>{scores[i.dataset.score]=i.value===''?0:Number(i.value);});
+    write('scores',scores);
+    const city=$('#match-city').value.trim().toLocaleLowerCase('ru');
+    const type=$('#match-type').value,cat=$('#match-category').value,funding=$('#match-funding').value;
+    const matches=allSchools.filter(s=>(!city||String(s.c||'').toLocaleLowerCase('ru').includes(city))&&(type==='all'||s.t===type)&&(!cat||s.cat===cat));
+    const ranked=matches.map(s=>({s,c:chance(s,scores),price:annualPrice(s),budget:budgetPlaces(s)})).filter(x=>{
+      if(funding==='budget')return x.budget>0 || !getDetails(x.s).budgetPlaces?.length;
+      if(funding==='paid')return x.price!==null || !(getDetails(x.s).tuition||[]).length;
+      return true;
+    }).sort((a,b)=>b.c.rank-a.c.rank || (a.price??Infinity)-(b.price??Infinity) || a.s.n.localeCompare(b.s.n,'ru'));
+    const output=$('#match-results');
+    output.innerHTML=ranked.length?'<p class="muted-note">Найдено: '+ranked.length+'. Оценка баллов — ориентир, а не гарантия поступления. Отсутствие цены или мест означает, что подтверждённых сведений нет.</p>'+ranked.slice(0,80).map(({s,c,price,budget})=>'<article class="match-card"><h3>'+esc(s.n)+'</h3><p>'+esc(s.c||'Город не указан')+' · '+(s.t==='college'?'Колледж':'Вуз')+' · '+esc(categoryName(s.cat))+'</p><div class="match-meta"><span class="match-tag">'+esc(c.label)+'</span><span class="match-tag">'+(knownScore(s)===null?'Проходной балл: нет данных':'Ориентир: '+knownScore(s))+'</span><span class="match-tag">'+(budget?budget+' бюджетных мест':'Места: нет данных')+'</span><span class="match-tag">'+esc(money(price))+'</span></div><p>'+esc(c.explain)+'</p><div class="match-actions"><button type="button" data-add-compare="'+esc(s.id)+'">Добавить к сравнению</button>'+(schoolUrl(s)?'<a href="'+esc(schoolUrl(s))+'" target="_blank" rel="noopener">Официальный сайт</a>':'')+'</div></article>').join(''):'<p class="empty-note">По этим условиям ничего не найдено. Попробуй убрать часть фильтров.</p>';
+  }
+  $('#match-form').addEventListener('submit',runMatch);
+  $('#match-reset').addEventListener('click',()=>setTimeout(()=>{$('#match-results').innerHTML='<p class="empty-note">Заполни условия и нажми «Подобрать заведения».</p>';},0));
+  $('#match-results').addEventListener('click',e=>{const b=e.target.closest('[data-add-compare]');if(b)addCompare(b.dataset.addCompare);});
+  renderComparison();
+
+  /* Interest questionnaire: each answer contributes to one or two broad study areas. */
+  const careerQuestions=[
+    {q:'Какая задача скорее увлечёт тебя?',a:[['Написать приложение или разобраться в системе','it'],['Спроектировать механизм или здание','eng'],['Помочь человеку восстановить здоровье','med'],['Разобраться, как устроен бизнес','econ']]},
+    {q:'Что тебе интереснее изучать?',a:[['Как работают технологии и данные','it'],['Как устроена природа и организм','sci'],['Историю, языки и культуру','hum'],['Законы и общественные правила','law']]},
+    {q:'Какой результат работы приятнее?',a:[['Рабочая программа или цифровой продукт','it'],['Полезное устройство или конструкция','eng'],['Визуальный проект или иллюстрация','art'],['Объяснение сложной темы другому','edu']]},
+    {q:'В какой роли ты чувствуешь себя увереннее?',a:[['Анализирую факты и ищу закономерности','sci'],['Организую людей и процессы','econ'],['Поддерживаю и обучаю','edu'],['Исследую поведение людей','hum']]},
+    {q:'Какой проект выбрал(а) бы на свободную неделю?',a:[['Собрать сайт или игру','it'],['Сделать макет или дизайн','art'],['Поставить эксперимент','sci'],['Разобрать правовой случай','law']]},
+    {q:'Какие задачи кажутся тебе осмысленнее?',a:[['Работа с пациентами и профилактика','med'],['Развитие города и инфраструктуры','eng'],['Обучение детей и взрослых','edu'],['Развитие бизнеса или проекта','econ']]},
+    {q:'Что обычно даётся легче?',a:[['Числа, схемы и логика','it'],['Тексты и аргументация','hum'],['Биология и химия','med'],['Рисование и композиция','art']]},
+    {q:'Что ты скорее выберешь в команде?',a:[['Техническая часть','eng'],['Исследование и аналитика','sci'],['Коммуникация и переговоры','law'],['Планирование и бюджет','econ']]},
+    {q:'Какая тема вызывает больше любопытства?',a:[['Медицина и здоровье','med'],['Экология и сельское хозяйство','agro'],['Медиа, культура и языки','hum'],['Цифровые технологии','it']]},
+    {q:'Какой рабочий день тебе ближе?',a:[['Много практики и экспериментов','sci'],['Проекты, встречи и решения','econ'],['Создание визуальных вещей','art'],['Помощь и обучение людей','edu']]},
+    {q:'Что важнее при выборе профессии?',a:[['Решать сложные технические задачи','eng'],['Работать с людьми и обществом','law'],['Понимать живые системы','agro'],['Создавать новое и выражать идеи','art']]},
+    {q:'В каком направлении хочется попробовать себя?',a:[['Программирование и данные','it'],['Медицина и биотехнологии','med'],['Экономика и управление','econ'],['Гуманитарные исследования','hum']]}
+  ];
+  let careerIndex=0,careerAnswers=[];
+  function renderCareer(){
+    const q=careerQuestions[careerIndex];
+    $('#career-progress-label').textContent='Вопрос '+(careerIndex+1)+' из '+careerQuestions.length;
+    $('#career-progress').style.width=((careerIndex+1)/careerQuestions.length*100)+'%';
+    $('#career-question').innerHTML='<div class="career-question"><h3>'+esc(q.q)+'</h3><div class="answer-list">'+q.a.map(([label,key],i)=>'<label class="answer-choice"><input type="radio" name="career-answer" value="'+i+'" '+(careerAnswers[careerIndex]===i?'checked':'')+'><span>'+esc(label)+'</span></label>').join('')+'</div><div class="quiz-controls"><button type="button" class="link-btn" id="career-back" '+(careerIndex===0?'disabled':'')+'>Назад</button><button type="button" class="btn" id="career-next">'+(careerIndex===careerQuestions.length-1?'Показать результат':'Далее')+'</button></div></div>';
+    $('#career-question').querySelector('#career-back').addEventListener('click',()=>{careerIndex--;renderCareer();});
+    $('#career-question').querySelector('#career-next').addEventListener('click',()=>{
+      const picked=$('input[name="career-answer"]:checked',$('#career-question'));
+      if(!picked){alert('Выбери один вариант ответа.');return;}
+      careerAnswers[careerIndex]=Number(picked.value);
+      if(careerIndex<careerQuestions.length-1){careerIndex++;renderCareer();}else showCareerResult();
+    });
+  }
+  function showCareerResult(){
+    const scores={};careerAnswers.forEach((v,i)=>{const key=careerQuestions[i].a[v][1];scores[key]=(scores[key]||0)+1;});
+    const top=Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    $('#career-question').hidden=true;$('#career-progress-label').textContent='Тест завершён';$('#career-progress').style.width='100%';
+    $('#career-result').hidden=false;
+    $('#career-result').innerHTML='<h3>Тебе могут подойти эти направления</h3><p class="muted-note">Результат основан на выбранных ответах. Используй его как отправную точку и изучи учебные программы.</p><div class="career-result-grid">'+top.map(([key,n])=>'<div class="career-result-item"><strong>'+esc(categoryName(key))+'</strong><span>'+n+' совпадений</span><p><a href="vuzi.html?cat='+encodeURIComponent(key)+'">Посмотреть заведения</a></p></div>').join('')+'</div><button class="link-btn" type="button" id="career-restart">Пройти ещё раз</button>';
+    write('career_result',{scores,top,completedAt:new Date().toISOString()});
+    $('#career-restart').addEventListener('click',()=>{careerIndex=0;careerAnswers=[];$('#career-question').hidden=false;$('#career-result').hidden=true;renderCareer();});
+  }
+  renderCareer();
+
+  /* Personal plan, based on the topic list already used by the learning section. */
+  function generatePlan(){
+    const key=$('#plan-subject').value,meta=topicSubjects[key];if(!meta)return;
+    const weeks=Number($('#plan-weeks').value),sessions=Number($('#plan-sessions').value),topics=meta.topics||[];
+    const total=Math.min(topics.length,weeks*sessions);
+    const saved=read('plan',{});const tasks=[];
+    for(let i=0;i<total;i++)tasks.push({id:key+'-'+i,topic:topics[i],week:Math.floor(i/sessions)+1,session:i%sessions+1});
+    saved[key]={exam:$('#plan-exam').value,weeks,sessions,tasks:saved[key]?.tasks||tasks.map(t=>({...t,done:false}))};
+    write('plan',saved);renderPlan(key);
+  }
+  function renderPlan(key=$('#plan-subject').value){
+    const plan=read('plan',{})[key],out=$('#plan-output');if(!plan){out.innerHTML='<p class="empty-note">План ещё не создан.</p>';return;}
+    const grouped={};plan.tasks.forEach(t=>(grouped[t.week]??=[]).push(t));
+    out.innerHTML=Object.entries(grouped).map(([week,tasks])=>'<section class="plan-week"><h3>Неделя '+week+'</h3>'+tasks.map(t=>'<label class="plan-task '+(t.done?'done':'')+'"><input type="checkbox" data-plan-task="'+esc(t.id)+'" '+(t.done?'checked':'')+'><span>Занятие '+t.session+': '+esc(t.topic)+'</span></label>').join('')+'</section>').join('');
+  }
+  $('#generate-plan').addEventListener('click',generatePlan);
+  $('#clear-plan').addEventListener('click',()=>{const p=read('plan',{});delete p[$('#plan-subject').value];write('plan',p);renderPlan();});
+  $('#plan-subject').addEventListener('change',()=>renderPlan());
+  $('#plan-output').addEventListener('change',e=>{const box=e.target.closest('[data-plan-task]');if(!box)return;const key=$('#plan-subject').value,p=read('plan',{});if(p[key]){const task=p[key].tasks.find(t=>t.id===box.dataset.planTask);if(task)task.done=box.checked;write('plan',p);renderPlan(key);}});
+  renderPlan();
+
+  /* Small timed practice variants with transparent explanations. */
+  const bank={
+    math:[
+      {q:'Найдите 15% от 240.',a:['24','30','36','40'],c:2,e:'10% от 240 — 24, 5% — 12. Вместе 36.'},
+      {q:'Решите уравнение: 3x − 7 = 11.',a:['4','5','6','7'],c:2,e:'3x = 18, поэтому x = 6.'},
+      {q:'Чему равна площадь круга радиуса 3?',a:['3π','6π','9π','12π'],c:2,e:'S = πr² = 9π.'},
+      {q:'Вероятность выпадения чётного числа на обычном кубике?',a:['1/6','1/3','1/2','2/3'],c:2,e:'Чётные исходы: 2, 4, 6 — три из шести.'},
+      {q:'Найдите значение выражения 2³ · 2².',a:['16','24','32','64'],c:2,e:'При умножении степеней с одинаковым основанием показатели складываются: 2⁵ = 32.'},
+      {q:'Если цена 800 ₽ выросла на 10%, какой стала цена?',a:['810 ₽','840 ₽','880 ₽','900 ₽'],c:2,e:'10% от 800 — 80; новая цена 880 ₽.'}
+    ],
+    rus:[
+      {q:'В каком слове пишется НН?',a:['кожа…ый','серебря…ый','време…ый','ветре…ый'],c:2,e:'«Временный» пишется с НН. В остальных словах — одна Н.'},
+      {q:'Укажите грамматически правильное сочетание.',a:['более лучше','пара носок','согласно приказу','ихний дом'],c:2,e:'Предлог «согласно» требует дательного падежа: согласно чему? приказу.'},
+      {q:'В каком предложении нужна одна запятая?',a:['Когда стемнело мы вернулись домой.','Он улыбнулся и помахал рукой.','Солнце вышло из-за туч и стало тепло.','Я купил хлеб молоко и сыр.'],c:0,e:'Придаточная часть «Когда стемнело» отделяется запятой.'},
+      {q:'Выберите верное написание.',a:['не смотря на дождь','несмотря на дождь','не смотря, на дождь','ни смотря на дождь'],c:1,e:'В значении уступки «несмотря на» пишется слитно.'},
+      {q:'Какое слово является наречием?',a:['быстрый','быстро','скорость','ускорить'],c:1,e:'«Быстро» отвечает на вопрос «как?» и является наречием.'},
+      {q:'В каком слове ударение падает на последний слог?',a:['звонит','торты','средства','начала'],c:0,e:'Нормативное ударение: звонИт.'}
+    ],
+    soc:[
+      {q:'Что относится к факторам производства?',a:['Труд','Инфляция','Налоговая ставка','Политическая партия'],c:0,e:'Классические факторы производства: труд, земля, капитал и предпринимательские способности.'},
+      {q:'Какой орган принимает федеральные законы в России?',a:['Правительство','Федеральное Собрание','Конституционный суд','Центральный банк'],c:1,e:'Федеральное Собрание — парламент РФ, состоящий из Совета Федерации и Государственной Думы.'},
+      {q:'Что такое спрос?',a:['Количество товара, которое покупатели готовы приобрести','Все товары на складе','Издержки производителя','Доход государства'],c:0,e:'Спрос отражает готовность и возможность покупателей приобрести товар по определённой цене.'},
+      {q:'Какой пример относится к социальной мобильности?',a:['Смена профессии и повышение должности','Покупка продуктов','Оплата коммунальных услуг','Просмотр фильма'],c:0,e:'Переход человека в другую социальную позицию — пример социальной мобильности.'},
+      {q:'Что является признаком правового государства?',a:['Верховенство закона','Отсутствие выборов','Неограниченная власть','Запрет частной собственности'],c:0,e:'В правовом государстве закон обязателен для всех, а права человека защищены.'},
+      {q:'Какой налог относится к косвенным?',a:['НДФЛ','Налог на имущество','НДС','Налог на прибыль'],c:2,e:'НДС включается в цену товаров и услуг и относится к косвенным налогам.'}
+    ],
+    inf:[
+      {q:'Какое число в двоичной системе соответствует десятичному 10?',a:['1001','1010','1100','1110'],c:1,e:'10 = 8 + 2, значит двоичная запись — 1010.'},
+      {q:'Сколько бит в одном байте?',a:['4','8','16','32'],c:1,e:'Один байт равен восьми битам.'},
+      {q:'Что выведет код: x = 3; print(x * 2 + 1)?',a:['5','6','7','8'],c:2,e:'Сначала умножение: 3 × 2 + 1 = 7.'},
+      {q:'Как называется алгоритм с повторением действий?',a:['Линейный','Циклический','Разветвляющийся','Случайный'],c:1,e:'Циклический алгоритм содержит повторяющуюся последовательность действий.'},
+      {q:'Какое значение принимает логическое выражение (5 > 3) И (2 = 4)?',a:['Истина','Ложь','2','5'],c:1,e:'Первое условие истинно, второе ложно; логическое И даёт ложь.'},
+      {q:'Какой объём занимает 1 Кбайт в традиционной школьной трактовке?',a:['100 байт','512 байт','1024 байта','2048 байт'],c:2,e:'В школьных задачах обычно принимают 1 Кбайт = 1024 байта.'}
+    ]
+  };
+  let mockItems=[],mockAnswers={},mockEnd=0,mockTicker=null,mockFinished=false;
+  const clock=$('#mock-clock'),mockArea=$('#mock-area');
+  function clockText(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+  function drawClock(){const left=Math.max(0,Math.ceil((mockEnd-Date.now())/1000));clock.textContent=clockText(left);if(left===0)finishMock();}
+  function startMock(){
+    clearInterval(mockTicker);const subject=$('#mock-subject').value;
+    const pool=bank[subject]||bank.math;mockItems=pool.slice().sort(()=>Math.random()-.5).slice(0,Math.min(6,pool.length));mockAnswers={};mockFinished=false;
+    mockEnd=Date.now()+Number($('#mock-duration').value)*60000;drawClock();mockTicker=setInterval(drawClock,1000);
+    mockArea.innerHTML=mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3><div class="mock-options">'+q.a.map((a,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(a)+'</span></label>').join('')+'</div></article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
+    mockArea.querySelectorAll('input[type=radio]').forEach(i=>i.addEventListener('change',()=>{mockAnswers[Number(i.name.split('-')[1])]=Number(i.value);}));
+    $('#mock-submit').addEventListener('click',finishMock);
+  }
+  function finishMock(){
+    if(mockFinished||!mockItems.length)return;mockFinished=true;clearInterval(mockTicker);
+    const correct=mockItems.reduce((n,q,i)=>n+(mockAnswers[i]===q.c?1:0),0);
+    write('last_mock',{subject:$('#mock-subject').value,correct,total:mockItems.length,completedAt:new Date().toISOString()});
+    mockArea.innerHTML='<h3>Результат: '+correct+' из '+mockItems.length+'</h3><p class="muted-note">Это тренировочный мини-вариант, он не переводится напрямую в баллы ЕГЭ/ОГЭ.</p>'+mockItems.map((q,i)=>'<div class="mock-review"><strong class="'+(mockAnswers[i]===q.c?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(mockAnswers[i]===q.c?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(mockAnswers[i]===undefined?'не выбран':q.a[mockAnswers[i]])+'</p><p>Правильный ответ: '+esc(q.a[q.c])+'</p><p class="muted-note">'+esc(q.e)+'</p></div>').join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
+    $('#mock-again').addEventListener('click',startMock);clock.textContent='00:00';
+  }
+  $('#mock-start').addEventListener('click',startMock);
+})();
