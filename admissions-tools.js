@@ -333,7 +333,7 @@
     const correct=mockItems.reduce((n,q,i)=>n+(mockAnswers[i]===q.c?1:0),0);
     const exam=$('#mock-exam-type').value,subject=$('#mock-subject').value;
     write('last_mock',{exam,subject,correct,total:mockItems.length,percent:Math.round(correct/mockItems.length*100),completedAt:new Date().toISOString()});
-    const exam=$('#mock-exam-type').value,subjectName=topicSubjects[$('#mock-subject').value]?.name||$('#mock-subject').value;
+    const subjectName=topicSubjects[$('#mock-subject').value]?.name||$('#mock-subject').value;
     mockArea.innerHTML='<h3>'+esc(exam)+' · '+esc(subjectName)+': '+correct+' из '+mockItems.length+' ('+Math.round(correct/mockItems.length*100)+'%)</h3><p class="muted-note">Тренировочный авторский набор. Результат не является официальным баллом и не переводится напрямую в шкалу ФИПИ. Без ответа: '+(mockItems.length-Object.keys(mockAnswers).length)+'.</p>'+mockItems.map((q,i)=>'<div class="mock-review"><strong class="'+(mockAnswers[i]===q.c?'mock-correct':'mock-wrong')+'">'+(i+1)+'. '+(mockAnswers[i]===q.c?'Верно':'Неверно')+'</strong><p>Твой ответ: '+esc(mockAnswers[i]===undefined?'не выбран':q.a[mockAnswers[i]])+'</p><p>Правильный ответ: '+esc(q.a[q.c])+'</p><p class="muted-note">'+esc(q.e)+'</p></div>').join('')+'<button type="button" class="btn" id="mock-again">Пройти ещё раз</button>';
     $('#mock-again').addEventListener('click',startMock);clock.textContent='00:00';
   }
@@ -351,7 +351,7 @@
     restoreCareerResult();
     $('#match-results').innerHTML='<p class="empty-note">Заполни условия и нажми «Подобрать заведения».</p>';
     clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;
-    clock.textContent=$('#mock-duration').value+':00';
+    clock.textContent=clockText(Number($('#mock-duration').value)*60);
     mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';
   });
 })();
