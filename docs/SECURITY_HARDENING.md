@@ -21,6 +21,7 @@ The Edge Function validates requests, restricts browser origins to the productio
 - Correct exercise answers remain in the private schema and are checked through authenticated Edge Functions.
 - Exercise answer checking has a per-user request limit, bounded request bodies, UUID and answer-size validation, published-content checks, and non-cacheable responses.
 - Future public-schema objects created by the migration role have restrictive default privileges.
+- `admin_dashboard_data()` is intentionally executable by signed-in users because the admin dashboard calls it through Supabase RPC. The `SECURITY DEFINER` function checks `auth.uid()` against `site_admins` before returning anything; the allowlist table has RLS and users can read only their own grant, with no browser insert/update permission. The Supabase Advisor warning is therefore expected for this guarded admin-only function; revoking `EXECUTE` would break the dashboard unless its access model is redesigned.
 - The admissions tools page is published at `/admissions.html`. Exam scores use the existing `study_profiles` sync. Comparison selections, career-test results, preparation plans and the latest mock-exam result are stored in the per-user `study_profiles.admissions_data` JSONB column when signed in; signed-out use remains on the current device. The existing owner-only `study_profiles` RLS policies protect the new column, and the payload is capped at 128 KiB.
 
 ## Important limits
