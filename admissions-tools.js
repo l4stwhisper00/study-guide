@@ -4,7 +4,22 @@
   const $ = (s, root=document) => root.querySelector(s);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const read = (key, fallback) => { try { const v=localStorage.getItem('nav_admissions_'+key); return v===null?fallback:JSON.parse(v); } catch { return fallback; } };
-  const write = (key, value) => { try { localStorage.setItem('nav_admissions_'+key, JSON.stringify(value)); } catch {} };
+  const admissionKeys = ['compare', 'scores', 'career_result', 'plan', 'last_mock'];
+  const write = (key, value) => {
+    try {
+      localStorage.setItem('nav_admissions_'+key, JSON.stringify(value));
+      if (typeof window.studyGuidePersist === 'function') {
+        const snapshot = {};
+        for (const item of admissionKeys) {
+          const raw = localStorage.getItem('nav_admissions_'+item);
+          if (raw !== null) {
+            try { snapshot[item] = JSON.parse(raw); } catch {}
+          }
+        }
+        void window.studyGuidePersist('admissions', snapshot);
+      }
+    } catch {}
+  };
   const money = n => Number.isFinite(n) ? new Intl.NumberFormat('ru-RU').format(n)+' ₽/год' : 'Нет подтверждённых данных';
   const details = typeof CATALOG_DETAILS !== 'undefined' ? (CATALOG_DETAILS.schools || {}) : {};
   const allSchools = typeof SCHOOLS !== 'undefined' && Array.isArray(SCHOOLS) ? SCHOOLS : [];
@@ -53,6 +68,8 @@
       ? 'Расширенный каталог загружен: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Данные без подтверждения отмечаются отдельно.'
       : 'Не удалось загрузить расширенный каталог. Подбор доступен по основной базе ('+allSchools.length+' заведений).';
     renderComparison();
+    renderPlan();
+    restoreCareerResult();
   });
   $('#match-category').innerHTML+=[...cats].map(c=>'<option value="'+esc(c.key)+'">'+esc(c.name)+'</option>').join('');
   const topicSubjects = typeof EXAM_TOPICS !== 'undefined' ? EXAM_TOPICS : {};
@@ -136,14 +153,21 @@
       if(careerIndex<careerQuestions.length-1){careerIndex++;renderCareer();}else showCareerResult();
     });
   }
-  function showCareerResult(){
-    const scores={};careerAnswers.forEach((v,i)=>{const key=careerQuestions[i].a[v][1];scores[key]=(scores[key]||0)+1;});
-    const top=Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  function renderCareerSummary(top){
     $('#career-question').hidden=true;$('#career-progress-label').textContent='Тест завершён';$('#career-progress').style.width='100%';
     $('#career-result').hidden=false;
     $('#career-result').innerHTML='<h3>Тебе могут подойти эти направления</h3><p class="muted-note">Результат основан на выбранных ответах. Используй его как отправную точку и изучи учебные программы.</p><div class="career-result-grid">'+top.map(([key,n])=>'<div class="career-result-item"><strong>'+esc(categoryName(key))+'</strong><span>'+n+' совпадений</span><p><a href="vuzi.html?cat='+encodeURIComponent(key)+'">Посмотреть заведения</a></p></div>').join('')+'</div><button class="link-btn" type="button" id="career-restart">Пройти ещё раз</button>';
+    $('#career-restart').addEventListener('click',()=>{careerIndex=0;careerAnswers=[];write('career_result',null);$('#career-question').hidden=false;$('#career-result').hidden=true;renderCareer();});
+  }
+  function showCareerResult(){
+    const scores={};careerAnswers.forEach((v,i)=>{const key=careerQuestions[i].a[v][1];scores[key]=(scores[key]||0)+1;});
+    const top=Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,4);
     write('career_result',{scores,top,completedAt:new Date().toISOString()});
-    $('#career-restart').addEventListener('click',()=>{careerIndex=0;careerAnswers=[];$('#career-question').hidden=false;$('#career-result').hidden=true;renderCareer();});
+    renderCareerSummary(top);
+  }
+  function restoreCareerResult(){
+    const saved=read('career_result',null);
+    if(Array.isArray(saved?.top)&&saved.top.length) renderCareerSummary(saved.top);
   }
   renderCareer();
 
