@@ -1,0 +1,11 @@
+/* A quieter visual baseline: less decoration, clearer surfaces, same site identity. */
+:root{--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--grad:var(--accent-2)}
+body{background:var(--bg)!important}
+.site-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg)!important;box-shadow:none!important}
+.logo-mark{background:var(--surface-2)!important;box-shadow:none!important}
+.btn,.button,.primary-btn{background:var(--accent-2)!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+.card,.resource,.scores,.overall,.subject-panel,.profile-card,.course-card,.dialog-body{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.card,.resource,.scores,.overall,.subject-panel,.profile-card,.course-card{border-color:var(--border-strong)}
+.card:hover,.resource:hover{transform:none!important;box-shadow:none!important}
+a,button,input,select{transition-color:.15s ease,border-color:.15s ease,background-color:.15s ease}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
