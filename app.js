@@ -261,9 +261,22 @@ function tuitionOfficialLinks(details, school) {
 }
 
 function compactSchoolName(school) {
-  const full = String(school.shortName || school.n || '').trim();
-  const quoted = full.match(/^(?:Автономная|Негосударственная|Частная|Федеральная|Государственная|Муниципальная)[^«"]{0,220}[«"]([^»"]+)[»"]/i);
-  return quoted?.[1] ? quoted[1].trim() : full.replace(/\s+/g, ' ');
+  const full = String(school.shortName || school.n || '').replace(/\s+/g, ' ').trim();
+  if (!full) return 'Нет данных';
+
+  // В официальных названиях полезное имя обычно заключено в кавычки,
+  // а перед ним перечислены организационно-правовая форма и статус.
+  const quoted = full.match(/[«"]([^»"]{2,100})[»"]/);
+  if (quoted?.[1]) return quoted[1].trim();
+
+  const compact = full
+    .replace(/^(?:федеральное|государственное|муниципальное|автономное|частное|негосударственное|бюджетное|казённое|казенное|областное|краевое|республиканское|городское|некоммерческое|образовательное|автономная|государственная|муниципальная|частная|негосударственная|федеральная)\s+/i, '')
+    .replace(/^(?:(?:государственное|муниципальное|автономное|бюджетное|казённое|казенное|негосударственное|частное)\s+)+/i, '')
+    .replace(/\b(?:образовательное учреждение высшего образования|образовательная организация высшего образования|образовательное учреждение среднего профессионального образования|образовательная организация среднего профессионального образования)\b/ig, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return compact || full;
 }
 
 function renderCardAdmissionSummary(details, school) {
@@ -286,7 +299,7 @@ function renderCardAdmissionSummary(details, school) {
 
 function renderBudgetPlaces(details) {
   const rows = latestYearRows((details.budgetPlaces || []).filter(item => hasNumber(item.count)));
-  if (!rows.length) return '<p class="catalog-data-empty">Нет подтверждённого количества бюджетных мест по программам опубликованного набора. Это не означает, что бюджетных мест нет: количество не удалось подтвердить по доступному документу.</p>';
+  if (!rows.length) return '<p class="catalog-data-empty">Нет данных</p>';
   const total = budgetPlacesSummary(details);
   return '<p class="catalog-data-summary"><b>Итого по указанным программам: ' +
     escapeHtml(String(total.count)) + ' бюджетных мест · ' + escapeHtml(String(total.year)) +
@@ -304,7 +317,7 @@ function renderBudgetPlaces(details) {
 function renderMinimumScores(details) {
   const rows = latestYearRows((details.minimumScores || []).filter(item => hasNumber(item.score)));
   if (!rows.length) {
-    return '<div class="catalog-score-block"><h4>Минимальные пороги для подачи</h4><p class="catalog-data-empty">Нет подтверждённых минимальных баллов по отдельным вступительным испытаниям. Это не означает, что порог равен нулю.</p></div>';
+    return '<div class="catalog-score-block"><h4>Минимальные пороги для подачи</h4><p class="catalog-data-empty">Нет данных</p></div>';
   }
   return '<div class="catalog-score-block"><h4>Минимальные пороги для подачи</h4>' +
     '<p class="school-profile-hint">Это минимумы по отдельным вступительным испытаниям, а не проходной балл конкурса.</p>' +
@@ -319,7 +332,7 @@ function renderMinimumScores(details) {
 
 function renderPassingScores(details, school) {
   const rows = latestYearRows((details.passingScores || []).filter(item => hasNumber(item.score)));
-  if (!rows.length) return '<p class="catalog-data-empty">Нет подтверждённых проходных баллов по программам и конкурсам. Старый ориентир каталога не подменяет результаты официального зачисления.</p>';
+  if (!rows.length) return '<p class="catalog-data-empty">Нет данных</p>';
   return '<ul class="catalog-data-list">' + rows.map(item => {
     const basis = item.basis === 'budget' ? 'Бюджет' : item.basis === 'paid' ? 'Платное' : 'Условия не уточнены';
     const scale = item.scoreScale === 'five' || item.scoreKind === 'certificate-average' ? ' / 5' : ' баллов';
@@ -338,7 +351,7 @@ function renderPassingScores(details, school) {
 
 function renderTuition(details, school) {
   const links = tuitionOfficialLinks(details, school);
-  if (!links) return '<p class="catalog-data-empty">Ссылка на актуальную стоимость обучения пока не опубликована. Проверь раздел для поступающих на официальном сайте учреждения.</p>';
+  if (!links) return '<p class="catalog-data-empty">Нет данных</p>';
   return '<p class="school-profile-hint">Актуальная стоимость зависит от программы, формы и года набора. Точные цены и условия оплаты опубликованы на официальных ресурсах учреждения:</p>' +
     '<div class="catalog-tuition-links">' + links + '</div>';
 }
@@ -361,7 +374,7 @@ function scoreMeta(school) {
 function chanceInfo(school) {
   const scores = store.get('scores', {});
   if (school.s == null || !Number.isFinite(Number(school.s))) {
-    return { cls: 'chance-unknown', text: 'Нет подтверждённого ориентира' };
+    return { cls: 'chance-unknown', text: 'Нет данных' };
   }
   if (school.t === 'college') {
     const gpa = Number(scores.gpa);
@@ -698,7 +711,7 @@ function initVuzi() {
       <p class="card-city">${icon('i-pin')} ${escapeHtml(school.c)}${school.region ? ' · ' + escapeHtml(school.region) : ''}</p>
       <p class="dialog-desc">${escapeHtml(description.text)}</p>
       ${description.generated ? '<p class="school-profile-hint">' + (description.programsVerified ? 'Описание собрано как краткая справка; направления обучения взяты из опубликованной страницы приёма, а не из рекламного текста.' : 'Профиль сформирован по названию и классификации каталога. Это справочное описание, а не подтверждённый перечень образовательных программ.') + '</p>' : ''}
-      ${description.sourceUrl ? '<p class="school-profile-hint">Источник сведений об организации: <a href="' + escapeHtml(description.sourceUrl) + '" target="_blank" rel="noopener noreferrer">официальная страница / документ</a>.</p>' : ''}
+      ${description.sourceUrl ? '<p class="school-profile-hint"><a href="' + escapeHtml(description.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Официальный сайт заведения</a></p>' : ''}
 
       <section class="school-profile-section" aria-label="Основная информация">
         <h3>О заведении</h3>
