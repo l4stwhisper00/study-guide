@@ -222,6 +222,7 @@ try {
   pass(localKeys.length > 0 && JSON.stringify(localKeys) === JSON.stringify(cloudKeys),
     "Admissions local and cloud hydration keys must stay in sync");
   pass(localKeys.includes("mock_history"), "Mock attempt history must be included in cloud persistence");
+  pass(localKeys.includes("mock_mistakes"), "Mock mistake review must be included in cloud persistence");
 } catch (error) {
   errors.push(`Admissions persistence validation failed: ${error.message}`);
 }
