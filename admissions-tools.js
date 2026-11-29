@@ -38,10 +38,8 @@
   const schoolUrl = s => s.u ? (String(s.u).startsWith('http')?s.u:'https://'+s.u) : '';
   const sourceUrl = s => { const d=getDetails(s); return (d.tuition||[]).find(x=>x.sourceUrl)?.sourceUrl || (d.budgetPlaces||[]).find(x=>x.sourceUrl)?.sourceUrl || d.sourceUrl || schoolUrl(s); };
   const knownScore = s => Number(s.s)>0 ? Number(s.s) : null;
-  const scoreStore = (() => { try { return JSON.parse(localStorage.getItem('nav_scores') || '{}'); } catch { return read('scores', {}); } })();
   const scoreBox = $('#match-scores');
   scoreBox.innerHTML = egeKeys.map(k=>'<label>'+esc(subs[k]||k)+'<input type="number" min="0" max="100" step="1" inputmode="numeric" data-score="'+k+'" placeholder="—"></label>').join('') + '<label>Средний балл аттестата<input type="number" min="2" max="5" step=".1" data-score="gpa" placeholder="—"></label>';
-  scoreBox.querySelectorAll('[data-score]').forEach(i=>i.value=scoreStore[i.dataset.score]||'');
   $('#match-cities').innerHTML=cityNames.map(c=>'<option value="'+esc(c)+'"></option>').join('');
   const matchButton=$('#match-form button[type="submit"]');
   const catalogStatus=$('#match-catalog-status');
@@ -75,10 +73,14 @@
     matchButton.disabled=false;matchButton.textContent='Подобрать заведения';
     refreshMatchCities();
     catalogStatus.textContent='Основной список готов: '+allSchools.length.toLocaleString('ru-RU')+' заведений. Полный каталог загрузится при первом подборе.';
-    matchButton.textContent='Подобрать заведения';
+    selectedIds.clear();
+    const savedCompare=read('compare',[]);
+    if(Array.isArray(savedCompare))savedCompare.forEach(id=>selectedIds.add(id));
     renderComparison();
     renderPlan();
     restoreCareerResult();
+    renderMockHistory();
+    renderMockMistakes();
     if(selectedIds.size){
       void loadNationalCatalog().then(loaded=>{if(loaded){refreshMatchCities();renderComparison();catalogStatus.textContent='Полный каталог загружен: '+allSchools.length.toLocaleString('ru-RU')+' заведений.';}});
     }
@@ -261,7 +263,7 @@
     const key=planStorageKey($('#plan-exam').value,$('#plan-subject').value),p=read('plan',{});
     if(p[key]){const task=p[key].tasks.find(t=>t.id===box.dataset.planTask);if(task)task.done=box.checked;write('plan',p);renderPlan(key);}
   });
-  renderPlan();
+  /* Plan rendering waits until the signed-in workspace has been hydrated. */
 
   /* Small timed practice variants with transparent explanations. */
   const bank={
@@ -444,7 +446,6 @@
         }).join('')+'</ol>'
       : '<p class="empty-note">Здесь будут сохраняться результаты последних 30 попыток.</p>';
   }
-  renderMockHistory();
   function renderMockMistakes(){
     const target=$('#mock-mistakes');
     if(!target)return;
@@ -457,7 +458,6 @@
     const button=$('#mock-review-mistakes',target);
     if(button)button.addEventListener('click',()=>startMock(true));
   }
-  renderMockMistakes();
   $('#mock-start').addEventListener('click',()=>startMock(false));
   $('#mock-subject').addEventListener('change',()=>{clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;mockReviewMode=false;clock.textContent=clockText(Number($('#mock-duration').value)*60);mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';renderMockMistakes();});
 
