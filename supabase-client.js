@@ -53,11 +53,17 @@
     const user = session?.user;
     if (!user) {
       const hadActiveUser = Boolean(activeUserId);
+      const progressOwner = localStorage.getItem('nav_progress_owner');
+      const hadAccountProgress = hadActiveUser || Boolean(progressOwner);
       activeUserId = null;
       isHydrating = true;
-      localStorage.removeItem('nav_scores');
-      localStorage.removeItem('nav_done');
-      localStorage.removeItem('nav_progress_owner');
+      // Anonymous visitors keep device-local progress. Clear it only when the
+      // cache is known to belong to a signed-in account.
+      if (hadAccountProgress) {
+        localStorage.removeItem('nav_scores');
+        localStorage.removeItem('nav_done');
+        localStorage.removeItem('nav_progress_owner');
+      }
       // Keep guest workspace data on an anonymous visit, but clear any data
       // previously associated with a signed-in account.
       if (hadActiveUser || localStorage.getItem('nav_admissions_owner')) clearAdmissionsLocal();
