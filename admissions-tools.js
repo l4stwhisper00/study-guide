@@ -69,8 +69,8 @@
     const type=$('#match-type').value,cat=$('#match-category').value,funding=$('#match-funding').value;
     const matches=allSchools.filter(s=>(!city||String(s.c||'').toLocaleLowerCase('ru').includes(city))&&(type==='all'||s.t===type)&&(!cat||s.cat===cat));
     const ranked=matches.map(s=>({s,c:chance(s,scores),price:annualPrice(s),budget:budgetPlaces(s)})).filter(x=>{
-      if(funding==='budget')return x.budget>0 || !getDetails(x.s).budgetPlaces?.length;
-      if(funding==='paid')return x.price!==null || !(getDetails(x.s).tuition||[]).length;
+      if(funding==='budget'){const rows=getDetails(x.s).budgetPlaces||[];return x.budget>0 || !rows.some(row=>row.count!==undefined&&row.count!==null);}
+      if(funding==='paid'){const rows=getDetails(x.s).tuition||[];return x.price!==null || !rows.some(row=>row.annualRub!==undefined&&row.annualRub!==null);}
       return true;
     }).sort((a,b)=>b.c.rank-a.c.rank || (a.price??Infinity)-(b.price??Infinity) || a.s.n.localeCompare(b.s.n,'ru'));
     const output=$('#match-results');
