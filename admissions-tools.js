@@ -104,7 +104,7 @@
     if(available.includes(previous))select.value=previous;
   }
   fillMockSubjects();
-  mockExamSelect.addEventListener('change',()=>{fillMockSubjects();clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;clock.textContent=clockText(Number($('#mock-duration').value)*60);mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';});
+  mockExamSelect.addEventListener('change',()=>{fillMockSubjects();clearInterval(mockTicker);mockItems=[];mockAnswers={};mockFinished=false;clock.textContent=clockText(Number($('#mock-duration').value)*60);mockArea.innerHTML='<p class="empty-note">Выбери предмет и начни тренировку.</p>';renderMockMistakes();});
 
   function chance(s, scores) {
     if(s.t==='college') {
@@ -356,7 +356,7 @@
     const mistakePool=(Array.isArray(savedMistakes)?savedMistakes:[]).filter(item=>item.exam===exam&&item.subject===subject).map(item=>({q:item.q,a:item.a,c:item.c,e:item.e}));
     const pool=reviewOnly?mistakePool:(examBank[subject]||[]);
     mockReviewMode=Boolean(reviewOnly);
-    if(!pool.length){mockItems=[];mockAnswers={};mockFinished=false;mockArea.innerHTML='<p class="empty-note">Для выбранного предмета пока нет заданий. Выбери другой предмет.</p>';return;}
+    if(!pool.length){mockItems=[];mockAnswers={};mockFinished=false;mockArea.innerHTML='<p class="empty-note">'+(reviewOnly?'Пока нет ошибок для повторения по этому предмету.':'Для выбранного предмета пока нет заданий. Выбери другой предмет.')+'</p>';return;}
     mockItems=shuffle(pool).slice(0,Math.min(10,pool.length));mockAnswers={};mockFinished=false;
     mockEnd=Date.now()+Number($('#mock-duration').value)*60000;drawClock();mockTicker=setInterval(drawClock,1000);
     mockArea.innerHTML=(reviewOnly?'<p class="muted-note">Повторение вопросов, в которых раньше были ошибки.</p>':'')+mockItems.map((q,i)=>'<article class="mock-question"><h3>'+(i+1)+'. '+esc(q.q)+'</h3><div class="mock-options">'+q.a.map((a,j)=>'<label><input type="radio" name="mock-'+i+'" value="'+j+'"> <span>'+esc(a)+'</span></label>').join('')+'</div></article>').join('')+'<button type="button" class="btn" id="mock-submit">Завершить и проверить</button>';
