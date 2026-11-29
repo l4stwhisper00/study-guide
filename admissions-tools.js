@@ -20,7 +20,8 @@
   const budgetPlaces = school => (getDetails(school).budgetPlaces || []).reduce((n,x)=>n+(Number(x.places)||0),0);
   const cityNames = [...new Set(allSchools.map(s=>s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
   const categoryName = key => cats.find(c=>c.key===key)?.name || 'Направление не уточнено';
-  const schoolUrl = s => s.u ? (String(s.u).startsWith('http')?s.u:'https://'+s.u) : '';\n  const sourceUrl = s => { const d=getDetails(s); return (d.tuition||[]).find(x=>x.sourceUrl)?.sourceUrl || (d.budgetPlaces||[]).find(x=>x.sourceUrl)?.sourceUrl || d.sourceUrl || schoolUrl(s); };
+  const schoolUrl = s => s.u ? (String(s.u).startsWith('http')?s.u:'https://'+s.u) : '';
+  const sourceUrl = s => { const d=getDetails(s); return (d.tuition||[]).find(x=>x.sourceUrl)?.sourceUrl || (d.budgetPlaces||[]).find(x=>x.sourceUrl)?.sourceUrl || d.sourceUrl || schoolUrl(s); };
   const knownScore = s => Number(s.s)>0 ? Number(s.s) : null;
   const scoreStore = (() => { try { return JSON.parse(localStorage.getItem('nav_scores') || '{}'); } catch { return read('scores', {}); } })();
   const scoreBox = $('#match-scores');
@@ -125,7 +126,8 @@
     const total=Math.min(topics.length,weeks*sessions);
     const saved=read('plan',{});const tasks=[];
     for(let i=0;i<total;i++)tasks.push({id:key+'-'+i,topic:topics[i],week:Math.floor(i/sessions)+1,session:i%sessions+1});
-    const previous=saved[key]?.tasks||[];const previousById=new Map(previous.map(t=>[t.id,t]));\n    saved[key]={exam:$('#plan-exam').value,weeks,sessions,tasks:tasks.map(t=>({...t,done:Boolean(previousById.get(t.id)?.done)}))};
+    const previous=saved[key]?.tasks||[];const previousById=new Map(previous.map(t=>[t.id,t]));
+    saved[key]={exam:$('#plan-exam').value,weeks,sessions,tasks:tasks.map(t=>({...t,done:Boolean(previousById.get(t.id)?.done)}))};
     write('plan',saved);renderPlan(key);
   }
   function renderPlan(key=$('#plan-subject').value){
