@@ -20,7 +20,24 @@
     "combinedCatalogueSettlements": 1532,
     "combinedCatalogueLocations": 1683,
     "baseMainRecords": 390,
-    "baseMainSettlements": 111
+    "baseMainSettlements": 111,
+    "combinedByType": {
+      "vuz": 1819,
+      "college": 3989
+    },
+    "combinedByCategory": {
+      "sci": 119,
+      "econ": 280,
+      "it": 123,
+      "eng": 517,
+      "hum": 138,
+      "law": 99,
+      "med": 559,
+      "edu": 1603,
+      "art": 312,
+      "agro": 332,
+      "other": 1726
+    }
   },
   "shards": [
     "catalog-national-data-01.json",
@@ -33,5 +50,37 @@
     "catalog-national-data-08.json",
     "catalog-national-data-09.json",
     "catalog-national-data-10.json"
+  ],
+  "recordFields": [
+    "id",
+    "n",
+    "t",
+    "c",
+    "region",
+    "regionId",
+    "address",
+    "cat",
+    "s",
+    "sub",
+    "d",
+    "u",
+    "officialUrl",
+    "parentName",
+    "locationKind",
+    "ownership",
+    "inn",
+    "ogrn",
+    "legalEntityStatus",
+    "legalEntityCheckedAt",
+    "territoryCode",
+    "coordinatesAvailable",
+    "licenseStatus",
+    "accreditationStatus",
+    "programs",
+    "coordinates",
+    "catalogSource",
+    "sourceSnapshot",
+    "sourceId",
+    "sourceUrl"
   ]
 }
