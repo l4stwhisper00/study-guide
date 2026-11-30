@@ -30,7 +30,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Validate script syntax
@@ -55,7 +55,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Check institution and programme source links
