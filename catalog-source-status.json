@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-11-28T08:32:14.599Z",
+  "checkedAt": "2026-12-14T22:44:08.668Z",
   "intervalDays": 14,
   "organizations": 390,
-  "total": 357,
-  "admissionsReferences": 66,
-  "reachable": 183,
-  "unreachable": 11,
-  "unknown": 163,
+  "total": 376,
+  "admissionsReferences": 266,
+  "reachable": 200,
+  "unreachable": 8,
+  "unknown": 168,
   "note": "This is a technical availability check for official institution and admissions URLs. It does not prove that prices or funded places are unchanged; those values are updated only by the separate official-data importer.",
   "sources": [
     {
@@ -20,7 +20,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://msu.ru/",
@@ -38,7 +38,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.hse.ru/en/",
@@ -56,7 +56,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mephi.ru/",
@@ -74,7 +74,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -92,7 +92,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": false,
       "httpStatus": 403,
       "finalUrl": "https://mirea.ru/",
@@ -110,7 +110,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -128,7 +128,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://madi.ru/",
@@ -146,7 +146,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mgimo.ru/",
@@ -176,7 +176,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.ranepa.ru/",
@@ -194,7 +194,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://msal.ru/",
@@ -212,7 +212,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.sechenov.ru/",
@@ -230,7 +230,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rsmu.press/",
@@ -248,7 +248,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rmanpo.ru/",
@@ -266,7 +266,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mgppu.ru/",
@@ -296,7 +296,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mpgu.su/",
@@ -314,7 +314,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -332,7 +332,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://linguanet.ru/",
@@ -350,7 +350,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.fa.ru/",
@@ -380,7 +380,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rea.ru/",
@@ -398,7 +398,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -416,7 +416,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.muctr.ru/",
@@ -434,7 +434,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.timacad.ru/",
@@ -452,7 +452,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://marhi.ru/",
@@ -470,7 +470,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://surikov-vuz.ru/vpn/en/",
@@ -488,7 +488,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://vgik.info/",
@@ -506,7 +506,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://gnesin-academy.ru/",
@@ -524,7 +524,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rgutis.ru/",
@@ -542,7 +542,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mpei.ru/Pages/default.aspx",
@@ -560,7 +560,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://miigaik.ru/",
@@ -578,7 +578,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.skoltech.ru/",
@@ -596,7 +596,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.mfua.ru/",
@@ -614,12 +614,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": false,
-      "httpStatus": 403,
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
       "finalUrl": "https://synergy.ru/",
-      "contentType": "text/html; charset=UTF-8",
-      "error": "http_error"
+      "contentType": "text/html;charset=utf-8",
+      "error": null
     },
     {
       "url": "https://spbu.ru/",
@@ -632,7 +632,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://spbu.ru/",
@@ -650,7 +650,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://itmo.ru/",
@@ -668,7 +668,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -692,7 +692,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -710,7 +710,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.spbstu.ru/",
@@ -728,7 +728,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -746,7 +746,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://spmi.ru/",
@@ -764,7 +764,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -782,7 +782,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://herzen.spb.ru/",
@@ -800,7 +800,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://spbgik.ru/",
@@ -818,7 +818,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://gumrf.ru/",
@@ -836,12 +836,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": null,
-      "httpStatus": null,
-      "finalUrl": null,
-      "contentType": null,
-      "error": "timeout"
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.nsu.ru/n/",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null
     },
     {
       "url": "https://ngmu.ru/",
@@ -860,7 +860,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://ngmu.ru/",
@@ -878,7 +878,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://nstu.ru/",
@@ -896,7 +896,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://tusur.ru/ru",
@@ -920,7 +920,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://tpu.ru/",
@@ -950,7 +950,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://ssmu.ru/",
@@ -968,7 +968,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://urfu.ru/ru/",
@@ -992,7 +992,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1010,7 +1010,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kpfu.ru/",
@@ -1034,7 +1034,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1052,7 +1052,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kai.ru/",
@@ -1070,7 +1070,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1088,12 +1088,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": true,
-      "httpStatus": 200,
-      "finalUrl": "http://www.unn.ru/",
-      "contentType": "text/html; charset=utf-8",
-      "error": null
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": null,
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "network_or_tls_error"
     },
     {
       "url": "https://nntu.ru/",
@@ -1106,7 +1106,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.nntu.ru/",
@@ -1124,7 +1124,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://ssau.ru/",
@@ -1148,7 +1148,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1166,7 +1166,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://donstu.ru/",
@@ -1184,7 +1184,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1208,7 +1208,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rostgmu.ru/",
@@ -1232,7 +1232,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kubsu.ru/",
@@ -1250,7 +1250,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1268,7 +1268,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.vsu.ru/",
@@ -1286,7 +1286,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1304,7 +1304,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1322,7 +1322,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://pstu.ru/",
@@ -1340,7 +1340,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.susu.ru/",
@@ -1364,7 +1364,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://susmu.su/",
@@ -1382,7 +1382,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1400,7 +1400,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1418,7 +1418,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1436,7 +1436,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://bashgmu.ru/",
@@ -1460,7 +1460,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.volgmed.ru/",
@@ -1478,7 +1478,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://sgu.ru/",
@@ -1496,7 +1496,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.utmn.ru/",
@@ -1514,7 +1514,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://isu.ru/ru/index.html",
@@ -1538,7 +1538,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.dvfu.ru/",
@@ -1556,7 +1556,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kantiana.ru/",
@@ -1574,7 +1574,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1592,7 +1592,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1610,7 +1610,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1628,7 +1628,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1646,7 +1646,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1670,7 +1670,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1688,7 +1688,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": false,
       "httpStatus": 404,
       "finalUrl": "https://narfu.ru/",
@@ -1706,7 +1706,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kemsu.ru/",
@@ -1724,7 +1724,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1742,7 +1742,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1760,7 +1760,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1778,7 +1778,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1796,7 +1796,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://sputnik.msk.ru/",
@@ -1814,7 +1814,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1832,7 +1832,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1850,7 +1850,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mktrans.ru/",
@@ -1868,7 +1868,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1886,7 +1886,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1904,7 +1904,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1922,7 +1922,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1940,7 +1940,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1958,7 +1958,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1976,7 +1976,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -1994,7 +1994,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2012,7 +2012,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2030,7 +2030,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2048,7 +2048,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2066,7 +2066,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://vkit.ru/",
@@ -2090,7 +2090,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2108,7 +2108,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2126,7 +2126,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2144,7 +2144,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2162,7 +2162,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2180,7 +2180,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2198,7 +2198,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2216,7 +2216,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2234,7 +2234,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2252,7 +2252,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2270,7 +2270,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://unecon.ru/",
@@ -2288,7 +2288,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2306,7 +2306,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2324,7 +2324,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2342,7 +2342,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://krasgmu.ru/",
@@ -2360,7 +2360,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2378,7 +2378,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2396,7 +2396,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2414,7 +2414,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2432,7 +2432,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rpk.ru/",
@@ -2450,10 +2450,10 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
-      "finalUrl": "https://old.vyatsu.ru/",
+      "finalUrl": "https://www.vyatsu.ru/",
       "contentType": "text/html; charset=UTF-8",
       "error": null
     },
@@ -2468,7 +2468,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2486,7 +2486,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2504,7 +2504,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": false,
       "httpStatus": 403,
       "finalUrl": "https://pnzgu.ru/",
@@ -2522,7 +2522,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://istu.ru/",
@@ -2540,7 +2540,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.tltsu.ru/",
@@ -2558,7 +2558,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2576,7 +2576,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://pimunn.ru/",
@@ -2594,7 +2594,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2612,7 +2612,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2630,7 +2630,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2648,7 +2648,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2666,7 +2666,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2684,7 +2684,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2702,7 +2702,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2720,7 +2720,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2738,7 +2738,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2756,7 +2756,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2774,7 +2774,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.rudn.ru/",
@@ -2792,7 +2792,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mgsu.ru/",
@@ -2810,7 +2810,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://miit.ru/",
@@ -2828,7 +2828,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": false,
       "httpStatus": 403,
       "finalUrl": "https://mtuci.ru/",
@@ -2846,7 +2846,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mospolytech.ru/",
@@ -2864,7 +2864,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://gitis.net/",
@@ -2882,7 +2882,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mosconsv.ru/",
@@ -2900,7 +2900,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2918,7 +2918,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2936,7 +2936,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2954,7 +2954,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mgri.ru/",
@@ -2972,7 +2972,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -2990,7 +2990,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3008,7 +3008,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3026,7 +3026,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3044,7 +3044,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://voenmeh.ru/",
@@ -3062,7 +3062,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.sut.ru/",
@@ -3080,7 +3080,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.spbgasu.ru/",
@@ -3098,7 +3098,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://szgmu.ru/",
@@ -3116,7 +3116,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3134,12 +3134,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": true,
-      "httpStatus": 200,
-      "finalUrl": "https://lesgaft.org/",
-      "contentType": "text/html",
-      "error": null
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": null,
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "network_or_tls_error"
     },
     {
       "url": "https://guptid.com/",
@@ -3152,7 +3152,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3170,7 +3170,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3188,7 +3188,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3206,7 +3206,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3224,7 +3224,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3242,7 +3242,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3260,7 +3260,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://petrsu.ru/",
@@ -3278,7 +3278,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3296,7 +3296,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3314,7 +3314,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3332,7 +3332,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.nsmu.ru/",
@@ -3350,7 +3350,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://amk29.ru/",
@@ -3368,7 +3368,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3386,7 +3386,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://vmk35.ru/",
@@ -3404,7 +3404,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://chsu.ru/",
@@ -3422,7 +3422,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3440,7 +3440,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://klgtu.ru/",
@@ -3458,7 +3458,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3482,7 +3482,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://tversu.ru/",
@@ -3500,7 +3500,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://tvmk69.ru/",
@@ -3530,7 +3530,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://ystu.ru/",
@@ -3548,7 +3548,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://ysmu.ru/",
@@ -3566,7 +3566,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3584,7 +3584,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kmk44.ru/",
@@ -3602,7 +3602,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3620,7 +3620,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://ivmk37.ru/",
@@ -3638,7 +3638,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3656,7 +3656,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3674,7 +3674,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rsreu.ru/",
@@ -3692,7 +3692,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rmk62.ru/",
@@ -3710,7 +3710,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3728,7 +3728,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3746,7 +3746,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kbmk40.ru/",
@@ -3764,7 +3764,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://smolgu.ru/",
@@ -3782,7 +3782,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://sgma.info/en/",
@@ -3800,7 +3800,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3818,7 +3818,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3836,7 +3836,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3854,7 +3854,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3872,12 +3872,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": true,
-      "httpStatus": 200,
-      "finalUrl": "https://stu.lipetsk.ru/",
-      "contentType": "text/html; charset=UTF-8",
-      "error": null
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": null,
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "network_or_tls_error"
     },
     {
       "url": "https://lmk48.ru/",
@@ -3890,7 +3890,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3914,7 +3914,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": false,
       "httpStatus": 403,
       "finalUrl": "https://tsutmb.ru/",
@@ -3932,7 +3932,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3950,7 +3950,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -3968,7 +3968,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.bstu.ru/",
@@ -3986,7 +3986,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4004,7 +4004,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://cchgeu.ru/",
@@ -4022,7 +4022,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4040,7 +4040,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mininuniver.ru/",
@@ -4058,7 +4058,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4076,7 +4076,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4094,7 +4094,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kgeu.ru/",
@@ -4112,7 +4112,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4130,7 +4130,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://samgtu.ru/",
@@ -4148,7 +4148,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.sseu.ru/",
@@ -4166,7 +4166,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4184,7 +4184,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://pmk58.ru/",
@@ -4202,7 +4202,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://ulsu.ru/ru/",
@@ -4220,7 +4220,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4238,7 +4238,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4256,7 +4256,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4274,7 +4274,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4292,7 +4292,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "http://osu.ru/",
@@ -4310,7 +4310,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4328,7 +4328,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4352,7 +4352,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://pfa.ru/",
@@ -4370,7 +4370,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4388,7 +4388,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4406,12 +4406,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": null,
-      "httpStatus": null,
-      "finalUrl": null,
-      "contentType": null,
-      "error": "network_or_tls_error"
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://cspu.ru/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
     },
     {
       "url": "https://margu.ru/",
@@ -4424,7 +4424,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4442,7 +4442,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4460,7 +4460,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mrsu.ru/ru/",
@@ -4478,7 +4478,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4496,7 +4496,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://igma.ru/",
@@ -4514,7 +4514,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://udsu.ru/",
@@ -4532,7 +4532,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://usurt.ru/",
@@ -4550,7 +4550,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 202,
       "finalUrl": "https://usla.ru/",
@@ -4568,7 +4568,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4586,7 +4586,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.csu.ru/",
@@ -4604,10 +4604,10 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
-      "finalUrl": "https://www.magtu.ru/",
+      "finalUrl": "https://magtu.ru/",
       "contentType": "text/html; charset=utf-8",
       "error": null
     },
@@ -4622,7 +4622,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4640,7 +4640,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4658,7 +4658,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.tiu.ru/",
@@ -4676,7 +4676,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kurgu.ru/",
@@ -4694,7 +4694,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4712,7 +4712,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": false,
       "httpStatus": 403,
       "finalUrl": "https://omgtu.ru/",
@@ -4730,7 +4730,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4748,7 +4748,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://nspu.ru/",
@@ -4766,11 +4766,11 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://nsuem.ru/",
-      "contentType": "text/html; charset=windows-1251",
+      "contentType": "text/html; charset=UTF-8",
       "error": null
     },
     {
@@ -4784,7 +4784,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4802,7 +4802,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4820,7 +4820,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kemgmu.ru/",
@@ -4838,7 +4838,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4856,12 +4856,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": false,
-      "httpStatus": 403,
-      "finalUrl": "https://agmu.ru/",
-      "contentType": "text/html",
-      "error": "http_error"
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": null,
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "network_or_tls_error"
     },
     {
       "url": "https://altgtu.ru/",
@@ -4874,7 +4874,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4892,7 +4892,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4910,7 +4910,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4928,7 +4928,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.istu.edu/",
@@ -4946,7 +4946,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -4964,12 +4964,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": null,
-      "httpStatus": null,
-      "finalUrl": null,
-      "contentType": null,
-      "error": "network_or_tls_error"
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.reg.ru/domain/shop/lot/imk38.ru",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
     },
     {
       "url": "https://zabgu.ru/",
@@ -4982,12 +4982,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": false,
-      "httpStatus": 503,
-      "finalUrl": "https://zabgu.ru/",
-      "contentType": "text/html",
-      "error": "http_error"
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://zabgu.ru/php/index.php",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null
     },
     {
       "url": "https://chmk75.ru/",
@@ -5000,7 +5000,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5018,12 +5018,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": true,
-      "httpStatus": 200,
-      "finalUrl": "https://bsu.ru/",
-      "contentType": "text/html; charset=UTF-8",
-      "error": null
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": null,
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "network_or_tls_error"
     },
     {
       "url": "https://rmk03.ru/",
@@ -5036,7 +5036,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5054,7 +5054,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5072,7 +5072,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5090,7 +5090,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5108,7 +5108,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5126,7 +5126,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://msun.ru/",
@@ -5144,7 +5144,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.vvsu.ru/",
@@ -5162,7 +5162,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5180,12 +5180,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": true,
-      "httpStatus": 200,
-      "finalUrl": "https://rsue.ru/",
-      "contentType": "text/html; charset=UTF-8",
-      "error": null
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": null,
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "network_or_tls_error"
     },
     {
       "url": "https://kubstu.ru/",
@@ -5198,7 +5198,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5216,7 +5216,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5234,7 +5234,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5252,7 +5252,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5270,7 +5270,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5288,7 +5288,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://dgmu.ru/",
@@ -5306,7 +5306,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://chesu.ru/",
@@ -5324,7 +5324,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5342,7 +5342,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5360,12 +5360,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": false,
-      "httpStatus": 502,
-      "finalUrl": "https://sakhgu.ru/",
-      "contentType": "text/html",
-      "error": "http_error"
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": null,
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "timeout"
     },
     {
       "url": "https://amursu.ru/",
@@ -5378,7 +5378,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://amursu.ru/",
@@ -5396,7 +5396,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://bgpu.ru/",
@@ -5414,7 +5414,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://dalgau.ru/",
@@ -5432,7 +5432,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://novsu.ru/",
@@ -5450,7 +5450,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://khsu.ru/",
@@ -5468,7 +5468,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kamgu.ru/",
@@ -5486,7 +5486,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://adygnet.ru/",
@@ -5504,7 +5504,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kalmgu.ru/",
@@ -5522,7 +5522,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://gasu.ru/",
@@ -5540,7 +5540,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kbsu.ru/",
@@ -5558,7 +5558,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5576,7 +5576,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kgsu.ru/",
@@ -5594,7 +5594,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://oreluniver.ru/",
@@ -5612,7 +5612,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5630,7 +5630,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://inggu.ru/",
@@ -5648,7 +5648,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5666,7 +5666,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kchgu.ru/",
@@ -5684,7 +5684,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://sev.msu.ru/",
@@ -5732,7 +5732,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://cfuv.ru/",
@@ -5750,7 +5750,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.surgu.ru/index",
@@ -5768,7 +5768,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5786,7 +5786,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://knastu.ru/",
@@ -5804,7 +5804,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://brstu.ru/",
@@ -5822,7 +5822,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://angtu.ru/",
@@ -5840,7 +5840,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://aumsu.ru/",
@@ -5858,7 +5858,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.bgtc.su/",
@@ -5876,7 +5876,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://tmt-tobolsk.ru/",
@@ -5912,7 +5912,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5930,7 +5930,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -5948,7 +5948,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://arz.unn.ru/",
@@ -5966,7 +5966,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -6032,7 +6032,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://spo.pskovedu.ru/",
@@ -6050,7 +6050,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": false,
       "httpStatus": 403,
       "finalUrl": "https://kki.tuva.muzkult.ru/",
@@ -6068,7 +6068,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -6086,7 +6086,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kgau.ru/",
@@ -6104,7 +6104,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.sstu.ru/",
@@ -6122,7 +6122,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://stgmu.ru/",
@@ -6140,7 +6140,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rzgmu.ru/",
@@ -6158,7 +6158,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://bgsha.ru/",
@@ -6200,7 +6200,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -6218,7 +6218,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://kubsau.ru/",
@@ -6236,7 +6236,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://astu.ru/",
@@ -6254,7 +6254,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.ursmu.ru/",
@@ -6272,7 +6272,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -6290,7 +6290,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -6308,7 +6308,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": null,
       "httpStatus": null,
       "finalUrl": null,
@@ -6326,7 +6326,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://samgik.ru/",
@@ -6344,7 +6344,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://ulstu.ru/",
@@ -6362,12 +6362,12 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
-      "reachable": true,
-      "httpStatus": 200,
-      "finalUrl": "https://college.cfuv.ru/",
-      "contentType": "text/html; charset=UTF-8",
-      "error": null
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": null,
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "timeout"
     },
     {
       "url": "https://rosnou.ru/",
@@ -6380,7 +6380,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rosnou.ru/",
@@ -6398,7 +6398,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.gup.ru/",
@@ -6416,7 +6416,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://iict.ru/",
@@ -6425,7 +6425,7 @@
     },
     {
       "url": "https://college.iict.ru/",
-      "referenceCount": 4,
+      "referenceCount": 6,
       "references": [
         {
           "schoolId": "iict-college-voronezh",
@@ -6448,9 +6448,21 @@
         {
           "schoolId": "iict-college-voronezh",
           "type": "institution_profile_source"
+        },
+        {
+          "schoolId": "iict-college-voronezh",
+          "type": "tuition_document",
+          "program": "Колледж — очная форма (минимальная опубликованная стоимость)",
+          "year": 2026
+        },
+        {
+          "schoolId": "iict-college-voronezh",
+          "type": "tuition_document",
+          "program": "Графический дизайнер (очная форма)",
+          "year": 2026
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://college.iict.ru/",
@@ -6468,7 +6480,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://inpsycho.ru/",
@@ -6486,7 +6498,7 @@
           "type": "institution_website"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mi.university/",
@@ -6495,7 +6507,7 @@
     },
     {
       "url": "https://synergy.ru/abiturientam/priemnaya_komissiya",
-      "referenceCount": 5,
+      "referenceCount": 9,
       "references": [
         {
           "schoolId": "synergy",
@@ -6524,9 +6536,33 @@
         {
           "schoolId": "synergy",
           "type": "institution_profile_source"
+        },
+        {
+          "schoolId": "synergy",
+          "type": "tuition_document",
+          "program": "Колледж — минимальная опубликованная цена",
+          "year": 2026
+        },
+        {
+          "schoolId": "synergy",
+          "type": "tuition_document",
+          "program": "Бакалавриат — минимальная опубликованная цена",
+          "year": 2026
+        },
+        {
+          "schoolId": "synergy",
+          "type": "tuition_document",
+          "program": "Специалитет — минимальная опубликованная цена",
+          "year": 2026
+        },
+        {
+          "schoolId": "synergy",
+          "type": "tuition_document",
+          "program": "Магистратура — минимальная опубликованная цена",
+          "year": 2026
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://synergy.ru/abiturientam/priemnaya_komissiya",
@@ -6556,7 +6592,7 @@
           "year": 2026
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.mfua.ru/types-education/vysshee-obrazovanie/bakalavriat/",
@@ -6572,7 +6608,7 @@
           "type": "institution_profile_source"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.mfua.ru/abiturientu/",
@@ -6581,7 +6617,7 @@
     },
     {
       "url": "https://rosnou.ru/bak/price/",
-      "referenceCount": 14,
+      "referenceCount": 26,
       "references": [
         {
           "schoolId": "rosnou-moscow",
@@ -6666,9 +6702,81 @@
           "type": "tuition_document",
           "program": "Менеджмент туристской индустрии (очная)",
           "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Математическое моделирование и вычислительная математика (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Технологии программного обеспечения (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Кибербезопасность (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Информационные системы и технологии (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Прикладная информатика в экономике (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Психолого-педагогическая профилактика девиантного поведения несовершеннолетних (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Психологическое консультирование (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Начальное образование (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Гражданско-правовая (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Организация и управление бизнесом (очно-заочная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "HR-менеджмент (очно-заочная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "tuition_document",
+          "program": "Менеджмент туристской индустрии (очная)",
+          "year": 2026
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rosnou.ru/bak/price/",
@@ -6677,8 +6785,56 @@
     },
     {
       "url": "https://rosnou.ru/bak/program/",
-      "referenceCount": 8,
+      "referenceCount": 16,
       "references": [
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "funded_places_document",
+          "program": "Математическое моделирование и вычислительная математика (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "funded_places_document",
+          "program": "Технологии программного обеспечения (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "funded_places_document",
+          "program": "Цифровые системы и технологии обмена данными (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "funded_places_document",
+          "program": "Социальная работа с различными группами населения (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "funded_places_document",
+          "program": "Начальное образование (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "funded_places_document",
+          "program": "Редактор средств массовой информации (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "funded_places_document",
+          "program": "Менеджмент туристской индустрии (очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "rosnou-moscow",
+          "type": "funded_places_document",
+          "program": "Финансы и кредит (очная)",
+          "year": 2026
+        },
         {
           "schoolId": "rosnou-moscow",
           "type": "funded_places_document",
@@ -6728,7 +6884,7 @@
           "year": 2026
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rosnou.ru/bak/program/",
@@ -6744,7 +6900,7 @@
           "type": "institution_profile_source"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://rosnou.ru/bak/official/",
@@ -6760,7 +6916,7 @@
           "type": "institution_profile_source"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.skoltech.ru/admissions",
@@ -6769,8 +6925,14 @@
     },
     {
       "url": "https://www.gup.ru/enroll/help/abits/2026/enrolled/getrating/1111428527/",
-      "referenceCount": 1,
+      "referenceCount": 2,
       "references": [
+        {
+          "schoolId": "spbgup-spb",
+          "type": "funded_places_document",
+          "program": "Конфликтология — места по линии федеральной субсидии",
+          "year": 2026
+        },
         {
           "schoolId": "spbgup-spb",
           "type": "funded_places_document",
@@ -6778,7 +6940,7 @@
           "year": 2026
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.gup.ru/enroll/help/abits/2026/enrolled/getrating/1111428527/",
@@ -6794,7 +6956,7 @@
           "type": "institution_profile_source"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://www.gup.ru/uni/structure/faculties/",
@@ -6803,7 +6965,7 @@
     },
     {
       "url": "https://abiturient.iict.ru/",
-      "referenceCount": 4,
+      "referenceCount": 7,
       "references": [
         {
           "schoolId": "iict-voronezh",
@@ -6826,9 +6988,27 @@
         {
           "schoolId": "iict-voronezh",
           "type": "institution_profile_source"
+        },
+        {
+          "schoolId": "iict-voronezh",
+          "type": "tuition_document",
+          "program": "Бакалавриат — очная форма (минимальная опубликованная стоимость)",
+          "year": 2026
+        },
+        {
+          "schoolId": "iict-voronezh",
+          "type": "tuition_document",
+          "program": "Бакалавриат — заочная и очно-заочная формы",
+          "year": 2026
+        },
+        {
+          "schoolId": "iict-voronezh",
+          "type": "tuition_document",
+          "program": "Дизайн (очная форма)",
+          "year": 2026
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://abiturient.iict.ru/",
@@ -6940,7 +7120,7 @@
           "type": "institution_profile_source"
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://inpsycho.ru/abitur/bachelor/",
@@ -6988,7 +7168,7 @@
           "year": 2026
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mi.university/sveden/files/signed/Prikaz_stoimosti_2026-2027.pdf",
@@ -6997,18 +7177,1256 @@
     },
     {
       "url": "https://mi.university/postupayushchim/price-list",
-      "referenceCount": 1,
+      "referenceCount": 7,
       "references": [
         {
           "schoolId": "mmiu-moscow",
           "type": "institution_profile_source"
+        },
+        {
+          "schoolId": "mmiu-moscow",
+          "type": "tuition_document",
+          "program": "Информационные системы и технологии (бакалавриат, очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "mmiu-moscow",
+          "type": "tuition_document",
+          "program": "Психология (бакалавриат, очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "mmiu-moscow",
+          "type": "tuition_document",
+          "program": "Экономика (бакалавриат, очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "mmiu-moscow",
+          "type": "tuition_document",
+          "program": "Менеджмент (бакалавриат, очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "mmiu-moscow",
+          "type": "tuition_document",
+          "program": "Юриспруденция (бакалавриат, очная)",
+          "year": 2026
+        },
+        {
+          "schoolId": "mmiu-moscow",
+          "type": "tuition_document",
+          "program": "Реклама и связи с общественностью (бакалавриат, очная)",
+          "year": 2026
         }
       ],
-      "checkedAt": "2026-11-28T08:32:14.599Z",
+      "checkedAt": "2026-12-14T22:44:08.668Z",
       "reachable": true,
       "httpStatus": 200,
       "finalUrl": "https://mi.university/postupayushchim/price-list",
       "contentType": "text/html; charset=UTF-8",
+      "error": null
+    },
+    {
+      "url": "https://ba.hse.ru/price",
+      "referenceCount": 17,
+      "references": [
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Математика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Прикладная математика и информатика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Компьютерные науки и анализ данных",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Прикладная математика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Физика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Химия",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Химия новых материалов",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Клеточная и молекулярная биотехнология",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Когнитивная нейробиология",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Девелопмент и городское планирование",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Информатика и вычислительная техника",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Программная инженерия",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Информационная безопасность",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Экономика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Экономика и анализ данных",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Бизнес-информатика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "tuition_document",
+          "program": "Юриспруденция",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://ba.hse.ru/price",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://ba.hse.ru/kolmest",
+      "referenceCount": 20,
+      "references": [
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Математика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Прикладной анализ данных",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Дизайн и разработка информационных продуктов",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Разработка игр и цифровых продуктов",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Прикладная математика и информатика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Компьютерные науки и анализ данных",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Прикладная математика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Физика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Химия",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Химия новых материалов",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Клеточная и молекулярная биотехнология",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Когнитивная нейробиология",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Девелопмент и городское планирование",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Информатика и вычислительная техника",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Программная инженерия",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Информационная безопасность",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Экономика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Экономика и анализ данных",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Бизнес-информатика",
+          "year": 2026
+        },
+        {
+          "schoolId": "hse",
+          "type": "funded_places_document",
+          "program": "Юриспруденция",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://ba.hse.ru/kolmest",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://ba.hse.ru/",
+      "referenceCount": 1,
+      "references": [
+        {
+          "schoolId": "hse",
+          "type": "institution_profile_source"
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://ba.hse.ru/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://admissions.kpfu.ru/wp-content/uploads/2026/05/15.05.2026_01-03_487_safin-l.r._urazova-a.r.pdf",
+      "referenceCount": 44,
+      "references": [
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Биология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Педагогическое образование (с двумя профилями подготовки)",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Лечебное дело",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Стоматология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Фармация",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Медицинская биохимия",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Экология и природопользование",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Гидрометеорология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Землеустройство и кадастры",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Биотехнология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Геология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "География",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Картография и геоинформатика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Нефтегазовое дело",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Международные отношения",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Востоковедение и африканистика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Зарубежное регионоведение",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Регионоведение России",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "История",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Археология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Антропология и этнология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Культурология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Лингвистика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Туризм",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Математика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Механика и математическое моделирование",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Математика и компьютерные науки",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Физика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Радиофизика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Информационная безопасность",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Биотехнические системы и технологии",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Геодезия и дистанционное зондирование",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Инноватика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Нанотехнологии и микросистемная техника",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Химия",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Фундаментальная и прикладная химия",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Юриспруденция",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Судебная и прокурорская деятельность",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Прикладная математика и информатика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Прикладная математика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Фундаментальная информатика и информационные технологии",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Информационные системы и технологии",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Прикладная информатика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "tuition_document",
+          "program": "Бизнес-информатика",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": false,
+      "httpStatus": 404,
+      "finalUrl": "https://admissions.kpfu.ru/wp-content/uploads/2026/05/15.05.2026_01-03_487_safin-l.r._urazova-a.r.pdf",
+      "contentType": "text/html; charset=UTF-8",
+      "error": "http_error"
+    },
+    {
+      "url": "https://admissions.kpfu.ru/wp-content/uploads/2026/06/plan_priema_2026_2027-bakalavriat-speczialitet-1.pdf",
+      "referenceCount": 23,
+      "references": [
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Стоматология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Биология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Педагогическое образование: биология и английский язык",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Лечебное дело",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Медицинская биохимия",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Фармация",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Гидрометеорология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Экология и природопользование",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Биотехнология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Землеустройство и кадастры",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Геология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "География",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Картография и геоинформатика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Нефтегазовое дело",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Педагогическое образование: география и экология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Международные отношения",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Международные отношения: международные экономические отношения",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Востоковедение и африканистика",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Зарубежное регионоведение",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Регионоведение России",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "История",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Археология",
+          "year": 2026
+        },
+        {
+          "schoolId": "kfu",
+          "type": "funded_places_document",
+          "program": "Антропология и этнология",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://admissions.kpfu.ru/wp-content/uploads/2026/06/plan_priema_2026_2027-bakalavriat-speczialitet-1.pdf",
+      "contentType": "application/pdf",
+      "error": null
+    },
+    {
+      "url": "https://admissions.kpfu.ru/dokumenty/bakalavriat-specialitet/itogi-priyoma/",
+      "referenceCount": 1,
+      "references": [
+        {
+          "schoolId": "kfu",
+          "type": "institution_profile_source"
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://admissions.kpfu.ru/dokumenty/bakalavriat-specialitet/itogi-priyoma/",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null
+    },
+    {
+      "url": "https://pk.math.msu.ru/abiturientam/speczialitet/kontraktnoe-obuchenie/",
+      "referenceCount": 3,
+      "references": [
+        {
+          "schoolId": "mgu",
+          "type": "tuition_document",
+          "program": "Математика (механико-математический факультет)",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "tuition_document",
+          "program": "Механика (механико-математический факультет)",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "tuition_document",
+          "program": "Фундаментальная математика и математическая физика (механико-математический факультет)",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://pk.math.msu.ru/abiturientam/speczialitet/kontraktnoe-obuchenie/",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null
+    },
+    {
+      "url": "https://pk.cs.msu.ru/index.php/contract",
+      "referenceCount": 1,
+      "references": [
+        {
+          "schoolId": "mgu",
+          "type": "tuition_document",
+          "program": "Прикладная математика и информатика (факультет ВМК)",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://pk.cs.msu.ru/index.php/contract",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null
+    },
+    {
+      "url": "https://priem.law.msu.ru/bachelor",
+      "referenceCount": 2,
+      "references": [
+        {
+          "schoolId": "mgu",
+          "type": "tuition_document",
+          "program": "Юриспруденция",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "tuition_document",
+          "program": "Международно-правовая программа",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://priem.law.msu.ru/bachelor",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null
+    },
+    {
+      "url": "https://bio.msu.ru/incoming/bachelor_course/",
+      "referenceCount": 1,
+      "references": [
+        {
+          "schoolId": "mgu",
+          "type": "tuition_document",
+          "program": "Экология и природопользование (биологический факультет)",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://bio.msu.ru/incoming/bachelor_course/",
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://cpk.msu.ru/files/2026/kcp_bak.pdf",
+      "referenceCount": 12,
+      "references": [
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Фундаментальная математика и механика — Математика",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Фундаментальная математика и механика — Механика",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Фундаментальная математика и механика — Фундаментальная математика и математическая физика",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Прикладная математика и информатика",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Фундаментальная информатика и информационные технологии",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Фундаментальная и прикладная физика",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Теоретическая и математическая физика",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Физика частиц и экстремальных состояний материи",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Астрономия",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Экономика",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Менеджмент",
+          "year": 2026
+        },
+        {
+          "schoolId": "mgu",
+          "type": "funded_places_document",
+          "program": "Юриспруденция",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://cpk.msu.ru/files/2026/kcp_bak.pdf",
+      "contentType": "application/pdf",
+      "error": null
+    },
+    {
+      "url": "https://cpk.msu.ru/",
+      "referenceCount": 1,
+      "references": [
+        {
+          "schoolId": "mgu",
+          "type": "institution_profile_source"
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://cpk.msu.ru/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://abit.itmo.ru/program/bachelor/programming",
+      "referenceCount": 2,
+      "references": [
+        {
+          "schoolId": "itmo",
+          "type": "tuition_document",
+          "program": "Компьютерные технологии — 01.03.02 «Прикладная математика и информатика»",
+          "year": 2026
+        },
+        {
+          "schoolId": "itmo",
+          "type": "funded_places_document",
+          "program": "Компьютерные технологии — 01.03.02 «Прикладная математика и информатика»",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://abit.itmo.ru/program/bachelor/programming",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null
+    },
+    {
+      "url": "https://abit.itmo.ru/program/bachelor/software_engineering",
+      "referenceCount": 2,
+      "references": [
+        {
+          "schoolId": "itmo",
+          "type": "tuition_document",
+          "program": "Разработка программного обеспечения / Software Engineering — 09.03.02 «Информационные системы и технологии»",
+          "year": 2026
+        },
+        {
+          "schoolId": "itmo",
+          "type": "funded_places_document",
+          "program": "Разработка программного обеспечения / Software Engineering — 09.03.02 «Информационные системы и технологии»",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://abit.itmo.ru/program/bachelor/software_engineering",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null
+    },
+    {
+      "url": "https://abit.itmo.ru/program/bachelor/computer_systems",
+      "referenceCount": 2,
+      "references": [
+        {
+          "schoolId": "itmo",
+          "type": "tuition_document",
+          "program": "Компьютерные системы и технологии — 09.03.01 «Информатика и вычислительная техника»",
+          "year": 2026
+        },
+        {
+          "schoolId": "itmo",
+          "type": "funded_places_document",
+          "program": "Компьютерные системы и технологии — 09.03.01 «Информатика и вычислительная техника»",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://abit.itmo.ru/program/bachelor/computer_systems",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://abit.itmo.ru/program/bachelor/aiengineer",
+      "referenceCount": 4,
+      "references": [
+        {
+          "schoolId": "itmo",
+          "type": "tuition_document",
+          "program": "Инженерия искусственного интеллекта — 11.03.02 «Инфокоммуникационные технологии и системы связи»",
+          "year": 2026
+        },
+        {
+          "schoolId": "itmo",
+          "type": "tuition_document",
+          "program": "Инженерия искусственного интеллекта — 02.03.03 «Математическое обеспечение и администрирование информационных систем»",
+          "year": 2026
+        },
+        {
+          "schoolId": "itmo",
+          "type": "funded_places_document",
+          "program": "Инженерия искусственного интеллекта — 11.03.02 «Инфокоммуникационные технологии и системы связи»",
+          "year": 2026
+        },
+        {
+          "schoolId": "itmo",
+          "type": "funded_places_document",
+          "program": "Инженерия искусственного интеллекта — 02.03.03 «Математическое обеспечение и администрирование информационных систем»",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://abit.itmo.ru/program/bachelor/aiengineer",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://abit.itmo.ru/program/bachelor/cloud",
+      "referenceCount": 2,
+      "references": [
+        {
+          "schoolId": "itmo",
+          "type": "tuition_document",
+          "program": "Управление эксплуатацией систем ИИ — 09.03.03 «Прикладная информатика»",
+          "year": 2026
+        },
+        {
+          "schoolId": "itmo",
+          "type": "funded_places_document",
+          "program": "Управление эксплуатацией систем ИИ — 09.03.03 «Прикладная информатика»",
+          "year": 2026
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://abit.itmo.ru/program/bachelor/cloud",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://abit.itmo.ru/bachelor",
+      "referenceCount": 1,
+      "references": [
+        {
+          "schoolId": "itmo",
+          "type": "institution_profile_source"
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://abit.itmo.ru/bachelor",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://pk.mpei.ru/info/speclist_pos.html",
+      "referenceCount": 25,
+      "references": [
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Механика и математическое моделирование — «Математическое и компьютерное моделирование в механике»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Прикладная математика и информатика — профиль «Математическое моделирование»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Прикладная математика и информатика — профиль «Математическое и программное обеспечение вычислительных машин и компьютерных сетей»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Фундаментальная информатика и информационные технологии — «Информационные технологии и системы искусственного интеллекта»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Строительство — «Промышленное, гражданское и энергетическое строительство»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Информатика и вычислительная техника — «Вычислительные машины, комплексы, системы и сети»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Информатика и вычислительная техника — «Информационные технологии и искусственный интеллект в радиоэлектронике»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Информатика и вычислительная техника — «Информационные системы и технологии в проектировании и производстве»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Теплоэнергетика и теплотехника — профили ИТНО (энергетика предприятий, водородные технологии и цифровые двойники)",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Ядерная энергетика и теплофизика — «Новые технологии и материалы в атомной энергетике и промышленности»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Прикладная информатика — «Прикладная информатика в экономике»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "tuition_document",
+          "program": "Информационная безопасность — «Безопасность компьютерных систем и автоматизированных систем»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Механика и математическое моделирование — «Математическое и компьютерное моделирование в механике»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Прикладная математика и информатика — профиль «Математическое моделирование»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Прикладная математика и информатика — профиль «Математическое и программное обеспечение вычислительных машин и компьютерных сетей»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Фундаментальная информатика и информационные технологии — «Информационные технологии и системы искусственного интеллекта»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Строительство — «Промышленное, гражданское и энергетическое строительство»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Информатика и вычислительная техника — «Вычислительные машины, комплексы, системы и сети»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Информатика и вычислительная техника — «Информационные технологии и искусственный интеллект в радиоэлектронике»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Информатика и вычислительная техника — «Информационные системы и технологии в проектировании и производстве»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Теплоэнергетика и теплотехника — профили ИТНО (энергетика предприятий, водородные технологии и цифровые двойники)",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Ядерная энергетика и теплофизика — «Новые технологии и материалы в атомной энергетике и промышленности»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Прикладная информатика — «Прикладная информатика в экономике»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "funded_places_document",
+          "program": "Информационная безопасность — «Безопасность компьютерных систем и автоматизированных систем»",
+          "year": 2026
+        },
+        {
+          "schoolId": "mges",
+          "type": "institution_profile_source"
+        }
+      ],
+      "checkedAt": "2026-12-14T22:44:08.668Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "finalUrl": "https://pk.mpei.ru/info/speclist_pos.html",
+      "contentType": "text/html; charset=utf-8",
       "error": null
     }
   ]

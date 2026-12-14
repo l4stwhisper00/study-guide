@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-11-28T08:34:59.223Z",
-  "lastSuccessfulDataAt": "2026-11-28T08:34:59.223Z",
+  "checkedAt": "2026-12-14T22:47:25.211Z",
+  "lastSuccessfulDataAt": "2026-12-14T22:47:25.211Z",
   "intervalDays": 14,
   "sources": 8,
-  "successfulSources": 7,
-  "needsReview": 1,
-  "updatedPrices": 28,
+  "successfulSources": 6,
+  "needsReview": 2,
+  "updatedPrices": 23,
   "updatedBudgetPlaces": 9,
   "note": "Automatic values are imported only when the configured official page contains a matching program row and a readable current-year amount/count. Monthly values are calculated as annual amount divided by 12 and are not an instalment schedule. Missing or changed layouts are flagged for review; previously verified values are preserved.",
   "sourceResults": [
@@ -141,15 +141,18 @@
       "id": "synergy-minimums",
       "schoolId": "synergy",
       "url": "https://synergy.ru/abiturientam/priemnaya_komissiya",
-      "status": "updated",
-      "extractedPrices": 5,
+      "status": "needs_review",
+      "extractedPrices": 0,
       "extractedBudgetPlaces": 0,
-      "warnings": [],
+      "warnings": [
+        "no_structured_values_extracted"
+      ],
       "httpStatus": 200,
       "finalUrl": "https://synergy.ru/abiturientam/priemnaya_komissiya",
       "year": 2026,
       "tableCount": 0,
-      "tableRows": 0
+      "tableRows": 0,
+      "debugPreview": "Стоимость обучения\nОставьте контакты: рассчитаем сумму и зафиксируем выгодные условия\nСтоимость зависит от уровня образования\nвыбранной программы обучения\nформы обучения\nдействующих скидок и льгот\nОтправить\nДаю согласие на обработку\nперсональных данных и соглашаюсь с политикой конфиденциальности.\nКолледж\nсеместр\nот 15 000₽\nБакалавриат\nсеместр\nот 19 000₽\nСпециалитет\nсеместр\nот 19 000₽\nМагистратура\nсеместр\nот 28 000₽\nВторое высшее\nсеместр\nот 19 000₽\nАспирантура\nсеместр\nот 50 000₽\nСкидки на обучение\n%\nСкидки на обучение 1\nСоциальные\nДля льготных категорий\n2\nЗа достижения в учёбе\nДля выпускников с отличием, победителей и призёров олимпиад\n3\nЗа единовременную оплату\nПри оплате двух и более семест"
     },
     {
       "id": "mikt-price",
